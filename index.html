@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1410">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hacker Lab">
+<meta name="description" content="Ethical hacking exam study: topics, practice questions, cheat sheets and legal labs – works offline">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>YIL Hacker Lab</title>
+<style>
+:root{--c:#0c1410;--c2:#16a34a;--bg:#f4f5f7;--card:#fff;--ink:#14171c;--mute:#5d6470;--line:#e2e5ea;--g:#1f9d55;--a:#d98a00;--r:#d23c3c}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1014;--card:#181b21;--ink:#eef0f3;--mute:#9aa2ad;--line:#2a2f37}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{background:var(--c);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header img{width:34px;height:34px;border-radius:9px}header h1{font-size:19px;margin:0;flex:1}
+main{max-width:720px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.card h2{font-size:18px;margin:0 0 8px}.help{color:var(--mute);font-size:14.5px;margin:4px 0 10px}.center{text-align:center}.sub{color:var(--mute);font-size:13px;display:block}
+.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px system-ui,sans-serif;border-radius:12px;padding:12px 14px;min-height:46px;cursor:pointer}
+.btn.pri{background:var(--c);border-color:var(--c);color:#fff}.btn.wide{display:block;width:100%;margin:8px 0}.btn:disabled{opacity:.45}.btn.ghost{background:none;border:none;color:var(--mute)}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.row .btn{flex:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+label{font-size:14px;color:var(--mute)}select,input[type=number],input[type=text],input[type=date],input[type=time],textarea{display:block;width:100%;margin-top:4px;font:16px system-ui,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
+nav button{flex:1;border:0;background:none;color:var(--mute);font:600 12px system-ui,sans-serif;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button span{font-size:22px}nav button.on{color:var(--c2)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);opacity:0;background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;transition:.25s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.g{color:var(--g)}.a{color:var(--a)}.r{color:var(--r)}
+.qr{width:220px;max-width:70%;background:#fff;padding:10px;border-radius:12px}
+header{background:#0c1410;border-bottom:2px solid #22c55e}
+.warn{border-left:5px solid #d98a00;font-size:14.5px}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.big{font-size:26px;font-weight:800}
+.track{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0}.track.big{height:14px}.track i{display:block;height:100%;background:#22c55e;border-radius:6px}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.thead{display:flex;justify-content:space-between;width:100%;border:0;background:none;color:var(--ink);font:700 16.5px system-ui;padding:2px 0;cursor:pointer;text-align:left}.pc{color:var(--mute);font-size:14px}
+.sub2{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.lv{flex:none;border:0;border-radius:999px;padding:6px 10px;font:600 12.5px system-ui;cursor:pointer;min-width:96px}.l0{background:var(--line);color:var(--mute)}.l1{background:#fde68a;color:#7a4b00}.l2{background:#bbf7d0;color:#14532d}
+.subs textarea{margin-bottom:8px}
+.qbar{display:flex;justify-content:space-between;font-weight:700;margin:4px 2px 8px}.qn{font-size:17.5px;font-weight:650;margin:2px 0 12px}
+.opts{display:grid;gap:8px}.opt{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px;font:16px/1.35 system-ui;cursor:pointer}
+.opt.right{border-color:var(--g);background:color-mix(in srgb,var(--g) 12%,var(--card))}.opt.wrong{border-color:var(--r);background:color-mix(in srgb,var(--r) 10%,var(--card))}
+.fb{margin:12px 0 4px;padding:12px;border-radius:12px;font-size:15px}.fb.ok{background:color-mix(in srgb,var(--g) 12%,transparent)}.fb.no{background:color-mix(in srgb,var(--r) 10%,transparent)}
+.score{font-size:48px;font-weight:900;color:#16a34a}.left{text-align:left}
+#srch{margin-bottom:12px}
+.cs{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:baseline;font-size:14.5px}.cs code{font:600 13.5px ui-monospace,Menlo,Consolas,monospace;background:color-mix(in srgb,#22c55e 14%,var(--card));padding:2px 6px;border-radius:6px;white-space:nowrap}
+.lab a{text-decoration:none;display:inline-block}.x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:14px}
+</style></head>
+<body><header><img src="icon-192.png" alt=""><h1>Hacker Lab</h1></header>
+<main id="view"></main><nav><button data-tab="plan"><span>🎯</span>Plan</button><button data-tab="topics"><span>📚</span>Topics</button><button data-tab="quiz"><span>❓</span>Quiz</button><button data-tab="cheat"><span>📄</span>Cheat sheet</button><button data-tab="labs"><span>🧪</span>Labs</button></nav><div id="toast" role="status"></div>
+<script>// ---------- study topics (common to CEH, PenTest+, eJPT, Security+) ----------
+const DOMAINS=[
+ ['fund','🧱 Security fundamentals',['CIA triad (confidentiality, integrity, availability)','Threats, vulnerabilities, risk','Authentication, authorisation, accounting (AAA)','Least privilege and defence in depth','Security controls: preventive, detective, corrective','Laws: Computer Misuse Act 1990, GDPR / Data Protection Act 2018']],
+ ['net','🌐 Networking',['OSI and TCP/IP models','IP addressing and subnetting (CIDR)','TCP 3-way handshake, TCP vs UDP','Common ports and services','DNS, DHCP, ARP, NAT','Firewalls, IDS/IPS, VPNs','Wireshark basics']],
+ ['linux','🐧 Linux & command line',['File system, permissions (chmod, chown)','Users, groups, sudo','Processes and services','Text tools: grep, cut, sort, awk','Bash scripting basics','Package management (apt)']],
+ ['win','🪟 Windows & Active Directory',['Windows users, groups, UAC','PowerShell basics','Active Directory: domains, OUs, GPOs','Kerberos and NTLM (concepts)','Windows event logs']],
+ ['recon','🔎 Reconnaissance (footprinting)',['Passive vs active recon','OSINT: search engines, WHOIS, DNS records','Google dorking (concept)','Email and social media research','Subdomain discovery']],
+ ['scan','📡 Scanning & enumeration',['Host discovery (ping sweep)','Port scanning types (SYN, connect, UDP)','Service and version detection','Banner grabbing','SMB, SNMP, LDAP enumeration','Vulnerability scanners (OpenVAS, Nessus)']],
+ ['vuln','🧩 Vulnerability analysis',['CVE, CWE, CVSS scoring','False positives and false negatives','Patch management','Risk rating and prioritising']],
+ ['sys','🖥️ System hacking (concepts)',['Password attacks: brute force, dictionary, spraying','Hashing and password cracking concepts','Privilege escalation (concepts)','Persistence and covering tracks (concepts)','Defences: MFA, lockout, logging']],
+ ['web','🕸️ Web application security',['HTTP methods, status codes, cookies, sessions','OWASP Top 10 (2021)','SQL injection (concept & prevention)','Cross-site scripting (XSS)','CSRF, SSRF, IDOR','Burp Suite basics']],
+ ['malw','🦠 Malware & social engineering',['Viruses, worms, trojans, ransomware','Phishing, vishing, smishing, pretexting','Indicators of compromise (IoCs)','Sandboxing and antivirus']],
+ ['wifi','📶 Wireless & mobile',['WEP, WPA2, WPA3','Evil twin and rogue access points','Bluetooth attacks (concepts)','Mobile device security / MDM']],
+ ['crypto','🔐 Cryptography',['Symmetric vs asymmetric encryption','Hashing (SHA-256) and salting','PKI, certificates, TLS','Digital signatures']],
+ ['cloud','☁️ Cloud & IoT',['Shared responsibility model','IaaS, PaaS, SaaS','Misconfigured storage buckets','IoT weaknesses (default passwords)']],
+ ['report','📝 Pentest process & reporting',['Scope, rules of engagement, written permission','Phases of a penetration test','Writing findings: risk, evidence, fix','Executive summary vs technical report']]
+];
+const EXAMS=['CEH (EC-Council)','CompTIA PenTest+','eJPT (INE)','CompTIA Security+','OSCP (OffSec)','Other'];
+
+// ---------- practice questions: H(domain, question, [CORRECT, wrong...], explanation) ----------
+const HQ=[];function H(t,q,o,e){HQ.push({t,q,o,e})}
+H('fund','The CIA triad stands for:',['Confidentiality, Integrity, Availability','Control, Inspection, Audit','Confidentiality, Identity, Access','Cyber, Intelligence, Analysis'],'The three core goals of security.');
+H('fund','Which UK law makes unauthorised access to computer material a crime?',['Computer Misuse Act 1990','Data Protection Act 2018','Official Secrets Act','Investigatory Powers Act'],'Never test anything without written permission – it is illegal under the CMA 1990.');
+H('fund','A weakness that could be exploited is a:',['Vulnerability','Threat','Risk','Control'],'Threat = what could harm you; vulnerability = the weakness; risk = likelihood × impact.');
+H('fund','Giving users only the access they need to do their job is:',['Least privilege','Defence in depth','Separation of duties','Zero day'],'Least privilege limits damage if an account is compromised.');
+H('fund','Using several layers of security controls is called:',['Defence in depth','Least privilege','Single sign-on','Hardening'],'If one layer fails, others still protect.');
+H('fund','A camera that records intruders is which type of control?',['Detective','Preventive','Corrective','Deterrent only'],'It detects/records an event. A lock is preventive, a backup restore is corrective.');
+H('fund','Hashing a file and checking the hash later protects mainly:',['Integrity','Confidentiality','Availability','Authentication'],'A changed file gives a different hash.');
+H('fund','A DDoS attack mainly targets:',['Availability','Confidentiality','Integrity','Non-repudiation'],'It stops a service from being available.');
+H('fund','Before any penetration test you must have:',['Written permission and an agreed scope','A fast laptop','Kali Linux','A VPN'],'Scope and rules of engagement, signed – otherwise it is illegal.');
+H('net','How many layers are in the OSI model?',['7','4','5','6'],'Physical, Data link, Network, Transport, Session, Presentation, Application.');
+H('net','Which OSI layer do routers and IP addresses work at?',['Layer 3 – Network','Layer 2 – Data link','Layer 4 – Transport','Layer 7 – Application'],'Switches/MAC = layer 2; routers/IP = layer 3; TCP/UDP = layer 4.');
+H('net','The TCP 3-way handshake is:',['SYN, SYN-ACK, ACK','SYN, ACK, FIN','ACK, SYN, RST','HELLO, ACK, DONE'],'Client SYN → server SYN-ACK → client ACK.');
+H('net','Which protocol is connectionless?',['UDP','TCP','HTTPS','SSH'],'UDP sends without a handshake – fast but no delivery guarantee.');
+H('net','SSH uses port:',['22','21','23','3389'],'21 FTP, 22 SSH, 23 Telnet, 3389 RDP.');
+H('net','RDP (Remote Desktop) uses port:',['3389','445','5900','8080'],'3389 RDP; 445 SMB; 5900 VNC.');
+H('net','SMB file sharing uses port:',['445','139 only','53','110'],'SMB runs on 445 (and NetBIOS 137–139).');
+H('net','DNS normally uses port:',['53','67','25','161'],'53 DNS; 67/68 DHCP; 25 SMTP; 161 SNMP.');
+H('net','How many usable host addresses in a /24 network?',['254','256','255','128'],'2⁸ = 256 minus network and broadcast = 254.');
+H('net','How many usable host addresses in a /26 network?',['62','64','30','126'],'32−26 = 6 bits → 64 − 2 = 62.');
+H('net','ARP maps:',['IP addresses to MAC addresses','Names to IP addresses','Ports to services','MAC to usernames'],'DNS maps names to IPs; ARP maps IPs to MACs on the local network.');
+H('net','Which device looks for attacks and can block them?',['IPS','IDS','Hub','Switch'],'IDS only detects/alerts; IPS can block.');
+H('net','192.168.0.0/16 is:',['A private address range','A public range','Loopback','Multicast'],'Private ranges: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.');
+H('linux','Which command shows your current directory?',['pwd','ls','cd','whoami'],'pwd = print working directory.');
+H('linux','chmod 755 gives the owner:',['Read, write and execute','Read only','Write only','No access'],'7 = rwx (4+2+1), 5 = r-x.');
+H('linux','Which file stores password hashes on Linux?',['/etc/shadow','/etc/passwd','/etc/hosts','/var/log/auth.log'],'/etc/passwd lists users; hashes are in /etc/shadow (root only).');
+H('linux','Which command searches text in files?',['grep','find','cat','ps'],'grep "word" file. find searches for files by name/attributes.');
+H('linux','Which command lists running processes?',['ps aux','ls -la','top -file','chmod'],'ps aux (or top/htop for live view).');
+H('linux','sudo lets a user:',['Run a command as another user, usually root','Delete the system','Change their IP','Open a firewall'],'Controlled by /etc/sudoers.');
+H('win','Which Windows tool is a powerful scripting shell?',['PowerShell','Notepad','Paint','Explorer'],'PowerShell is used by admins and attackers alike.');
+H('win','In Active Directory, Group Policy Objects (GPOs) are used to:',['Apply settings to users and computers centrally','Store passwords in plain text','Scan ports','Encrypt disks only'],'GPOs push settings across the domain.');
+H('win','Kerberos uses which kind of item to prove identity?',['Tickets','Cookies','Certificates only','PINs'],'Kerberos issues TGTs and service tickets from the KDC.');
+H('recon','Looking at public websites, social media and WHOIS without touching the target is:',['Passive reconnaissance','Active scanning','Exploitation','Pivoting'],'Passive recon does not send traffic to the target.');
+H('recon','OSINT means:',['Open Source Intelligence','Operating System Integration','Online Security Intrusion Test','Open Secure Internet'],'Information from public sources.');
+H('recon','WHOIS lookups tell you:',['Domain registration details','Open ports','Password hashes','Firewall rules'],'Registrar, dates, sometimes contacts and name servers.');
+H('recon','Which DNS record holds a domain\'s mail servers?',['MX','A','CNAME','PTR'],'A = IPv4, AAAA = IPv6, MX = mail, CNAME = alias, PTR = reverse.');
+H('scan','Nmap option -sS performs a:',['TCP SYN ("half-open") scan','UDP scan','Ping sweep only','Full connect scan'],'-sS SYN scan; -sT connect; -sU UDP; -sn ping sweep.');
+H('scan','Nmap option -sV is used to:',['Detect service versions','Scan UDP','Skip host discovery','Save output'],'-sV version detection; -O OS detection; -A aggressive (OS, versions, scripts, traceroute).');
+H('scan','Nmap -p- means:',['Scan all 65,535 TCP ports','Scan the top 100 ports','Ping only','Scan port 0'],'By default nmap scans the top 1,000 ports.');
+H('scan','Nmap -Pn tells nmap to:',['Treat hosts as online (skip ping discovery)','Scan with no ports','Print nothing','Use a proxy'],'Useful when ICMP is blocked.');
+H('scan','A port that replies with SYN-ACK to a SYN scan is:',['Open','Closed','Filtered','Down'],'Closed ports reply RST; filtered gives no reply or ICMP unreachable.');
+H('scan','Grabbing the text a service sends when you connect is called:',['Banner grabbing','Phishing','Fuzzing','Spoofing'],'Banners often reveal software and version.');
+H('scan','SNMP default community strings are often:',['public / private','admin / admin','root / toor','guest / guest'],'Change defaults and use SNMPv3.');
+H('vuln','CVE stands for:',['Common Vulnerabilities and Exposures','Critical Vulnerability Event','Cyber Vulnerability Engine','Common Virus Entry'],'A public ID for a known vulnerability, e.g. CVE-2021-44228 (Log4Shell).');
+H('vuln','A CVSS v3 base score of 9.0–10.0 is rated:',['Critical','High','Medium','Low'],'Low 0.1–3.9, Medium 4.0–6.9, High 7.0–8.9, Critical 9.0–10.0.');
+H('vuln','A scanner reports a vulnerability that is not really there. This is a:',['False positive','False negative','True positive','Zero day'],'False negative = a real issue the scanner missed.');
+H('vuln','A zero-day is:',['A vulnerability with no fix yet / unknown to the vendor','An old patched bug','A scan done on day zero','A type of firewall'],'Vendors have had "zero days" to fix it.');
+H('sys','Trying one common password against many accounts is:',['Password spraying','Brute force','Rainbow table','Keylogging'],'Spraying avoids lockouts. Brute force tries many passwords on one account.');
+H('sys','Adding a random value to a password before hashing is called:',['Salting','Peppering the CPU','Encoding','Obfuscation'],'Salts defeat rainbow tables.');
+H('sys','The best defence against stolen passwords being used is:',['Multi-factor authentication (MFA)','Longer usernames','Hiding the login page','Changing the font'],'MFA needs something else besides the password.');
+H('sys','Gaining higher permissions than you started with is:',['Privilege escalation','Reconnaissance','Pivoting','Enumeration'],'Vertical = to admin/root; horizontal = to another user at the same level.');
+H('web','OWASP Top 10 (2021) number 1 is:',['Broken Access Control','Injection','Cryptographic Failures','XSS'],'2021 order starts: A01 Broken Access Control, A02 Cryptographic Failures, A03 Injection.');
+H('web','The best fix for SQL injection is:',['Parameterised queries (prepared statements)','Hiding error messages only','Using HTTPS','Longer passwords'],'Input validation and least-privilege DB accounts help too.');
+H('web','XSS lets an attacker:',['Run their script in another user\'s browser','Read the server\'s hard disk directly','Crack Wi-Fi','Change DNS'],'Fix with output encoding and a Content Security Policy.');
+H('web','HTTP status 403 means:',['Forbidden','Not found','Server error','OK'],'200 OK, 301 moved, 401 unauthorised, 403 forbidden, 404 not found, 500 server error.');
+H('web','Changing an ID in a URL to see another user\'s data is:',['IDOR (Insecure Direct Object Reference)','CSRF','SSRF','Clickjacking'],'A broken access control problem.');
+H('web','Which tool is an intercepting web proxy?',['Burp Suite','Nmap','John the Ripper','Aircrack-ng'],'Burp intercepts and modifies HTTP(S) traffic between the browser and site.');
+H('web','Which cookie flag stops JavaScript reading the cookie?',['HttpOnly','Secure','SameSite','Path'],'Secure = HTTPS only; SameSite helps against CSRF.');
+H('malw','Malware that encrypts files and demands payment is:',['Ransomware','Adware','Spyware','A worm only'],'Offline backups are the key defence.');
+H('malw','Malware that spreads by itself across a network is a:',['Worm','Trojan','Rootkit','Logic bomb'],'A trojan pretends to be useful software and needs the user to run it.');
+H('malw','Phishing by phone call is called:',['Vishing','Smishing','Whaling','Tailgating'],'Smishing = SMS; whaling = targeting executives; tailgating = following someone through a door.');
+H('wifi','Which Wi-Fi security standard is the newest and strongest?',['WPA3','WPA2','WEP','WPA'],'WEP is broken; WPA2 is common; WPA3 adds SAE.');
+H('wifi','A fake access point copying a real network name is an:',['Evil twin','Honeypot','Proxy','Repeater'],'Users connect to it thinking it is genuine.');
+H('crypto','AES is:',['Symmetric encryption','Asymmetric encryption','A hash','A protocol for email'],'Same key encrypts and decrypts. RSA is asymmetric.');
+H('crypto','In public key crypto, you encrypt a message for someone with their:',['Public key','Private key','Shared password','Hash'],'Only their private key can decrypt it.');
+H('crypto','SHA-256 is a:',['Hash function','Encryption algorithm','Key exchange','Firewall'],'Hashes are one-way – you cannot "decrypt" a hash.');
+H('crypto','A digital signature proves:',['Who sent it and that it was not changed','That it is secret','That it is compressed','Nothing'],'Signed with the sender\'s private key, checked with their public key.');
+H('cloud','In the shared responsibility model, who secures the data you put in the cloud?',['You (the customer)','Only the cloud provider','Nobody','The ISP'],'The provider secures the cloud; you secure what you put in it.');
+H('cloud','A very common cloud weakness is:',['Misconfigured, publicly readable storage','Too many fans','Slow internet','Strong passwords'],'E.g. open S3 buckets.');
+H('report','The main phases of a penetration test (CEH style) are:',['Recon, scanning, gaining access, maintaining access, covering tracks','Coding, testing, deploying','Plan, build, sell','Scan, delete, leave'],'Real tests add planning and reporting at each end.');
+H('report','Rules of engagement define:',['What, when and how testing is allowed','The tester\'s salary','Which laptop to use','Only the final report'],'Scope, timings, contacts, allowed techniques, what to do if you find something critical.');
+H('report','An executive summary in a pentest report is written for:',['Managers – business risk in plain English','Developers – code fixes','Attackers','Auditors only'],'Technical details go in the findings section.');
+
+// ---------- cheat sheets ----------
+const CHEAT=[
+ ['🔌 Common ports',[['20/21','FTP (file transfer)'],['22','SSH (secure shell)'],['23','Telnet (insecure)'],['25','SMTP (send email)'],['53','DNS'],['67/68','DHCP'],['80','HTTP'],['110','POP3'],['123','NTP (time)'],['137–139','NetBIOS'],['143','IMAP'],['161','SNMP'],['389','LDAP'],['443','HTTPS'],['445','SMB'],['636','LDAPS'],['1433','MS SQL'],['3306','MySQL'],['3389','RDP'],['5432','PostgreSQL'],['5900','VNC'],['8080','HTTP alternate']]],
+ ['🧭 OSI model',[['7 Application','HTTP, DNS, SMTP'],['6 Presentation','Encoding, encryption (TLS)'],['5 Session','Sessions'],['4 Transport','TCP, UDP – ports'],['3 Network','IP, ICMP – routers'],['2 Data link','MAC, ARP – switches'],['1 Physical','Cables, signals']]],
+ ['📡 Nmap (only on systems you are allowed to scan)',[['nmap 10.10.10.5','Scan top 1,000 TCP ports'],['-sn 10.10.10.0/24','Ping sweep – which hosts are up'],['-sS','SYN (half-open) scan'],['-sT','Full TCP connect scan'],['-sU','UDP scan'],['-p 22,80,443','Only these ports'],['-p-','All 65,535 ports'],['-sV','Service versions'],['-O','Guess operating system'],['-A','OS, versions, scripts, traceroute'],['-Pn','Skip host discovery'],['-T4','Faster timing'],['-oN file.txt','Save normal output'],['--script vuln','Run vulnerability scripts']]],
+ ['🐧 Linux basics',[['pwd / ls -la / cd','Where am I / list all / move'],['cat, less, head, tail','Read files'],['grep -i "word" file','Find text (ignore case)'],['find / -name file 2>/dev/null','Find a file'],['chmod 755 file','rwx for owner, r-x others'],['chown user:group file','Change owner'],['sudo -l','What can I run as root?'],['ps aux / top','Running processes'],['ip a / ifconfig','My IP addresses'],['ss -tulpn','Listening ports'],['wget / curl URL','Download a file'],['history','Previous commands'],['man command','Manual page']]],
+ ['🕸️ OWASP Top 10 (2021)',[['A01','Broken Access Control'],['A02','Cryptographic Failures'],['A03','Injection (incl. XSS)'],['A04','Insecure Design'],['A05','Security Misconfiguration'],['A06','Vulnerable and Outdated Components'],['A07','Identification and Authentication Failures'],['A08','Software and Data Integrity Failures'],['A09','Security Logging and Monitoring Failures'],['A10','Server-Side Request Forgery (SSRF)']]],
+ ['📊 CVSS v3 ratings',[['0.0','None'],['0.1–3.9','Low'],['4.0–6.9','Medium'],['7.0–8.9','High'],['9.0–10.0','Critical']]],
+ ['🌐 HTTP status codes',[['200','OK'],['301 / 302','Redirect'],['400','Bad request'],['401','Unauthorised (log in)'],['403','Forbidden'],['404','Not found'],['500','Server error'],['503','Service unavailable']]],
+ ['🔐 Crypto at a glance',[['Symmetric','One shared key – AES, ChaCha20'],['Asymmetric','Public + private key – RSA, ECC'],['Hash','One-way fingerprint – SHA-256 (MD5/SHA-1 are weak)'],['Salt','Random value added before hashing'],['TLS','Encrypts web traffic (HTTPS)'],['Signature','Private key signs, public key verifies']]],
+ ['🧮 Subnetting',[['/24','255.255.255.0 – 254 hosts'],['/25','255.255.255.128 – 126 hosts'],['/26','255.255.255.192 – 62 hosts'],['/27','255.255.255.224 – 30 hosts'],['/28','255.255.255.240 – 14 hosts'],['/30','255.255.255.252 – 2 hosts'],['Private','10/8, 172.16/12, 192.168/16'],['Loopback','127.0.0.1']]]
+];
+
+// ---------- free, legal practice labs ----------
+const LABS=[
+ ['TryHackMe','https://tryhackme.com','Beginner-friendly guided rooms in your browser. Start with "Pre Security" and "Jr Penetration Tester".'],
+ ['Hack The Box Academy','https://academy.hackthebox.com','Structured modules; free tier. Good next step after TryHackMe.'],
+ ['PortSwigger Web Security Academy','https://portswigger.net/web-security','Free web-hacking labs from the makers of Burp Suite.'],
+ ['OverTheWire – Bandit','https://overthewire.org/wargames/bandit/','Learn Linux commands through a game over SSH.'],
+ ['picoCTF','https://picoctf.org','Free capture-the-flag puzzles, beginner to advanced.'],
+ ['CyberDefenders / LetsDefend','https://cyberdefenders.org','Blue-team (defence) practice – logs, forensics.'],
+ ['OWASP Juice Shop','https://owasp.org/www-project-juice-shop/','A deliberately insecure web shop you run on your own Kali laptop.']
+];
+
+const KEY='yil-hacker-v1';let st;
+const blank=()=>({exam:'',date:'',goalH:6,log:[],topics:{},notes:{},labs:[],qhist:[],wrong:{}});
+try{st=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){st=blank()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),today=()=>ds(new Date());
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
+HQ.forEach((q,i)=>q.id='h'+i);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const allSubs=DOMAINS.flatMap(([k,,s])=>s.map((x,i)=>k+':'+i));
+const LV=['Not started','Learning','Confident'];
+let tab='plan',open=null,Qz=null,cq=0,search='';
+
+function weekMins(){const t=new Date(),m=new Date(t);m.setDate(t.getDate()-((t.getDay()+6)%7));const ms=ds(m);return st.log.filter(l=>l.d>=ms).reduce((a,l)=>a+l.m,0)}
+function streak(){const days=new Set(st.log.map(l=>l.d));let n=0,d=new Date();if(!days.has(ds(d)))d.setDate(d.getDate()-1);while(days.has(ds(d))){n++;d.setDate(d.getDate()-1)}return n}
+function progress(){const v=allSubs.reduce((a,k)=>a+(st.topics[k]||0),0);return Math.round(v/(allSubs.length*2)*100)}
+function planV(){const left=st.date?Math.ceil((new Date(st.date+'T09:00')-new Date())/864e5):null,wm=weekMins(),gp=Math.min(1,wm/60/st.goalH),pr=progress();
+ return`<section class="card warn"><b>⚖️ Stay legal:</b> only test systems you own or have <b>written permission</b> to test. Use the practice labs – hacking anything else is a crime under the Computer Misuse Act 1990.</section>
+ <section class="card stats3"><div><div class="big">${left==null?'–':left<0?'Done':left}</div><span class="sub">${left==null?'set exam date':left<0?'exam passed':'days to exam'}</span></div><div><div class="big">${streak()}🔥</div><span class="sub">day streak</span></div><div><div class="big">${pr}%</div><span class="sub">topics covered</span></div></section>
+ <section class="card"><h2>This week</h2><div class="track big"><i style="width:${gp*100}%"></i></div><p class="help">${Math.round(wm/6)/10} of ${st.goalH} hours studied</p>
+ <div class="two"><label>Minutes<input id="lm" type="number" inputmode="numeric" value="30"></label><label>Topic<select id="lt">${DOMAINS.map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('')}<option value="lab">🧪 Practice lab</option></select></label></div>
+ <button class="btn pri wide" data-go="log">+ Log study time</button>
+ ${st.log.slice(-5).reverse().map(l=>`<div class="hrow"><span>${new Date(l.d+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})} · ${esc(l.t==='lab'?'🧪 Practice lab':(DOMAINS.find(d=>d[0]===l.t)||['',''])[1])}</span><b>${l.m} min</b></div>`).join('')}</section>
+ <section class="card"><h2>My exam</h2><div class="two"><label>Exam<select id="ex"><option value="">Choose…</option>${EXAMS.map(x=>`<option ${x===st.exam?'selected':''}>${esc(x)}</option>`).join('')}</select></label><label>Exam date<input id="ed" type="date" value="${st.date}"></label>
+ <label>Hours per week goal<input id="gh" type="number" inputmode="numeric" value="${st.goalH}"></label></div><p class="help">The topics here are common to CEH, PenTest+, eJPT and Security+. Check your exam's official objectives too.</p></section>
+ <section class="card center"><h2>Share YIL Hacker Lab</h2><img src="qr.svg" alt="QR code" class="qr"><p class="help">stevenmitogo-nana.github.io/yil-hacker-lab/</p>${navigator.share?'<button class="btn" data-go="share">Share link</button>':''}
+ <div class="row" style="margin-top:8px"><button class="btn" data-go="exp">Save backup</button><label class="btn" style="text-align:center">Restore<input type="file" id="imp" accept=".json" hidden></label></div></section>`}
+function topicsV(){return`<p class="help">Tap a topic, then mark each part as you learn it. ${progress()}% done.</p>${DOMAINS.map(([k,n,subs])=>{const v=subs.reduce((a,_,i)=>a+(st.topics[k+':'+i]||0),0),p=Math.round(v/(subs.length*2)*100);
+ return`<section class="card topic"><button class="thead" data-open="${k}"><span>${esc(n)}</span><span class="pc">${p}%</span></button><div class="track"><i style="width:${p}%"></i></div>
+ ${open===k?`<div class="subs">${subs.map((s,i)=>{const lv=st.topics[k+':'+i]||0;return`<div class="sub2"><span>${esc(s)}</span><button class="lv l${lv}" data-lv="${k}:${i}">${LV[lv]}</button></div>`}).join('')}
+ <label>My notes<textarea data-note="${k}" rows="3" placeholder="Key points, commands, links…">${esc(st.notes[k]||'')}</textarea></label>
+ <button class="btn wide" data-qt="${k}">Practise ${esc(n.replace(/^\S+\s/,''))} questions</button></div>`:''}</section>`}).join('')}`}
+function startQ(t,n){let pool=t==='mist'?HQ.filter(q=>st.wrong[q.id]):t?HQ.filter(q=>q.t===t):HQ;if(!pool.length){toast('No questions here yet');return}
+ Qz={qs:shuffle(pool).slice(0,n).map(q=>{const o=shuffle(q.o);return Object.assign({},q,{o,a:o.indexOf(q.o[0])})}),i:0,ans:[],t};tab='quiz';render()}
+function quizV(){if(!Qz){const last=st.qhist[0];return`<section class="card"><h2>Practice questions</h2><p class="help">${HQ.length} questions across all topics, with explanations.</p>
+ <button class="btn pri wide" data-qt="">🎲 10 random questions</button><button class="btn wide" data-qt="mist" ${Object.keys(st.wrong).length?'':'disabled'}>🔁 My mistakes (${Object.keys(st.wrong).length})</button>${last?`<p class="help">Last score: ${last.r}/${last.n}</p>`:''}</section>
+ <section class="card"><h2>By topic</h2>${DOMAINS.map(([k,n])=>{const c=HQ.filter(q=>q.t===k).length;return c?`<button class="btn wide left" data-qt="${k}">${esc(n)} <span class="sub" style="display:inline">· ${c}</span></button>`:''}).join('')}</section>`}
+ if(Qz.i>=Qz.qs.length){const r=Qz.ans.filter((a,i)=>a===Qz.qs[i].a).length;return`<section class="card center"><div class="score">${r}/${Qz.qs.length}</div><p>${r/Qz.qs.length>=0.8?'Excellent!':r/Qz.qs.length>=0.6?'Good – review the misses.':'Keep studying – you\'ll get there.'}</p><div class="row"><button class="btn pri" data-qt="${Qz.t}">Again</button><button class="btn" data-go="qhome">Done</button></div></section>`}
+ const q=Qz.qs[Qz.i],a=Qz.ans[Qz.i];
+ return`<div class="qbar"><span>${Qz.i+1} / ${Qz.qs.length}</span><span class="sub">${esc((DOMAINS.find(d=>d[0]===q.t)||['',''])[1])}</span></div>
+ <section class="card"><p class="qn">${esc(q.q)}</p><div class="opts">${q.o.map((o,k)=>`<button class="opt ${a!=null?(k===q.a?'right':k===a?'wrong':''):''}" data-ans="${k}" ${a!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+ ${a!=null?`<div class="fb ${a===q.a?'ok':'no'}"><b>${a===q.a?'Correct!':'Not quite.'}</b> ${esc(q.e)}</div><button class="btn pri wide" data-go="qnext">${Qz.i===Qz.qs.length-1?'See score':'Next →'}</button>`:''}</section><button class="btn ghost wide" data-go="qhome">Quit</button>`}
+function cheatV(){const s=search.toLowerCase();return`<input type="text" id="srch" placeholder="🔍 Search, e.g. 445, ssh, chmod, XSS" value="${esc(search)}">
+ ${CHEAT.map(([h,rows])=>{const r=s?rows.filter(x=>(x[0]+' '+x[1]+' '+h).toLowerCase().includes(s)):rows;return r.length?`<section class="card"><h2>${esc(h)}</h2><div class="cs">${r.map(([a,b])=>`<code>${esc(a)}</code><span>${esc(b)}</span>`).join('')}</div></section>`:''}).join('')||'<p class="help center">Nothing found.</p>'}`}
+function labsV(){return`<section class="card warn">Practise <b>only</b> on these platforms or your own machines (your Kali laptop + a vulnerable VM you own).</section>
+ ${LABS.map(([n,u,d])=>`<section class="card lab"><h2>${esc(n)}</h2><p class="help">${esc(d)}</p><a class="btn" href="${u}" target="_blank" rel="noopener">Open ${esc(n)} ↗</a></section>`).join('')}
+ <section class="card"><h2>🏁 Rooms / boxes I've finished</h2><div class="two"><input type="text" id="lbn" placeholder="e.g. THM – Nmap room"><button class="btn pri" data-go="addlab">Add</button></div>
+ ${st.labs.slice().reverse().map((l,i)=>`<div class="hrow"><span>✅ ${esc(l.n)}</span><span class="sub">${new Date(l.d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})} <button class="x" data-dl="${st.labs.length-1-i}">✕</button></span></div>`).join('')||'<p class="help">None yet – start with TryHackMe "Pre Security".</p>'}</section>`}
+function render(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+ $('view').innerHTML=tab==='plan'?planV():tab==='topics'?topicsV():tab==='quiz'?quizV():tab==='cheat'?cheatV():labsV()}
+function saveFile(name,text){const f=new File([text],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})&&/Android|iPhone|iPad/i.test(navigator.userAgent)){navigator.share({files:[f]}).catch(()=>{});return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500)}
+document.addEventListener('input',e=>{if(e.target.id==='srch'){search=e.target.value;const p=e.target.selectionStart;render();const s=$('srch');s.focus();s.setSelectionRange(p,p)}
+ else if(e.target.dataset.note){st.notes[e.target.dataset.note]=e.target.value;save()}});
+document.addEventListener('change',e=>{const el=e.target;if(el.id==='ex'){st.exam=el.value;save()}else if(el.id==='ed'){st.date=el.value;save();render()}else if(el.id==='gh'){st.goalH=Math.max(1,+el.value||6);save();render()}
+ else if(el.id==='imp'&&el.files[0])el.files[0].text().then(t=>{try{const j=JSON.parse(t);if(j.kind!=='yil-hacker')throw 0;st=Object.assign(blank(),j.data);save();render();toast('Backup restored')}catch(x){toast('Not a Hacker Lab backup')}})});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.tab){tab=b.dataset.tab;if(tab==='quiz')Qz=null;render();scrollTo(0,0);return}
+ if(b.dataset.open){open=open===b.dataset.open?null:b.dataset.open;render();return}
+ if(b.dataset.lv){const k=b.dataset.lv;st.topics[k]=((st.topics[k]||0)+1)%3;save();render();return}
+ if(b.dataset.qt!=null){startQ(b.dataset.qt,10);scrollTo(0,0);return}
+ if(b.dataset.ans!=null){const k=+b.dataset.ans,q=Qz.qs[Qz.i];Qz.ans[Qz.i]=k;if(k===q.a)delete st.wrong[q.id];else st.wrong[q.id]=1;save();render();return}
+ if(b.dataset.dl!=null){st.labs.splice(+b.dataset.dl,1);save();render();return}
+ const g=b.dataset.go;
+ if(g==='log'){const m=Math.round(+$('lm').value);if(!(m>0)){toast('Enter minutes');return}st.log.push({d:today(),m,t:$('lt').value});save();render();toast('Logged '+m+' min 💪')}
+ else if(g==='qnext'){Qz.i++;if(Qz.i>=Qz.qs.length){st.qhist.unshift({d:today(),n:Qz.qs.length,r:Qz.ans.filter((a,i)=>a===Qz.qs[i].a).length});st.qhist=st.qhist.slice(0,50);save()}render()}
+ else if(g==='qhome'){Qz=null;render()}
+ else if(g==='addlab'){const n=$('lbn').value.trim();if(!n)return;st.labs.push({n,d:today()});save();render();toast('Nice one! 🏁')}
+ else if(g==='exp')saveFile('YIL-Hacker-Lab-backup-'+today()+'.json',JSON.stringify({kind:'yil-hacker',data:st}));
+ else if(g==='share')navigator.share({title:'YIL Hacker Lab',url:'https://stevenmitogo-nana.github.io/yil-hacker-lab/'}).catch(()=>{})});
+render();
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body></html>
