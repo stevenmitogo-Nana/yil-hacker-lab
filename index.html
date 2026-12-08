@@ -236,6 +236,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(g==='exp')saveFile('YIL-Hacker-Lab-backup-'+today()+'.json',JSON.stringify({kind:'yil-hacker',data:st}));
  else if(g==='share')navigator.share({title:'YIL Hacker Lab',url:'https://stevenmitogo-nana.github.io/yil-hacker-lab/'}).catch(()=>{})});
 render();
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </body></html>
