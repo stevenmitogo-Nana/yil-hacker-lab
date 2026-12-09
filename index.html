@@ -84,6 +84,16 @@ svg.pic{display:block;width:100%;height:120px;background:linear-gradient(135deg,
 
 .fixc.open{border-color:#16a34a}.stopbox{background:color-mix(in srgb,#ef4444 10%,var(--card));border:1px solid color-mix(in srgb,#ef4444 35%,transparent);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14.5px}
 #fixq{display:block;width:100%;font:16px system-ui;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+
+.goalrow{display:flex;gap:12px;align-items:center}.goalrow .sub{display:block}
+.fcard h3{margin:4px 0 8px;font-size:19px}.opt.sel{border-color:#16a34a;background:color-mix(in srgb,#22c55e 12%,var(--card))}
+.pgc{display:block;width:100%;min-height:190px;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#0c1410;color:#d1fae5;border-radius:10px;padding:10px;border:0;margin:10px 0 4px;white-space:pre;tab-size:4}
+.pgo{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:60px;white-space:pre-wrap;font:13.5px/1.45 ui-monospace,Menlo,monospace;margin:6px 0 0}
+.cvout{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 system-ui;margin:10px 0}
+details.dd{margin:6px 0}details.dd summary{cursor:pointer;font-weight:700;color:#16a34a;min-height:36px;display:flex;align-items:center}
+.ans{background:color-mix(in srgb,#22c55e 7%,var(--card));border-radius:10px;padding:10px 12px;font-size:15px}
+.bdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bd{text-align:center;border:1px solid var(--line);border-radius:12px;padding:8px 4px;font-size:12px;opacity:.4;filter:grayscale(1)}.bd.on{opacity:1;filter:none;border-color:#22c55e}.bd span{display:block;font-size:24px}
+#askq,#akey,.card input[type=text],.card textarea{display:block;width:100%;font:16px system-ui;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin:6px 0}
 </style></head>
 <body><header><button id="backb" class="backb" hidden aria-label="Back">‹</button><img src="icon-192.png" alt=""><h1>IT Courses</h1></header>
 <main id="view"></main><nav id="mnav"></nav><div id="toast" role="status"></div>
@@ -1076,9 +1086,9 @@ function kbd(k){return k.split(' · ').map(g=>`<span class="kg">${g.split(/\+(?!
 
 function homeV2(){const n=nextStep(),tl=allLessons(),ln=allLearned();
  let x=`<section class="card hero2"><h2>👋 Welcome to IT Courses</h2><p class="help">Software developer, data analyst, cybersecurity and IT support – ${CO.length} courses, ${allLevels()} levels, ${tl} lessons. Finish a level’s lessons and pass its test to unlock the next.</p>
-  <div class="stats3"><div><div class="big">${ln}</div><span class="sub">lessons learned</span></div><div><div class="big">${levelsPassed()}</div><span class="sub">levels passed</span></div><div><div class="big">${IS.xp}</div><span class="sub">XP</span></div></div></section>`;
+  <div class="stats3"><div><div class="big">${ln}</div><span class="sub">lessons learned</span></div><div><div class="big">${levelsPassed()}</div><span class="sub">levels passed</span></div><div><div class="big">${IS.xp}</div><span class="sub">XP</span></div></div></section>`+goalCard();
  if(n){const c=CBY[n.c],L=c.lv[n.l];x+=`<section class="card"><h2>▶ Continue</h2><button class="lrow2" data-jump="${n.c}|${n.l}|${n.i}"><span class="ci">${c.i}</span><span><b>${n.i>=0?esc(L.ls[n.i].t):'Level test ready'}</b><span class="sub">${esc(c.n)} · ${lvLabel(n.l)}</span></span><span class="go">›</span></button></section>`}
- x+=`<section class="card qk"><h3>Go to</h3>${hubI(HUBI.filter(h=>['fix','paths','projects','shop','rules','fault'].includes(h[0])),'sm3')}</section>`;
+ x+=`<section class="card qk"><h3>Go to</h3>${hubI(HUBI.filter(h=>['fix','cert','iv','code','ask','jobs','paths','projects','shop'].includes(h[0])),'sm3')}</section>`;
  x+=`<section class="card"><h2>📚 Courses</h2><div class="cgrid">${CO.map(cTile).join('')}</div></section>`;
  return x}
 function cTile(c){const p=cPct(c.id),l=curLevel(c.id),done=l>=c.lv.length;return`<button class="ctile" data-course="${c.id}">${ring(p,44)}<span class="ct"><span class="cic">${c.i}</span><b>${esc(c.n)}</b><span class="sub">${done?'✅ All levels passed':lvLabel(l)}</span></span></button>`}
@@ -1089,7 +1099,7 @@ function courseV(){const c=CBY[curC];if(!c)return coursesV();const L=c.lv[curL],
   ${ul?'':`<p class="lockmsg">🔒 Pass the Level ${curL} test to unlock this level.</p>`}</section>`;
  x+=L.ls.map((s,i)=>{const id=lid(curC,curL,i),on=IS.learned[id];return`<section class="card les ${ul?'':'locked'} ${on?'learned':''}" id="les-${i}"><h3>${on?'✅ ':''}${esc(s.t)}</h3>${ul?`${LESPIC[s.t]?pic(LESPIC[s.t]):''}${s.k?`<div class="keys">${kbd(s.k)}</div>`:''}${s.c?`<pre class="code">${esc(s.c)}</pre>`:''}
   <p><b class="lb">What it means:</b> ${esc(s.m)}</p><p><b class="lb">What it’s for:</b> ${esc(s.f)}</p>${s.x?`<div class="ex"><b>Example:</b> ${esc(s.x)}</div>`:''}
-  <button class="btn ${on?'':'pri2'}" data-learn="${i}">${on?'↩ Mark as not learned':'✔ Mark as learned'}</button>`:'<p class="sub">Locked</p>'}</section>`}).join('');
+  <div class="row" style="justify-content:flex-start"><button class="btn ${on?'':'pri2'}" data-learn="${i}">${on?'↩ Mark as not learned':'✔ Mark as learned'}</button>${runnable(curC,s)?`<button class="btn" data-trycode="${id}">▶ Try it</button>`:''}</div>`:'<p class="sub">Locked</p>'}</section>`}).join('');
  if(ul)x+=`<section class="card test"><h2>📝 Level ${curL+1} test</h2>${ps?`<p class="g"><b>Passed ✅</b> best score ${IS.best[curC+'.'+curL]||''}/${L.qs.length}</p>`:`<p class="help">${all?'Ready! Pass with '+Math.ceil(L.qs.length*0.75)+' out of '+L.qs.length+' to unlock the next level.':'Mark all '+L.ls.length+' lessons as learned to unlock the test ('+ln+'/'+L.ls.length+').'}</p>`}
   <button class="btn ${ps?'':'pri'} wide" data-test="1" ${all?'':'disabled'}>${ps?'🔁 Retake test':'Start the test'}</button>
   ${ps&&curL<c.lv.length-1?`<button class="btn pri wide" data-lvl="${curL+1}">Go to Level ${curL+2} →</button>`:''}${ps&&curL===c.lv.length-1?'<p class="help">🏆 You finished every level of this course. New levels are added over time.</p>':''}</section>`;
@@ -1104,7 +1114,7 @@ function testV(){if(!T)return courseV();const c=CBY[T.c],n=T.qs.length;
  <section class="card"><p class="qn">${esc(q.q)}</p><div class="opts">${q.o.map((o,k)=>`<button class="opt ${a!=null?(k===q.a?'right':k===a?'wrong':''):''}" data-ta="${k}" ${a!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
  ${a!=null?`<div class="fb ${a===q.a?'ok':'no'}"><b>${a===q.a?'Correct!':'Not quite.'}</b> ${esc(q.e)}</div><button class="btn pri wide" data-tnext="1">${T.i===n-1?'See result':'Next →'}</button>`:''}</section><button class="btn ghost wide" data-back2="1">Quit test</button>`}
 function finishTest(){const n=T.qs.length,r=T.ans.filter((a,i)=>a===T.qs[i].a).length,k=T.c+'.'+T.l;IS.best[k]=Math.max(IS.best[k]||0,r);
- if(r>=Math.ceil(n*0.75)&&!passedL(T.c,T.l)){IS.passed[T.c]=IS.passed[T.c]||{};IS.passed[T.c][T.l]=1;IS.xp+=50;curL=Math.min(T.l+1,CBY[T.c].lv.length-1)}isave()}
+ if(r>=Math.ceil(n*0.75)&&!passedL(T.c,T.l)){IS.passed[T.c]=IS.passed[T.c]||{};IS.passed[T.c][T.l]=1;IS.xp+=50;curL=Math.min(T.l+1,CBY[T.c].lv.length-1)}isave();checkBadges()}
 
 function findV(){return`<section class="card"><h2>🔎 Find it fast</h2><input type="text" id="fsrch" placeholder="Type a name – VLOOKUP, Ctrl+Z, nmap, JOIN…" value="${esc(fq)}" autocomplete="off"><div id="fres">${findRes()}</div></section>`}
 function findRes(){const s=fq.trim().toLowerCase();if(s.length<2)return'<p class="help">Searches every lesson, repair guide, project and fault. Type at least 2 letters.</p>';const out=[];
@@ -1114,10 +1124,10 @@ function findRes(){const s=fq.trim().toLowerCase();if(s.length<2)return'<p class
  FAULTS.forEach((f,i)=>{if((f[1]+' '+f[2].join(' ')).toLowerCase().includes(s))out.push(`<button class="fr" data-gotab="fault" data-ff="${i}"><b>${f[0]} ${esc(f[1])}</b><span class="sub">Fault finder</span></button>`)});
  return out.length?`<p class="help">${out.length} match${out.length>1?'es':''} for “${esc(fq)}”</p>`+out.slice(0,60).join(''):'<p class="help">Nothing found – try another word.</p>'}
 function progV(){return`<section class="card stats3"><div><div class="big">${allLearned()}/${allLessons()}</div><span class="sub">lessons</span></div><div><div class="big">${levelsPassed()}/${allLevels()}</div><span class="sub">levels</span></div><div><div class="big">${IS.xp}</div><span class="sub">XP</span></div></section>`+
- `<section class="card"><h2>Your progress</h2>${CO.map(c=>`<button class="prow" data-course="${c.id}"><span>${c.i} ${esc(c.n)}</span><span class="lvdots">${c.lv.map((_,l)=>passedL(c.id,l)?'✅':unlocked(c.id,l)?'🔓':'🔒').join('')}</span><span class="track"><i style="width:${cPct(c.id)}%"></i></span></button>`).join('')}</section>`+
+ `<section class="card"><h2>🎯 Daily goal</h2><p class="help">Lessons or reviews a day.</p><div class="seg4">${[1,3,5,10].map(g=>`<button class="btn ${IS.goal===g?'pri':''}" data-goal="${g}">${g}</button>`).join('')}</div></section><section class="card"><h2>🏅 Badges ${Object.keys(IS.badges).length}/${BADGES.length}</h2><div class="bdg">${BADGES.map(([id,ic,nm])=>`<div class="bd ${IS.badges[id]?'on':''}"><span>${ic}</span>${esc(nm)}</div>`).join('')}</div></section><section class="card"><h2>Your progress</h2>${CO.map(c=>`<button class="prow" data-course="${c.id}"><span>${c.i} ${esc(c.n)}</span><span class="lvdots">${c.lv.map((_,l)=>passedL(c.id,l)?'✅':unlocked(c.id,l)?'🔓':'🔒').join('')}</span><span class="track"><i style="width:${cPct(c.id)}%"></i></span></button>`).join('')}</section>`+
  `<section class="card"><h2>Exam prep</h2><p class="help">Ethical hacking exam topics: ${progress()}% · quiz scores ${st.qhist.slice(0,3).map(h=>h.r+'/'+h.n).join(', ')||'none yet'}</p><button class="btn wide" data-tab="plan">Open exam prep</button></section>`+
  `<section class="card"><h2>Backup</h2><p class="help">Saves your courses and exam progress together.</p><button class="btn wide" data-ibk="1">💾 Save backup</button><label class="btn wide" style="text-align:center;display:block">Restore backup<input type="file" id="iimp" accept=".json" hidden></label></section>`}
-const HUBI=[['fix','🛠️','Fix it: laptops, phones, tablets'],['courses','📚','All courses'],['paths','🧭','Career paths'],['projects','🛠️','Projects'],['shop','🛒','Home-lab shopping'],['rules','⚖️','Rules & safety'],['fault','🩺','Fault finder'],['plan','🎯','Exam prep'],['topics','🧩','Exam topics'],['quiz','❓','Exam quiz'],['cheat','📄','Cheat sheets'],['labs','🧪','Practice labs'],['prog','🏅','Progress & backup']];
+const HUBI=[['fix','🛠️','Fix it: laptops, phones, tablets'],['courses','📚','All courses'],['review','🔁','Spaced review'],['flash','🃏','Flashcards'],['code','💻','Try it – code'],['cert','🎓','Exam routes & mocks'],['iv','🎤','Interview prep'],['cv','📄','CV builder'],['jobs','🧾','Repair job log'],['ask','💬','Ask a question'],['paths','🧭','Career paths'],['projects','🛠️','Projects'],['shop','🛒','Home-lab shopping'],['rules','⚖️','Rules & safety'],['fault','🩺','Fault finder'],['plan','🎯','Exam prep'],['topics','🧩','Exam topics'],['quiz','❓','Exam quiz'],['cheat','📄','Cheat sheets'],['labs','🧪','Practice labs'],['prog','🏅','Progress & backup']];
 function hubI(list,cls){return`<div class="hubo ${cls||''}">${list.map(([t,i,l])=>`<button class="hubt" data-tab="${t}"><span>${i}</span>${l}</button>`).join('')}</div>`}
 function moreV2(){return`<section class="card"><h2>Where to?</h2>${hubI(HUBI)}</section>`}
 function pathsV(){return`<p class="help">Four careers, one training ground. Each step links to the course that teaches it.</p>`+PATHS.map(([ic,n,d,steps],pi)=>`<section class="card"><button class="thead" data-path="${pi}"><span>${ic} ${esc(n)}</span><span class="pc">${openPath===pi?'▴':'▾'}</span></button><p class="help">${esc(d)}</p>
@@ -1134,15 +1144,15 @@ function rulesV(){return`<section class="card warn"><b>Read this before the lab 
 function faultV(){return`<p class="help">When something breaks: tap the symptom, then check the likely causes in order – cheapest and easiest first.</p>`+FAULTS.map(([ic,t,causes,checks],i)=>`<section class="card"><button class="thead" data-ff="${i}"><span>${ic} ${esc(t)}</span><span class="pc">${openFault===i?'▴':'▾'}</span></button>${openFault===i?`${pic(FAULTPIC[i]||'laptop')}<h3 class="mini">Likely causes</h3><ol>${causes.map(c=>`<li>${esc(c)}</li>`).join('')}</ol><h3 class="mini">Checks, in order</h3><ol>${checks.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`:''}</section>`).join('')+`<button class="btn wide" data-course="repair">🔧 Open Repair school</button>`}
 
 const NAVB=[['home','🏠','Home'],['courses','📚','Courses'],['find','🔎','Find'],['prog','🏅','Progress'],['more','☰','More']],NAVT=NAVB.map(x=>x[0]);let prevTab='home';
-const TT={fix:'Fix it',home:'IT Courses',courses:'Courses',course:'',find:'Find it fast',prog:'Progress',more:'More',paths:'Career paths',projects:'Projects',shop:'Home-lab shopping',rules:'Rules & safety',fault:'Fault finder',plan:'Exam prep',topics:'Exam topics',quiz:'Exam quiz',cheat:'Cheat sheets',labs:'Practice labs',test:'Level test'};
+const TT={review:'Review',flash:'Flashcards',code:'Try it – code',cert:'Exam routes',mock:'Mock exam',iv:'Interview prep',cv:'CV builder',jobs:'Repair job log',ask:'Ask a question',fix:'Fix it',home:'IT Courses',courses:'Courses',course:'',find:'Find it fast',prog:'Progress',more:'More',paths:'Career paths',projects:'Projects',shop:'Home-lab shopping',rules:'Rules & safety',fault:'Fault finder',plan:'Exam prep',topics:'Exam topics',quiz:'Exam quiz',cheat:'Cheat sheets',labs:'Practice labs',test:'Level test'};
 function navR(){const cur=NAVT.includes(tab)?tab:(tab==='course'||tab==='test')?'courses':'more';const m=$('mnav');if(m)m.innerHTML=NAVB.map(([t,i,l])=>`<button data-tab="${t}" class="${cur===t?'on':''}"><span>${i}</span>${l}</button>`).join('');const bk=$('backb');if(bk)bk.hidden=NAVT.includes(tab);const h=document.querySelector('header h1');if(h)h.textContent=tab==='course'&&CBY[curC]?CBY[curC].n:(TT[tab]||'IT Courses')}
-function render(){navR();$('view').innerHTML=({home:homeV2,courses:coursesV,course:courseV,test:testV,find:findV,prog:progV,more:moreV2,paths:pathsV,projects:projectsV,shop:shopV,rules:rulesV,fault:faultV,fix:fixV,plan:planV,topics:topicsV,quiz:quizV,cheat:cheatV,labs:labsV}[tab]||homeV2)()}
+function render(){if(tab!=='review')RV=null;navR();$('view').innerHTML=({home:homeV2,courses:coursesV,course:courseV,test:testV,find:findV,prog:progV,more:moreV2,paths:pathsV,projects:projectsV,shop:shopV,rules:rulesV,fault:faultV,review:reviewV,flash:flashV,code:codeV,cert:certV,mock:mockV,iv:ivV,cv:cvV,jobs:jobsV,ask:askV,fix:fixV,plan:planV,topics:topicsV,quiz:quizV,cheat:cheatV,labs:labsV}[tab]||homeV2)()}
 function openCourse(c,l,i){curC=c;curL=l==null?Math.min(curLevel(c),CBY[c].lv.length-1):l;IS.last=c;isave();if(NAVT.includes(tab))prevTab=tab;tab='course';render();if(i!=null&&i>=0){const el=$('les-'+i);if(el){el.scrollIntoView({block:'start'});scrollBy(0,-70)}}else scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.course){e.stopImmediatePropagation();openCourse(d.course);return}
  if(d.jump){e.stopImmediatePropagation();const[c,l,i]=d.jump.split('|');if(!unlocked(c,+l)){toast('🔒 Pass Level '+l+' first');openCourse(c,curLevel(c));return}openCourse(c,+l,+i);return}
  if(d.lvl!=null&&tab==='course'){e.stopImmediatePropagation();curL=+d.lvl;render();scrollTo(0,0);return}
- if(d.learn!=null){e.stopImmediatePropagation();if(!unlocked(curC,curL))return;const id=lid(curC,curL,+d.learn);if(IS.learned[id])delete IS.learned[id];else{IS.learned[id]=1;IS.xp+=5;toast('+5 XP ✔')}isave();const y=scrollY;render();scrollTo(0,y);return}
+ if(d.learn!=null){e.stopImmediatePropagation();if(!unlocked(curC,curL))return;const id=lid(curC,curL,+d.learn);if(IS.learned[id])delete IS.learned[id];else{IS.learned[id]=1;IS.xp+=5;toast('+5 XP ✔');onLearn(id)}isave();checkBadges();const y=scrollY;render();scrollTo(0,y);return}
  if(d.test){e.stopImmediatePropagation();startTest();return}
  if(d.ta!=null){e.stopImmediatePropagation();T.ans[T.i]=+d.ta;render();return}
  if(d.tnext){e.stopImmediatePropagation();T.i++;if(T.i>=T.qs.length)finishTest();render();scrollTo(0,0);return}
@@ -1156,7 +1166,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.tab){e.stopImmediatePropagation();if(!NAVT.includes(d.tab)&&NAVT.includes(tab))prevTab=tab;tab=d.tab;if(tab==='quiz')Qz=null;render();scrollTo(0,0);return}
 },true);
 document.addEventListener('change',e=>{const el=e.target;
- if(el.dataset.ps){if(el.checked)IS.proj[el.dataset.ps]=1;else delete IS.proj[el.dataset.ps];isave();const y=scrollY;render();scrollTo(0,y)}
+ if(el.dataset.ps){if(el.checked)IS.proj[el.dataset.ps]=1;else delete IS.proj[el.dataset.ps];isave();checkBadges();const y=scrollY;render();scrollTo(0,y)}
  else if(el.dataset.buy){if(el.checked)IS.bought[el.dataset.buy]=1;else delete IS.bought[el.dataset.buy];isave();const y=scrollY;render();scrollTo(0,y)}
  else if(el.id==='iimp'&&el.files[0])el.files[0].text().then(t=>{try{const j=JSON.parse(t);if(j.kind==='yil-itc'){IS=Object.assign(iblank(),j.itc);st=Object.assign(blank(),j.data)}else if(j.kind==='yil-hacker'){st=Object.assign(blank(),j.data)}else throw 0;isave();save();render();toast('Backup restored')}catch(x){toast('Not an IT Courses backup')}})});
 document.addEventListener('input',e=>{if(e.target.id==='fsrch'){fq=e.target.value;$('fres').innerHTML=findRes()}});
@@ -1322,6 +1332,180 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-fdev],[dat
  if(b.dataset.fo){fopen=fopen===b.dataset.fo?null:b.dataset.fo;render();if(fopen){const el=b.closest('.fixc');if(el){el.scrollIntoView({block:'start'});scrollBy(0,-66)}}}},true);
 document.addEventListener('change',e=>{const el=e.target;if(el.dataset.fs){IS.fix=IS.fix||{};if(el.checked)IS.fix[el.dataset.fs]=1;else delete IS.fix[el.dataset.fs];isave();const y=scrollY;render();scrollTo(0,y)}});
 document.addEventListener('input',e=>{if(e.target.id==='fixq'){fq2=e.target.value;const p=e.target.selectionStart;render();const i=$('fixq');i.focus();i.setSelectionRange(p,p)}});
+/* ===== EXTRAS: review, flashcards, code, goals, certs, interviews, CV, jobs, ask ===== */
+IS.rev=IS.rev||{};IS.days=IS.days||{};IS.goal=IS.goal||3;IS.badges=IS.badges||{};IS.mock=IS.mock||{};IS.iv=IS.iv||{};IS.jobs=IS.jobs||[];IS.cv=IS.cv||{name:'',head:''};IS.asks=IS.asks||[];
+const addD=n=>{const d=new Date();d.setDate(d.getDate()+n);return ds(d)};
+const IVL=[1,3,7,14,30,60,120];
+function bump(n){const t=today();IS.days[t]=(IS.days[t]||0)+(n||1)}
+function onLearn(id){bump(1);if(!IS.rev[id])IS.rev[id]={s:0,due:addD(1)}}
+const byLid=id=>{const[c,l,i]=id.split('.');const C=CBY[c];return C&&C.lv[+l]&&C.lv[+l].ls[+i]?{c:C,l:+l,x:C.lv[+l].ls[+i]}:null};
+const dueList=()=>Object.keys(IS.rev).filter(id=>IS.learned[id]&&IS.rev[id].due<=today()&&byLid(id));
+function streakN(){let n=0,d=new Date();if(!(IS.days[ds(d)]>0))d.setDate(d.getDate()-1);while(IS.days[ds(d)]>0){n++;d.setDate(d.getDate()-1)}return n}
+const BADGES=[['first','🌱','First lesson',()=>allLearned()>=1],['l10','📗','10 lessons',()=>allLearned()>=10],['l50','📚','50 lessons',()=>allLearned()>=50],['l100','🎓','100 lessons',()=>allLearned()>=100],['l250','🏛️','250 lessons',()=>allLearned()>=250],
+ ['lv1','🔓','First level passed',()=>levelsPassed()>=1],['lv10','🧗','10 levels passed',()=>levelsPassed()>=10],['course','🏆','A whole course done',()=>CO.some(c=>curLevel(c.id)>=c.lv.length)],
+ ['s3','🔥','3-day streak',()=>streakN()>=3],['s7','⚡','7-day streak',()=>streakN()>=7],['s30','🌟','30-day streak',()=>streakN()>=30],
+ ['rev20','🔁','20 reviews',()=>(IS.revN||0)>=20],['proj','🛠️','First project finished',()=>PROJECTS.some((p,i)=>p[4].every((_,k)=>IS.proj[i+'.'+k]))],['fix','🔧','First repair logged',()=>IS.jobs.length>=1],
+ ['mock','📝','Passed a mock exam',()=>Object.values(IS.mock).some(v=>v>=75)],['iv','🎤','10 interview answers practised',()=>Object.keys(IS.iv).length>=10],['code','💻','Ran your own code',()=>!!IS.ran]];
+function checkBadges(){let n=0;BADGES.forEach(([id,ic,nm,f])=>{if(!IS.badges[id]&&f()){IS.badges[id]=today();n++;toast(ic+' Badge: '+nm)}});if(n)isave()}
+function goalCard(){const t=IS.days[today()]||0,g=IS.goal,p=Math.min(100,Math.round(t/g*100)),d=dueList().length;
+ return`<section class="card"><div class="goalrow">${ring(p,64)}<div style="flex:1"><b>Today: ${t}/${g}</b><span class="sub">lessons or reviews · daily goal</span><span class="sub">🔥 ${streakN()} day streak · 🏅 ${Object.keys(IS.badges).length} badges</span></div></div>
+ <div class="row" style="margin-top:8px">${d?`<button class="btn pri" data-tab="review">🔁 Review ${d} due</button>`:''}<button class="btn" data-tab="flash">🃏 Flashcards</button></div></section>`}
+/* ---- review & flashcards ---- */
+let RV=null,FC={c:'all',i:0,show:false,deck:null};
+function cardFace(o,show){const x=o.x;return`<div class="fcard"><span class="sub">${o.c.i} ${esc(o.c.n)} · Level ${o.l+1}</span><h3>${esc(x.t)}</h3>${x.k?`<div class="keys">${kbd(x.k)}</div>`:''}${x.c&&!show?`<pre class="code">${esc(x.c)}</pre>`:''}
+ ${show?`<p><b class="lb">What it means:</b> ${esc(x.m)}</p><p><b class="lb">What it’s for:</b> ${esc(x.f)}</p>${x.x?`<div class="ex"><b>Example:</b> ${esc(x.x)}</div>`:''}`:'<p class="help">Say the meaning out loud, then tap Show.</p>'}</div>`}
+function reviewV(){if(!RV){const d=dueList();RV={ids:shuffle(d).slice(0,15),i:0,show:false,ok:0}}
+ if(!RV.ids.length)return`<section class="card center"><h2>🔁 Spaced review</h2><p class="help">Nothing due. Lessons you mark as learned come back after 1, 3, 7, 14, 30 and 60 days – just before you’d forget them.</p><button class="btn pri wide" data-tab="flash">🃏 Practise with flashcards instead</button></section>`;
+ if(RV.i>=RV.ids.length){const r=`<section class="card center"><div class="score">${RV.ok}/${RV.ids.length}</div><h2>Review done ✔</h2><p class="help">See you tomorrow – the ones you forgot come back soon.</p><button class="btn pri wide" data-tab="home">Home</button></section>`;return r}
+ const o=byLid(RV.ids[RV.i]);
+ return`<div class="qbar"><span>🔁 Review</span><span>${RV.i+1} / ${RV.ids.length}</span></div><section class="card">${cardFace(o,RV.show)}
+ ${RV.show?`<div class="row"><button class="btn" data-rv="0">😕 Forgot</button><button class="btn pri2" data-rv="1">🙂 Got it</button></div>`:`<button class="btn pri wide" data-rvshow="1">Show answer</button>`}</section>`}
+function flashDeck(){const out=[];CO.forEach(c=>{if(FC.c!=='all'&&FC.c!==c.id)return;c.lv.forEach((L,l)=>{if(!unlocked(c.id,l))return;L.ls.forEach((_,i)=>out.push(lid(c.id,l,i)))})});return shuffle(out)}
+function flashV(){if(!FC.deck)FC.deck=flashDeck();const n=FC.deck.length;
+ let x=`<section class="card"><h2>🃏 Flashcards</h2><select id="fcsel"><option value="all">All unlocked lessons</option>${CO.map(c=>`<option value="${c.id}" ${FC.c===c.id?'selected':''}>${c.i} ${esc(c.n)}</option>`).join('')}</select></section>`;
+ if(!n)return x+'<p class="help center">No unlocked lessons here yet.</p>';
+ const o=byLid(FC.deck[FC.i%n]);
+ return x+`<div class="qbar"><span>Card ${FC.i%n+1} / ${n}</span><span>${IS.learned[FC.deck[FC.i%n]]?'✅ learned':''}</span></div><section class="card">${cardFace(o,FC.show)}
+ ${FC.show?`<div class="row"><button class="btn" data-fcn="1">Next →</button><button class="btn" data-fcgo="1">Open lesson</button></div>`:`<button class="btn pri wide" data-fcshow="1">Show</button>`}</section><button class="btn ghost wide" data-fcsh="1">🔀 Shuffle</button>`}
+/* ---- code playground ---- */
+let PG={lang:'py',code:'name = "Steven"\nfor i in range(3):\n    print(f"Hello {name} – line {i+1}")',out:'',busy:false},PYO=null;
+const runnable=(c,x)=>!x.c?null:c==='python'?'py':(c==='web'&&/console\.log|const |let |=>|function /.test(x.c)&&!/^</.test(x.c.trim()))?'js':(c==='scripts'&&/^(import|from|for |def )/m.test(x.c)&&!/^#!/.test(x.c))?'py':null;
+function codeV(){return`<section class="card"><h2>💻 Try it – code playground</h2><p class="help">Change the code and run it. JavaScript runs offline; Python downloads a small engine the first time (needs internet). Files, websites and installs don’t work here – it’s for practising the language.</p>
+ <div class="seg4" style="grid-template-columns:1fr 1fr"><button class="btn ${PG.lang==='py'?'pri':''}" data-pgl="py">🐍 Python</button><button class="btn ${PG.lang==='js'?'pri':''}" data-pgl="js">🟨 JavaScript</button></div>
+ <textarea id="pgcode" class="pgc" spellcheck="false" autocapitalize="off">${esc(PG.code)}</textarea><button class="btn pri wide" data-pgrun="1" ${PG.busy?'disabled':''}>${PG.busy?'Running…':'▶ Run'}</button><pre class="pgo" id="pgout">${esc(PG.out||'Output appears here.')}</pre></section>`}
+async function runCode(){const code=$('pgcode')?$('pgcode').value:PG.code;PG.code=code;PG.busy=true;PG.out='';render();let out='';
+ try{if(PG.lang==='js'){const lg=[];const con={log:(...a)=>lg.push(a.map(v=>typeof v==='object'?JSON.stringify(v):String(v)).join(' ')),error:(...a)=>lg.push('Error: '+a.join(' '))};
+   const f=new Function('console','return (async()=>{'+code+'\n})()');await f(con);out=lg.join('\n')||'(no output – use console.log)'}
+  else{if(!PYO){if(!navigator.onLine)throw new Error('Python needs internet the first time.');PG.out='Loading Python (first time only)…';render();
+    await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.27.0/full/pyodide.js';s.onload=res;s.onerror=()=>rej(new Error('Could not download Python – check your connection.'));document.head.appendChild(s)});PYO=await loadPyodide()}
+   const lg=[];PYO.setStdout({batched:s=>lg.push(s)});PYO.setStderr({batched:s=>lg.push(s)});PYO.setStdin({stdin:()=>prompt('Input:')||''});
+   await PYO.runPythonAsync(code);out=lg.join('\n')||'(no output – use print)'}
+  IS.ran=1;isave()}catch(e){out='⚠️ '+(e&&e.message||e)}
+ PG.out=out;PG.busy=false;render();checkBadges()}
+/* ---- certification tracks ---- */
+const TRACKS=[
+ {id:'aplus',ic:'🖥️',n:'CompTIA A+',role:'IT support / service desk',url:'https://www.comptia.org/certifications/a',dom:['Mobile devices','Networking','Hardware','Virtualisation and cloud','Hardware and network troubleshooting','Operating systems','Security','Software troubleshooting','Operational procedures'],cs:['repair','theory','net','keys','cmd'],hq:[]},
+ {id:'netplus',ic:'📡',n:'CompTIA Network+',role:'Network technician / support',url:'https://www.comptia.org/certifications/network',dom:['Networking concepts','Network implementation','Network operations','Network security','Network troubleshooting'],cs:['net','cmd','theory','lab'],hq:['net']},
+ {id:'secplus',ic:'🛡️',n:'CompTIA Security+',role:'SOC analyst / security administrator',url:'https://www.comptia.org/certifications/security',dom:['General security concepts','Threats, vulnerabilities and mitigations','Security architecture','Security operations','Security programme management and oversight'],cs:['kali','net','theory','lab'],hq:['fund','malw','crypto','cloud','net']},
+ {id:'ejpt',ic:'🐉',n:'eJPT (INE)',role:'Junior penetration tester',url:'https://ine.com/security/certifications/ejpt-certification',dom:['Assessment methodologies','Host and network auditing','Host and network penetration testing','Web application penetration testing'],cs:['kali','net','cmd','web','lab'],hq:['recon','scan','sys','web','report']},
+ {id:'pl300',ic:'📊',n:'Microsoft PL-300 (Power BI Data Analyst)',role:'Data analyst',url:'https://learn.microsoft.com/credentials/certifications/data-analyst-associate/',dom:['Prepare the data','Model the data','Visualise and analyse the data','Manage and secure Power BI'],cs:['data','excel','sql'],hq:[]}
+];
+let MK=null,mkTimer=null;
+function certV(){return`<p class="help">Exam routes built from your courses. Check the official exam objectives too – exams are updated every few years.</p>`+TRACKS.map(t=>{const pct=Math.round(t.cs.reduce((a,c)=>a+cPct(c),0)/t.cs.length);return`<section class="card"><h2>${t.ic} ${esc(t.n)}</h2><p class="sub">For: ${esc(t.role)}</p><div class="track"><i style="width:${pct}%"></i></div><p class="help">Course readiness ${pct}% · best mock ${IS.mock[t.id]!=null?IS.mock[t.id]+'%':'–'}</p>
+ <details class="dd"><summary>Exam areas (${t.dom.length})</summary><ul>${t.dom.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></details>
+ <div class="row">${t.cs.map(c=>`<button class="btn sm2" data-course="${c}">${CBY[c].i} ${cPct(c)}%</button>`).join('')}</div>
+ <div class="row" style="margin-top:8px"><button class="btn pri" data-mock="${t.id}">📝 Mock exam (20 Qs · 25 min)</button><a class="btn" href="${t.url}" target="_blank" rel="noopener">Official ↗</a></div></section>`}).join('')}
+function startMock(id){const t=TRACKS.find(x=>x.id===id);let pool=[];t.cs.forEach(c=>CBY[c].lv.forEach(L=>L.qs.forEach(q=>pool.push(q))));HQ.filter(q=>t.hq.includes(q.t)).forEach(q=>pool.push({q:q.q,o:q.o,e:q.e}));
+ MK={t:id,qs:shuffle(pool).slice(0,20).map(q=>{const o=shuffle(q.o);return{q:q.q,o,a:o.indexOf(q.o[0]),e:q.e}}),i:0,ans:[],end:Date.now()+25*60000,done:false};
+ clearInterval(mkTimer);mkTimer=setInterval(()=>{const el=$('mkt');if(!MK||MK.done){clearInterval(mkTimer);return}const s=Math.max(0,Math.round((MK.end-Date.now())/1000));if(el)el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0){finishMock();render()}},1000);tab='mock';render();scrollTo(0,0)}
+function finishMock(){if(!MK||MK.done)return;MK.done=true;clearInterval(mkTimer);const r=MK.ans.filter((a,i)=>a===MK.qs[i].a).length,p=Math.round(r/MK.qs.length*100);IS.mock[MK.t]=Math.max(IS.mock[MK.t]||0,p);isave();checkBadges()}
+function mockV(){if(!MK)return certV();const t=TRACKS.find(x=>x.id===MK.t);
+ if(MK.done){const r=MK.ans.filter((a,i)=>a===MK.qs[i].a).length,p=Math.round(r/MK.qs.length*100);return`<section class="card center"><div class="score">${p}%</div><h2>${p>=75?'Pass standard ✔':'Keep going'}</h2><p class="help">${r}/${MK.qs.length} correct. Aim for 75%+ on mocks before booking the real exam.</p><button class="btn pri wide" data-tab="cert">Back to exam routes</button></section>`+
+  MK.qs.map((q,i)=>MK.ans[i]===q.a?'':`<section class="card"><p><b>${esc(q.q)}</b></p><p class="g">✔ ${esc(q.o[q.a])}</p><p class="help">${esc(q.e)}</p></section>`).join('')}
+ const q=MK.qs[MK.i],a=MK.ans[MK.i];
+ return`<div class="qbar"><span>${t.ic} ${esc(t.n)} mock</span><span>⏱ <b id="mkt">25:00</b> · ${MK.i+1}/${MK.qs.length}</span></div><section class="card"><p class="qn">${esc(q.q)}</p><div class="opts">${q.o.map((o,k)=>`<button class="opt ${a===k?'sel':''}" data-mka="${k}">${esc(o)}</button>`).join('')}</div>
+ <div class="row" style="margin-top:10px"><button class="btn" data-mkp="1" ${MK.i?'':'disabled'}>← Back</button>${MK.i<MK.qs.length-1?`<button class="btn pri" data-mkn="1">Next →</button>`:`<button class="btn pri" data-mkf="1">Finish</button>`}</div></section><p class="help center">Answers are marked at the end, like the real exam.</p>`}
+/* ---- interview prep ---- */
+const IVQ=[
+ ['💻','Software developer',[
+  ['Tell me about a project you built.','Pick one project. Say the problem, what you built and with what (e.g. Python, SQL, GitHub), one difficulty and how you solved it, and the result. Keep it to 2 minutes.','Use the STAR method: Situation, Task, Action, Result.'],
+  ['What is the difference between a list and a dictionary in Python?','A list is an ordered collection accessed by position (index from 0). A dictionary stores key–value pairs and finds a value by its key very quickly.','Give a tiny example of each.'],
+  ['How do you use Git day to day?','I pull the latest changes, create a branch for the feature, commit small changes with clear messages, push and open a pull request for review before merging.',''],
+  ['How would you find a bug in code you didn’t write?','Reproduce it, read the error and logs, narrow down where it happens (print/logging or a debugger, git bisect if it’s new), write a test that fails, fix it, and check the test passes.',''],
+  ['What is an API?','A defined way for programs to talk to each other – for example a web API where my app sends an HTTP request and gets JSON back.',''],
+  ['How do you stop SQL injection?','Never paste user input into SQL text; use parameterised queries or an ORM, validate input, and give the database user only the permissions it needs.',''],
+  ['How do you keep learning?','Daily practice in my learning app, small projects on GitHub, reading documentation, and building something real every month.','Mention your actual routine.'],
+  ['Why do you want to be a developer?','Connect it to something true for you – e.g. I already build my own apps for work and family, and I enjoy solving problems with code.','Be specific and honest.']]],
+ ['📈','Data analyst',[
+  ['Walk me through how you would analyse a new dataset.','Clarify the business question, check the data source, clean it (duplicates, blanks, types), explore it, analyse, visualise the key findings and recommend an action.',''],
+  ['What is the difference between WHERE and HAVING?','WHERE filters rows before grouping; HAVING filters groups after GROUP BY, usually on an aggregate like SUM or COUNT.',''],
+  ['How do you handle missing data?','Find out why it’s missing, then decide: remove rows, fill with a sensible value, or flag it – and say in the report what I did.',''],
+  ['Explain a VLOOKUP/XLOOKUP to a non-technical person.','It’s like looking up a name in a phone book: you give it the name and it brings back the number from the same row.',''],
+  ['What makes a good dashboard?','A clear purpose, 3–5 key numbers, simple charts with titles that state the finding, filters for the people using it, and fast loading.',''],
+  ['Mean or median – when do you use each?','Median when there are extreme values (like house prices); mean when the data is fairly symmetrical.',''],
+  ['Tell me about a time your analysis changed a decision.','Use a real example – even from your own work or projects – with the numbers and the result.','STAR method.'],
+  ['How do you check your work is correct?','Reconcile totals with the source, sense-check numbers, have someone review, and document the steps so they can be repeated.','']]],
+ ['🖥️','IT support',[
+  ['A user says "the internet is down". What do you do?','Ask what exactly fails and since when, check if others are affected, check the cable/Wi-Fi, IP address (ipconfig), ping the gateway and 8.8.8.8, test DNS, then escalate with notes.',''],
+  ['How do you deal with a frustrated user?','Listen, stay calm, repeat back the problem, give a realistic timescale, keep them updated and follow up when it’s fixed.',''],
+  ['What is the difference between an incident and a problem?','An incident is something broken now; a problem is the underlying cause of one or more incidents.','ITIL language.'],
+  ['A laptop is very slow. Steps?','Check Task Manager, startup apps, disk space and health, updates, malware scan, RAM; then consider an SSD or more RAM.',''],
+  ['What is DHCP and DNS?','DHCP gives devices IP addresses automatically; DNS turns names like google.com into IP addresses.',''],
+  ['How do you prioritise tickets?','By impact and urgency – many users or a business-critical system first – and by the agreed service levels.',''],
+  ['How would you reset a user’s password securely?','Verify the user’s identity using the agreed process, reset it, force a change at next login, and never send passwords insecurely.',''],
+  ['Why IT support?','I enjoy fixing problems and helping people, and I already repair devices and run my own home lab.','Be specific.']]],
+ ['🛡️','SOC analyst / cyber',[
+  ['What is the CIA triad?','Confidentiality, integrity and availability – the three goals security protects.',''],
+  ['You see many failed logins on one account. What next?','Check the source IPs and times, whether any login succeeded, if other accounts are targeted (spraying), lock or reset as per policy, block the source, and document the incident.',''],
+  ['What is phishing and how do you spot it?','Fake messages to steal details or install malware. Signs: urgency, odd sender address, mismatched links, unexpected attachments.',''],
+  ['Explain the difference between IDS and IPS.','An IDS detects and alerts; an IPS sits inline and can block traffic.',''],
+  ['What is a SIEM?','A system that collects logs from many sources, correlates them and raises alerts – e.g. Splunk, Microsoft Sentinel, Wazuh.',''],
+  ['What would you do in the first hour of a ransomware incident?','Isolate affected machines from the network, don’t power them off without guidance, inform the incident lead, preserve evidence, identify the scope and follow the response plan.',''],
+  ['What have you built in your home lab?','Describe your isolated lab: firewall, VLANs, Kali, targets, Wazuh – and one detection you wrote.','Show evidence.'],
+  ['Why is written permission important in testing?','Without it, testing is illegal under the Computer Misuse Act 1990; the scope defines exactly what may be tested.','']]]
+];
+let ivR=0,ivOpen=null,ivT=null;
+function ivV(){const[ic,n,qs]=IVQ[ivR];return`<section class="card"><h2>🎤 Interview prep</h2><div class="seg4">${IVQ.map((r,i)=>`<button class="btn ${ivR===i?'pri':''}" data-ivr="${i}">${r[0]} ${esc(r[1].split(' ')[0])}</button>`).join('')}</div><p class="help">Read the question, answer OUT LOUD (2-minute timer), then compare with the model answer. ${Object.keys(IS.iv).length} practised.</p></section>`+
+ qs.map(([q,a,tip],i)=>{const id=ivR+'.'+i,o=ivOpen===id;return`<section class="card"><button class="thead" data-ivo="${id}"><span>${IS.iv[id]?'✅ ':''}${esc(q)}</span><span class="pc">${o?'▴':'▾'}</span></button>${o?`<div class="row" style="margin:8px 0"><button class="btn" data-ivt="1">⏱ <span id="ivtime">2:00</span></button></div><details class="dd"><summary>Show model answer</summary><p>${esc(a)}</p>${tip?`<p class="help">💡 ${esc(tip)}</p>`:''}</details><button class="btn ${IS.iv[id]?'':'pri2'} wide" data-ivd="${id}">${IS.iv[id]?'↩ Not practised':'✔ Practised'}</button>`:''}</section>`}).join('')}
+/* ---- CV builder ---- */
+function cvText(){const lines=[];const skills=CO.map(c=>{const l=CBY[c.id].lv.reduce((a,_,i)=>a+(passedL(c.id,i)?1:0),0);return l?`${c.n} – ${LVN[l-1]} level (${l}/${c.lv.length} levels)`:null}).filter(Boolean);
+ const projs=PROJECTS.filter((p,i)=>p[4].every((_,k)=>IS.proj[i+'.'+k])).map(p=>p[1]);const mocks=TRACKS.filter(t=>IS.mock[t.id]!=null).map(t=>`${t.n} – mock exam best ${IS.mock[t.id]}%`);
+ lines.push((IS.cv.name||'Your Name').toUpperCase());lines.push(IS.cv.head||'Aspiring IT professional – self-taught through structured courses, projects and a home lab');lines.push('');
+ lines.push('TECHNICAL SKILLS');lines.push(...(skills.length?skills.map(s=>'• '+s):['• (Pass course levels to fill this in)']));lines.push('');
+ if(projs.length){lines.push('PROJECTS');lines.push(...projs.map(p=>'• '+p));lines.push('')}
+ if(IS.jobs.length){const pr=IS.jobs.reduce((a,j)=>a+(+j.c||0)-(+j.p||0),0);lines.push('DEVICE REPAIR');lines.push(`• Diagnosed and repaired ${IS.jobs.length} laptops/phones/tablets (logged fault, parts, time and outcome)`);lines.push('')}
+ if(mocks.length){lines.push('CERTIFICATION PREPARATION');lines.push(...mocks.map(m=>'• '+m));lines.push('')}
+ lines.push('ABOUT ME');lines.push(`Hands-on learner with ${allLearned()} lessons and ${levelsPassed()} assessed levels completed across ${CO.filter(c=>cDone(c.id)).length} IT subjects. I document my work on GitHub and practise in an isolated home lab.`);
+ return lines.join('\n')}
+function cvV(){return`<section class="card"><h2>📄 CV & LinkedIn builder</h2><p class="help">Filled in from your passed levels, finished projects, repair log and mock exams. Edit your name and headline, then copy it into your CV or LinkedIn.</p>
+ <label>Name<input type="text" id="cvn" value="${esc(IS.cv.name)}"></label><label>Headline<input type="text" id="cvh" value="${esc(IS.cv.head)}" placeholder="e.g. Junior Data Analyst | Excel · SQL · Python · Power BI"></label>
+ <pre class="cvout" id="cvout">${esc(cvText())}</pre><button class="btn pri wide" data-cvcopy="1">📋 Copy</button><p class="help">Only claim what you can show in an interview – every line here is backed by your app progress.</p></section>`}
+/* ---- repair job log ---- */
+function jobsV(){const J=IS.jobs,inc=J.reduce((a,j)=>a+(+j.c||0),0),par=J.reduce((a,j)=>a+(+j.p||0),0),hrs=J.reduce((a,j)=>a+(+j.h||0),0),pr=inc-par;
+ return`<section class="card"><h2>🧾 Repair job log</h2><div class="stats3"><div><div class="big">${J.length}</div><span class="sub">jobs</span></div><div><div class="big">£${Math.round(pr)}</div><span class="sub">profit</span></div><div><div class="big">£${hrs?Math.round(pr/hrs):0}</div><span class="sub">per hour</span></div></div>
+ <div class="two"><label>Device<input type="text" id="jd" placeholder="e.g. Dell Latitude 5490"></label><label>Fault<input type="text" id="jf" placeholder="e.g. won't charge"></label><label>Parts £<input type="number" inputmode="decimal" id="jp"></label><label>Hours<input type="number" inputmode="decimal" id="jh"></label><label>Charged / sold £<input type="number" inputmode="decimal" id="jc"></label><label>Result<select id="jr"><option>Fixed</option><option>Partly fixed</option><option>Not fixed</option><option>For parts</option></select></label></div>
+ <button class="btn pri wide" data-jadd="1">+ Add job</button></section>`+
+ (J.length?`<section class="card">${J.slice().reverse().map((j,k)=>{const i=J.length-1-k;return`<div class="hrow"><span><b>${esc(j.d)}</b><span class="sub">${esc(j.f)} · ${esc(j.r)} · ${j.dt}</span></span><span>£${Math.round((+j.c||0)-(+j.p||0))} <button class="x" data-jdel="${i}">✕</button></span></div>`}).join('')}<button class="btn wide" data-jcsv="1">📋 Copy as CSV</button></section>`:'')}
+/* ---- ask a question ---- */
+let ASK=null,asking=false;
+const getAK=()=>{try{return localStorage.getItem('yil-ai-key')||''}catch(e){return''}};
+function askAPI(key){return{json:async(prompt)=>{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:1500,messages:[{role:'user',content:prompt}]})});
+ if(r.status===401||r.status===403)throw new Error('Your API key was refused – check it.');if(!r.ok)throw new Error('Request failed ('+r.status+').');const j=await r.json(),t=(j.content||[]).map(c=>c.text||'').join('');const a=t.indexOf('{'),z=t.lastIndexOf('}');return JSON.parse(t.slice(a,z+1))}}}
+(function(){const cl=window.claude;if(cl&&typeof cl.use==='function'){cl.use('sample').then(s=>{ASK=s||false}).catch(()=>{ASK=false})}else ASK=false})();
+function askV(){const can=ASK||getAK();return`<section class="card"><h2>💬 Ask a question</h2><p class="help">Ask anything about IT, coding, data, networks, repairs or security, and get a plain-English answer. Needs internet.</p>
+ ${can?`<textarea id="askq" rows="3" placeholder="e.g. What is the difference between a switch and a router?"></textarea><button class="btn pri wide" data-ask="1" ${asking?'disabled':''}>${asking?'Thinking…':'Ask'}</button>${getAK()&&!ASK?'<button class="btn ghost wide" data-akdel="1">Remove API key</button>':''}`:
+ `<p class="help"><b>To turn this on:</b> add your own Claude API key (from console.anthropic.com → API keys, pay-as-you-go – a question costs about 1p). It is saved only on this phone.</p><input type="password" id="akey" placeholder="sk-ant-…" autocomplete="off"><button class="btn pri wide" data-aksave="1">Save key</button>`}</section>`+
+ IS.asks.slice().reverse().slice(0,20).map(a=>`<section class="card"><p><b>❓ ${esc(a.q)}</b></p><div class="ans">${esc(a.a).replace(/\n/g,'<br>')}</div><span class="sub">${a.d}</span></section>`).join('')}
+async function doAsk(){const q=($('askq')||{}).value||'';if(!q.trim()){toast('Type a question');return}const S=ASK||askAPI(getAK());asking=true;render();
+ try{const r=await S.json(`You are a friendly UK IT tutor in a learning app for someone becoming a developer, data analyst, IT support technician or ethical hacker. Answer the question below in plain English, short paragraphs, with a small example if useful. Keep it under 250 words. Only give security testing advice for systems the person owns or has written permission to test; refuse anything that would help attack other people’s systems. Reply ONLY as JSON: {"answer":"..."}\n\nQuestion: ${q}`);
+  IS.asks.push({q,a:String(r.answer||'').trim(),d:today()});IS.asks=IS.asks.slice(-50);isave()}catch(e){toast(e.message||'Something went wrong')}
+ asking=false;render()}
+/* ---- wiring ---- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rv],[data-rvshow],[data-fcn],[data-fcshow],[data-fcgo],[data-fcsh],[data-pgl],[data-pgrun],[data-trycode],[data-mock],[data-mka],[data-mkn],[data-mkp],[data-mkf],[data-ivr],[data-ivo],[data-ivt],[data-ivd],[data-cvcopy],[data-jadd],[data-jdel],[data-jcsv],[data-ask],[data-aksave],[data-akdel],[data-goal]');if(!b)return;e.stopImmediatePropagation();const d=b.dataset,y=scrollY;
+ if(d.rvshow){RV.show=true;render();return}
+ if(d.rv!=null){const id=RV.ids[RV.i],r=IS.rev[id];if(d.rv==='1'){r.s=Math.min(r.s+1,IVL.length-1);r.due=addD(IVL[r.s]);RV.ok++}else{r.s=0;r.due=addD(1)}IS.revN=(IS.revN||0)+1;bump(1);isave();RV.i++;RV.show=false;render();checkBadges();return}
+ if(d.fcshow){FC.show=true;render();return}if(d.fcn){FC.i++;FC.show=false;render();return}if(d.fcsh){FC.deck=null;FC.i=0;FC.show=false;render();return}
+ if(d.fcgo){const[c,l,i]=FC.deck[FC.i%FC.deck.length].split('.');openCourse(c,+l,+i);return}
+ if(d.pgl){PG.code=$('pgcode').value;PG.lang=d.pgl;if(PG.lang==='js'&&/print\(/.test(PG.code))PG.code='const name = "Steven";\nfor (let i = 1; i <= 3; i++) {\n  console.log(`Hello ${name} – line ${i}`);\n}';else if(PG.lang==='py'&&/console\.log/.test(PG.code))PG.code='name = "Steven"\nfor i in range(3):\n    print(f"Hello {name} – line {i+1}")';PG.out='';render();return}
+ if(d.pgrun){runCode();return}
+ if(d.trycode){const[c,l,i]=d.trycode.split('.');const x=CBY[c].lv[+l].ls[+i];PG.lang=runnable(c,x);PG.code=x.c;PG.out='';if(NAVT.includes(tab))prevTab=tab;else prevTab='course';tab='code';render();scrollTo(0,0);return}
+ if(d.mock){startMock(d.mock);return}
+ if(d.mka!=null){MK.ans[MK.i]=+d.mka;render();return}if(d.mkn){MK.i++;render();scrollTo(0,0);return}if(d.mkp){MK.i--;render();return}
+ if(d.mkf){const un=MK.qs.length-MK.ans.filter(a=>a!=null).length;if(un&&!confirm(un+' unanswered – finish anyway?'))return;finishMock();render();scrollTo(0,0);return}
+ if(d.ivr!=null){ivR=+d.ivr;ivOpen=null;render();return}if(d.ivo){ivOpen=ivOpen===d.ivo?null:d.ivo;render();scrollTo(0,y);return}
+ if(d.ivt){clearInterval(ivT);let s=120;ivT=setInterval(()=>{s--;const el=$('ivtime');if(!el||s<0){clearInterval(ivT);if(el)el.textContent='Time!';return}el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},1000);return}
+ if(d.ivd){if(IS.iv[d.ivd])delete IS.iv[d.ivd];else{IS.iv[d.ivd]=1;bump(1)}isave();render();scrollTo(0,y);checkBadges();return}
+ if(d.cvcopy){const t=cvText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied ✔')).catch(()=>{const r=document.createRange();r.selectNodeContents($('cvout'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Selected – press Copy')});return}
+ if(d.jadd){const j={d:$('jd').value.trim(),f:$('jf').value.trim(),p:$('jp').value,h:$('jh').value,c:$('jc').value,r:$('jr').value,dt:today()};if(!j.d){toast('Add the device');return}IS.jobs.push(j);isave();render();toast('Job saved 🔧');checkBadges();return}
+ if(d.jdel!=null){IS.jobs.splice(+d.jdel,1);isave();render();return}
+ if(d.jcsv){const t='Date,Device,Fault,Parts,Hours,Charged,Result\n'+IS.jobs.map(j=>[j.dt,j.d,j.f,j.p,j.h,j.c,j.r].map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>toast('CSV copied ✔'));return}
+ if(d.ask){doAsk();return}
+ if(d.aksave){const k=($('akey')||{}).value||'';if(!/^sk-ant-/.test(k.trim())){toast('That doesn’t look like a Claude API key');return}try{localStorage.setItem('yil-ai-key',k.trim())}catch(x){}render();toast('Key saved');return}
+ if(d.akdel){try{localStorage.removeItem('yil-ai-key')}catch(x){}render();return}
+ if(d.goal){IS.goal=+d.goal;isave();render();return}
+},true);
+document.addEventListener('change',e=>{const el=e.target;if(el.id==='fcsel'){FC.c=el.value;FC.deck=null;FC.i=0;FC.show=false;render()}});
+document.addEventListener('input',e=>{const el=e.target;if(el.id==='cvn'||el.id==='cvh'){IS.cv[el.id==='cvn'?'name':'head']=el.value;isave();const o=$('cvout');if(o)o.textContent=cvText()}else if(el.id==='pgcode')PG.code=el.value});
 
 
 document.addEventListener('input',e=>{if(e.target.id==='srch'){search=e.target.value;const p=e.target.selectionStart;render();const s=$('srch');s.focus();s.setSelectionRange(p,p)}
