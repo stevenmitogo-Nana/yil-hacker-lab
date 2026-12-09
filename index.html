@@ -3,10 +3,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c1410">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Hacker Lab">
-<meta name="description" content="Ethical hacking exam study: topics, practice questions, cheat sheets and legal labs – works offline">
+<meta name="apple-mobile-web-app-title" content="IT Courses">
+<meta name="description" content="IT Courses – software developer, data analyst, cybersecurity and IT support courses with levels, tests, projects and a home-lab guide. Works offline.">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>YIL Hacker Lab</title>
+<title>YIL IT Courses</title>
 <style>
 :root{--c:#0c1410;--c2:#16a34a;--bg:#f4f5f7;--card:#fff;--ink:#14171c;--mute:#5d6470;--line:#e2e5ea;--g:#1f9d55;--a:#d98a00;--r:#d23c3c}
 @media (prefers-color-scheme:dark){:root{--bg:#0e1014;--card:#181b21;--ink:#eef0f3;--mute:#9aa2ad;--line:#2a2f37}}
@@ -53,8 +53,33 @@ nav button{font-size:13px!important;min-height:56px;justify-content:center;posit
 .hubt{border:1px solid var(--line);background:var(--card);color:var(--ink,inherit);border-radius:14px;min-height:84px;padding:10px 6px;font:700 15.5px/1.2 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;text-align:center}
 .hubt span{font-size:28px;line-height:1}.hubo.sm .hubt{min-height:66px;font-size:13.5px;gap:4px;padding:8px 2px}.hubo.sm .hubt span{font-size:22px}.hubt:active{transform:scale(.97)}
 .qk{padding:10px!important}.qk h3{margin:2px 4px 8px;font-size:15px}
+
+.hero2{background:linear-gradient(135deg,color-mix(in srgb,#22c55e 12%,var(--card)),var(--card))}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ctile{display:flex;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 8px;cursor:pointer;font:inherit;min-height:74px}
+.ctile .ring{flex:none}.ct{display:flex;flex-direction:column;min-width:0}.ct b{font-size:14.5px;line-height:1.2}.ct .sub{font-size:12px}.cic{font-size:20px}
+.crow{display:flex;gap:12px;width:100%;text-align:left;cursor:pointer;color:var(--ink);font:inherit;align-items:flex-start}.crow .cr{flex:1;display:flex;flex-direction:column;gap:2px}.big2{font-size:34px;line-height:1}
+.lrow2{display:flex;gap:12px;align-items:center;width:100%;border:1px solid var(--line);background:color-mix(in srgb,#22c55e 8%,var(--card));color:var(--ink);border-radius:14px;padding:12px;text-align:left;cursor:pointer;font:inherit}.lrow2 .ci{font-size:28px}.lrow2 span{flex:1;display:flex;flex-direction:column}.lrow2 .go{flex:none;font-size:26px;color:var(--mute)}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.rung{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;font:inherit}.rung span{font-size:18px}.rung b{font-size:13px}.rung small{font-size:10.5px;color:var(--mute)}
+.rung.done{border-color:#22c55e}.rung.lock{opacity:.55}.rung.cur{outline:3px solid #16a34a;outline-offset:1px}
+.lhd{display:flex;justify-content:space-between;align-items:center;gap:8px}.chip2{background:color-mix(in srgb,#22c55e 18%,transparent);color:#15803d;border-radius:999px;padding:3px 10px;font-weight:800;font-size:13px;white-space:nowrap}
+.lockmsg{background:color-mix(in srgb,#d98a00 14%,transparent);border-radius:10px;padding:10px;margin:8px 0 0}
+.les h3{margin:0 0 8px;font-size:17px}.les.locked{opacity:.55}.les.learned{border-color:#22c55e}.les p{margin:6px 0;font-size:15px}
+.lb{color:#16a34a}.ex{background:color-mix(in srgb,#22c55e 8%,var(--bg));border-radius:10px;padding:10px 12px;font-size:14.5px;margin:8px 0}.ex b{color:#16a34a}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}.kg{display:inline-flex;align-items:center;gap:3px}.kg i{color:var(--mute);font-style:normal}
+kbd{font:600 13.5px ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:2px 7px;background:var(--bg)}
+pre.code{background:#0c1410;color:#d1fae5;border-radius:10px;padding:10px 12px;overflow-x:auto;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;margin:4px 0 8px;white-space:pre}
+.btn.pri2{background:#16a34a;border-color:#16a34a;color:#fff}.btn.sm2{min-height:36px;padding:4px 10px;font-size:13px;flex:none}
+.fr{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:10px 2px;font:inherit;cursor:pointer}.fr b{display:block}
+.prow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:8px 0;text-align:left;font:inherit;cursor:pointer}.prow .track{grid-column:1/3}.lvdots{font-size:13px}
+.pstep{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.pn{flex:none;width:28px;height:28px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}.pt{flex:1;display:flex;flex-direction:column}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}.chk input{width:22px;height:22px;accent-color:#16a34a;flex:none;margin-top:1px}
+.seg4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.seg4 .btn{padding:8px 2px;font-size:14px;min-height:40px}
+.price{color:#b45309;font-weight:800;margin:4px 0}.tag{display:inline-block;background:var(--line);border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700}
+.mini{font-size:15px;margin:10px 0 4px}.hubo.sm3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.hubo.sm3 .hubt{min-height:66px;font-size:13px;gap:4px;padding:8px 2px}.hubo.sm3 .hubt span{font-size:22px}
 </style></head>
-<body><header><button id="backb" class="backb" hidden aria-label="Back">‹</button><img src="icon-192.png" alt=""><h1>Hacker Lab</h1></header>
+<body><header><button id="backb" class="backb" hidden aria-label="Back">‹</button><img src="icon-192.png" alt=""><h1>IT Courses</h1></header>
 <main id="view"></main><nav id="mnav"></nav><div id="toast" role="status"></div>
 <script>// ---------- study topics (common to CEH, PenTest+, eJPT, Security+) ----------
 const DOMAINS=[
@@ -184,7 +209,7 @@ HQ.forEach((q,i)=>q.id='h'+i);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const allSubs=DOMAINS.flatMap(([k,,s])=>s.map((x,i)=>k+':'+i));
 const LV=['Not started','Learning','Confident'];
-let tab='plan',open=null,Qz=null,cq=0,search='';
+let tab='home',open=null,Qz=null,cq=0,search='';
 
 function weekMins(){const t=new Date(),m=new Date(t);m.setDate(t.getDate()-((t.getDay()+6)%7));const ms=ds(m);return st.log.filter(l=>l.d>=ms).reduce((a,l)=>a+l.m,0)}
 function streak(){const days=new Set(st.log.map(l=>l.d));let n=0,d=new Date();if(!days.has(ds(d)))d.setDate(d.getDate()-1);while(days.has(ds(d))){n++;d.setDate(d.getDate()-1)}return n}
@@ -198,7 +223,7 @@ function planV(){const left=st.date?Math.ceil((new Date(st.date+'T09:00')-new Da
  ${st.log.slice(-5).reverse().map(l=>`<div class="hrow"><span>${new Date(l.d+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})} · ${esc(l.t==='lab'?'🧪 Practice lab':(DOMAINS.find(d=>d[0]===l.t)||['',''])[1])}</span><b>${l.m} min</b></div>`).join('')}</section>
  <section class="card"><h2>My exam</h2><div class="two"><label>Exam<select id="ex"><option value="">Choose…</option>${EXAMS.map(x=>`<option ${x===st.exam?'selected':''}>${esc(x)}</option>`).join('')}</select></label><label>Exam date<input id="ed" type="date" value="${st.date}"></label>
  <label>Hours per week goal<input id="gh" type="number" inputmode="numeric" value="${st.goalH}"></label></div><p class="help">The topics here are common to CEH, PenTest+, eJPT and Security+. Check your exam's official objectives too.</p></section>
- <section class="card center"><h2>Share YIL Hacker Lab</h2><img src="qr.svg" alt="QR code" class="qr"><p class="help">stevenmitogo-nana.github.io/yil-hacker-lab/</p>${navigator.share?'<button class="btn" data-go="share">Share link</button>':''}
+ <section class="card center"><h2>Share YIL IT Courses</h2><img src="qr.svg" alt="QR code" class="qr"><p class="help">stevenmitogo-nana.github.io/yil-hacker-lab/</p>${navigator.share?'<button class="btn" data-go="share">Share link</button>':''}
  <div class="row" style="margin-top:8px"><button class="btn" data-go="exp">Save backup</button><label class="btn" style="text-align:center">Restore<input type="file" id="imp" accept=".json" hidden></label></div></section>`}
 function topicsV(){return`<p class="help">Tap a topic, then mark each part as you learn it. ${progress()}% done.</p>${DOMAINS.map(([k,n,subs])=>{const v=subs.reduce((a,_,i)=>a+(st.topics[k+':'+i]||0),0),p=Math.round(v/(subs.length*2)*100);
  return`<section class="card topic"><button class="thead" data-open="${k}"><span>${esc(n)}</span><span class="pc">${p}%</span></button><div class="track"><i style="width:${p}%"></i></div>
@@ -222,15 +247,717 @@ function labsV(){return`<section class="card warn">Practise <b>only</b> on these
  <section class="card"><h2>🏁 Rooms / boxes I've finished</h2><div class="two"><input type="text" id="lbn" placeholder="e.g. THM – Nmap room"><button class="btn pri" data-go="addlab">Add</button></div>
  ${st.labs.slice().reverse().map((l,i)=>`<div class="hrow"><span>✅ ${esc(l.n)}</span><span class="sub">${new Date(l.d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})} <button class="x" data-dl="${st.labs.length-1-i}">✕</button></span></div>`).join('')||'<p class="help">None yet – start with TryHackMe "Pre Security".</p>'}</section>`}
 
-const NAVB=[['plan', '🎯', 'Plan'], ['topics', '📚', 'Topics'], ['quiz', '❓', 'Quiz'], ['cheat', '📄', 'Cheat sheet'], ['labs', '🧪', 'Labs']],NAVT=NAVB.map(x=>x[0]),HUBO=[['topics', '📚', 'Topics'], ['quiz', '❓', 'Quiz'], ['cheat', '📄', 'Cheat sheet'], ['labs', '🧪', 'Labs']];let prevTab='plan';
-function hubO(list,cls){return`<div class="hubo ${cls||''}" style="--hn:${Math.min(4,list.length)}">${list.map(([t,i,l])=>`<button class="hubt" data-tab="${t}"><span>${i}</span>${l}</button>`).join('')}</div>`}
-function moreV(){return`<section class="card"><h2>Where to?</h2>${hubO(HUBO)}</section>`}
-function quickV(){return`<section class="card qk"><h3>Go to</h3>${hubO(HUBO.filter(h=>['topics', 'quiz', 'cheat', 'labs'].includes(h[0])),'sm')}</section>`}
-function navR(){const cur=NAVT.includes(tab)?tab:'more';const m=document.getElementById('mnav');if(m)m.innerHTML=NAVB.map(([t,i,l])=>`<button data-tab="${t}" class="${cur===t?'on':''}"><span>${i}</span>${l}</button>`).join('');const bk=document.getElementById('backb');if(bk)bk.hidden=NAVT.includes(tab)}
-function render(){navR();_render0();if(tab==='plan')document.getElementById('view').insertAdjacentHTML('afterbegin',quickV())}
-function _render0(){
- $('view').innerHTML=tab==='more'?moreV():tab==='plan'?planV():tab==='topics'?topicsV():tab==='quiz'?quizV():tab==='cheat'?cheatV():labsV()}
 function saveFile(name,text){const f=new File([text],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})&&/Android|iPhone|iPad/i.test(navigator.userAgent)){navigator.share({files:[f]}).catch(()=>{});return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500)}
+/* ===== course builder ===== */
+const CO=[];let _c,_l;
+function course(id,i,n,d){_c={id,i,n,d,lv:[]};CO.push(_c)}
+function lvl(n){_l={n,ls:[],qs:[]};_c.lv.push(_l)}
+function les(t,k,c,m,f,x){_l.ls.push({t,k,c,m,f,x})}
+function qq(q,o,e){_l.qs.push({q,o,e})}
+/* ===== COURSES part 1 ===== */
+course('keys','⌨️','Keyboard shortcuts','Be fast on the machine – Windows, browser and code editor keys. Speed here multiplies everything else.');
+lvl('Everyday essentials');
+les('Copy, cut and paste','Ctrl+C · Ctrl+X · Ctrl+V','','Ctrl+C copies what is selected, Ctrl+X removes it and keeps a copy, Ctrl+V puts the copy where the cursor is.','Moving text, files, cells and code without the mouse.','Select a paragraph, Ctrl+X, click lower down, Ctrl+V = the paragraph has moved.');
+les('Undo and redo','Ctrl+Z · Ctrl+Y','','Ctrl+Z steps backwards through your last actions; Ctrl+Y (or Ctrl+Shift+Z) steps forward again.','Fixing a mistake instantly – deleted text, a moved file, a broken formula.','You delete a whole Excel column by accident: Ctrl+Z and it is back.');
+les('Save and find','Ctrl+S · Ctrl+F','','Ctrl+S saves the file to disk. Ctrl+F opens a search box in almost every program.','Saving often protects work from crashes; Ctrl+F finds a word in a 50-page document or web page.','Habit: type a bit, Ctrl+S. In a long log file, Ctrl+F "error" jumps to each problem.');
+les('Select all and switch windows','Ctrl+A · Alt+Tab','','Ctrl+A selects everything in the current box or file. Alt+Tab flips between open windows – hold Alt and tap Tab to choose.','Copying a whole file; jumping between tutorial and code.','Hold Alt, tap Tab twice to go two windows back.');
+qq('Which keys undo your last action?',['Ctrl+Z','Ctrl+U','Ctrl+Y','Alt+Z'],'Ctrl+Z undoes; Ctrl+Y redoes.');
+qq('Ctrl+X does what?',['Removes the selection and keeps a copy to paste','Closes the program','Copies without removing','Deletes for good'],'Cut = copy + remove.');
+qq('What switches between open windows?',['Alt+Tab','Ctrl+Tab only','Win+L','Ctrl+W'],'Alt+Tab lists all open windows.');
+qq('Which shortcut finds a word on a web page?',['Ctrl+F','Ctrl+H','Ctrl+G','F5'],'Ctrl+F = Find.');
+lvl('Windows power keys');
+les('Windows key combos','Win+E · Win+D · Win+L','','Win+E opens File Explorer, Win+D shows the desktop, Win+L locks the PC.','Win+L every time you leave your desk keeps your work and accounts safe.','Leaving for a coffee: Win+L. Back: PIN in.');
+les('Snap windows','Win+← / Win+→','','Pins the current window to the left or right half of the screen.','Side-by-side work: tutorial on one side, code or Excel on the other.','Win+← on the browser, then pick VS Code for the right half.');
+les('Run box and search','Win+R · Win+S','','Win+R opens Run: type a program name (cmd, powershell, notepad) and press Enter. Win+S searches apps and settings.','Opening tools by name in two seconds.','Win+R, type cmd, Enter = Command Prompt.');
+les('Task Manager and screenshots','Ctrl+Shift+Esc · Win+Shift+S','','Ctrl+Shift+Esc opens Task Manager straight away. Win+Shift+S lets you snip part of the screen to the clipboard.','Killing a frozen program; capturing an error message for a ticket or report.','A program freezes: Ctrl+Shift+Esc → select it → End task.');
+qq('Which combo locks Windows?',['Win+L','Win+D','Ctrl+L','Alt+F4'],'L for Lock.');
+qq('Win+R is used to…',['Open the Run box to start a program by name','Restart the PC','Rename a file','Refresh a page'],'Type cmd, powershell, etc.');
+qq('The fastest way to open Task Manager is…',['Ctrl+Shift+Esc','Ctrl+Alt+T','Win+T','Alt+Esc'],'One step, no menu.');
+qq('Win+Shift+S does what?',['Snips part of the screen','Saves as','Shuts down','Opens settings'],'The snip goes to the clipboard.');
+lvl('Browser and editor');
+les('Browser tabs','Ctrl+T · Ctrl+W · Ctrl+Shift+T','','New tab, close tab, and reopen the tab you just closed.','Research without losing pages.','Closed the wrong tab? Ctrl+Shift+T brings it back with its history.');
+les('Hard refresh and dev tools','Ctrl+Shift+R · F12','','Ctrl+Shift+R reloads ignoring the cache. F12 opens Developer Tools (Elements, Console, Network).','Web developers see their latest CSS; analysts and testers inspect requests and errors.','You change CSS, nothing happens – Ctrl+Shift+R.');
+les('Comment out code (VS Code)','Ctrl+/','','Turns the current line(s) into a comment, or back again.','Switching code off temporarily to test something.','A line might cause an error: Ctrl+/ it, run again, see if the error goes.');
+les('Move lines and multi-cursor (VS Code)','Alt+↑/↓ · Alt+Click · Ctrl+D','','Alt+↑/↓ moves the line; Alt+Click adds extra cursors; Ctrl+D selects the next match of the word.','Editing many similar lines at once.','Rename a variable in 5 places: double-click it, Ctrl+D four times, type the new name.');
+qq('Ctrl+Shift+T in a browser…',['Reopens the last closed tab','Opens a private window','Translates the page','Opens task manager'],'Very handy after closing by mistake.');
+qq('F12 in a browser opens…',['Developer Tools','Full screen','Help','Print'],'Elements, Console, Network…');
+qq('In VS Code, Ctrl+/ …',['Comments or uncomments the line','Splits the editor','Opens search','Saves all'],'Toggle comment.');
+qq('Ctrl+D in VS Code…',['Selects the next match of the selected word','Deletes the line','Duplicates the file','Opens the debugger'],'Build multi-cursor selections.');
+lvl('Pro speed');
+les('Virtual desktops','Win+Ctrl+D · Win+Ctrl+←/→ · Win+Tab','','Create a new desktop, hop between desktops, or see them all.','Keeping work tidy: one desktop for coding, one for research, one for Excel.','Win+Ctrl+D, open Excel there; Win+Ctrl+← back to code.');
+les('Clipboard history','Win+V','','Shows the last items you copied (turn it on the first time).','Copying several things, then pasting each where needed.','Copy 3 IP addresses, then Win+V and pick each one.');
+les('Word-level editing','Ctrl+←/→ · Ctrl+Shift+←/→ · Ctrl+Backspace','','Jump a word at a time; select a word at a time; delete the whole previous word.','Fixing commands and file paths quickly.','A wrong folder name in a path: Ctrl+Backspace removes it in one go.');
+les('Command palette (VS Code)','Ctrl+Shift+P · Ctrl+P','','Ctrl+Shift+P runs any command by name; Ctrl+P opens any file by typing part of its name.','Never hunting through menus.','Ctrl+P, type "clean", Enter – opens clean_data.py.');
+qq('Win+V shows…',['Clipboard history','Volume','Virtual keyboard','Version info'],'Turn it on the first time you press it.');
+qq('Ctrl+Backspace deletes…',['The whole previous word','The whole line','The file','One character'],'Word-level delete.');
+qq('In VS Code Ctrl+P …',['Opens a file by name','Prints','Opens preferences','Pastes'],'Quick Open.');
+qq('Win+Ctrl+D…',['Creates a new virtual desktop','Shows the desktop','Duplicates a window','Opens Downloads'],'Then Win+Ctrl+←/→ to switch.');
+
+course('excel','📊','Excel','From tidy tables to formulas, lookups, pivots and dashboards – the analyst’s everyday tool.');
+lvl('Foundations');
+les('Cells, ranges and formulas','','=A1+B1   =SUM(B2:B20)','Every formula starts with =. A range like B2:B20 means every cell from B2 down to B20.','Totals and calculations that update when numbers change.','Prices in B2:B20, total in B21: =SUM(B2:B20).');
+les('AutoSum and fill down','Alt+= · Ctrl+D','','Alt+= inserts a SUM of the numbers above. Ctrl+D copies the top cell down the selection.','Totals and repeating formulas without typing.','Write a formula in C2, select C2:C100, Ctrl+D.');
+les('Absolute references','F4','=B2*$F$1','A $ locks the column/row so it doesn’t move when copied. F4 adds the $ signs.','Applying one VAT rate or exchange rate to a whole column.','VAT rate in F1: =B2*$F$1, fill down – F1 stays fixed.');
+les('Format as a Table','Ctrl+T','','Turns a range into a Table: filter buttons, banded rows, and formulas that fill automatically.','Clean, growing data that charts and pivots can use.','Click in your data, Ctrl+T, tick "My table has headers".');
+qq('Every Excel formula starts with…',['=','+','#','@'],'Type = first.');
+qq('What does $F$1 do in a formula?',['Locks the reference when copied','Formats as currency','Makes it bold','Hides it'],'Absolute reference.');
+qq('Alt+= inserts…',['A SUM formula','A new sheet','A chart','A filter'],'AutoSum.');
+qq('Ctrl+T in Excel…',['Formats the range as a Table','Opens a new tab','Transposes','Adds text'],'Tables auto-expand.');
+lvl('Functions that do the work');
+les('IF and conditions','','=IF(C2>=50,"Pass","Fail")','IF(test, value if true, value if false).','Labelling rows, flags and simple rules.','Overdue invoices: =IF(D2<TODAY(),"Overdue","OK").');
+les('SUMIF / COUNTIF / AVERAGEIF','','=SUMIF(A:A,"London",C:C)','Adds/counts/averages only rows that match a condition. SUMIFS takes several conditions.','"Sales in London", "jobs in March".','=COUNTIF(B:B,"EICR") counts all EICR jobs.');
+les('XLOOKUP','','=XLOOKUP(F2,A:A,C:C,"Not found")','Finds a value in one column and returns the matching value from another. Replaces VLOOKUP.','Pulling a price, name or code from a list.','Product code in F2 → its price from column C.');
+les('Text clean-up','','=TRIM(PROPER(A2))','TRIM removes extra spaces, PROPER makes Title Case, UPPER/LOWER change case, VALUE turns text into numbers.','Messy imported data.','" lONDON " → =TRIM(PROPER(A2)) → "London".');
+qq('Which function adds only rows that match a condition?',['SUMIF','SUM','COUNT','ROUND'],'SUMIF(range, criteria, sum_range).');
+qq('XLOOKUP is mainly used to…',['Find a value and return a matching value from another column','Sort data','Draw a chart','Protect a sheet'],'Modern replacement for VLOOKUP.');
+qq('TRIM removes…',['Extra spaces','Numbers','Duplicates','Formulas'],'Leading, trailing and double spaces.');
+qq('=IF(A1>10,"Big","Small") returns "Big" when…',['A1 is greater than 10','A1 equals 10','A1 is text','Always'],'Test true → first value.');
+lvl('Analysis');
+les('PivotTables','Alt+N+V','','Summarises thousands of rows by dragging fields into Rows, Columns and Values.','Totals by month, region, product in seconds.','Insert > PivotTable, Region to Rows, Sales to Values.');
+les('Charts that make the point','Alt+F1','','Alt+F1 inserts a chart of the selection. Line = trends over time, bar = compare categories, avoid 3D and pie with many slices.','Showing a result clearly to a manager.','Monthly sales: line chart with a clear title saying the finding.');
+les('Remove duplicates and data validation','','Data > Remove Duplicates · Data > Data Validation','Removes repeated rows; validation restricts what can be typed (lists, numbers, dates).','Clean data and fewer typing errors.','A drop-down of "EIC, EICR, MWC" so nobody types it differently.');
+les('Conditional formatting','','Home > Conditional Formatting','Colours cells by rules – over/under a value, duplicates, colour scales.','Spotting problems at a glance.','Highlight any balance below £0 in red.');
+qq('A PivotTable is best for…',['Summarising lots of rows by category','Typing text','Drawing shapes','Sending email'],'Drag fields to rows/values.');
+qq('Which chart shows a trend over time best?',['Line chart','Pie chart','3D bar','Doughnut'],'Lines show change over time.');
+qq('Data validation helps by…',['Restricting what people can type','Speeding up Excel','Deleting rows','Printing'],'E.g. a drop-down list.');
+qq('Remove Duplicates is found under…',['Data','Insert','View','Review'],'Data tab.');
+lvl('Professional');
+les('Power Query','','Data > Get Data','Imports and cleans data with recorded steps you can refresh – merge files, split columns, change types.','Monthly reports that rebuild themselves from new files.','Point Power Query at a folder of monthly CSVs → one clean table, refresh each month.');
+les('Dynamic arrays','','=FILTER(A2:C100,C2:C100>1000)   =UNIQUE(B2:B100)   =SORT(...)','One formula spills many results: FILTER, UNIQUE, SORT, SEQUENCE.','Live lists without copying formulas.','=UNIQUE(B2:B100) lists every customer once.');
+les('LET and LAMBDA','','=LET(t,SUM(B2:B10),t*1.2)','LET names parts of a formula; LAMBDA makes your own reusable functions.','Readable, faster formulas.','Name the total once and reuse it.');
+les('Dashboards','','','A one-page summary: 3–5 key numbers, 2–3 charts, slicers to filter. Keep raw data, clean data and dashboard on separate sheets.','Reporting to managers; portfolio pieces.','Raw → Clean (Power Query) → Pivot → Dashboard with slicers.');
+qq('Power Query is used to…',['Import and clean data with refreshable steps','Write VBA','Format cells','Protect files'],'Get & Transform.');
+qq('=UNIQUE(B2:B100) returns…',['Each value once','The count of values','The first value','An error'],'Dynamic array.');
+qq('A good dashboard has…',['A few key numbers and clear charts','Every row of data','3D pie charts','No titles'],'Simple wins.');
+qq('LET is for…',['Naming parts of a formula','Locking cells','Linking files','Printing'],'Readable formulas.');
+
+course('python','🐍','Python','One language, properly – the base for both developer and analyst careers.');
+lvl('First steps');
+les('print and variables','','name = "Steven"\nprint("Hello,", name)','A variable is a labelled box holding a value. print() shows it.','Every program stores and shows data.','price = 37.5 then print(price * 2) → 75.0');
+les('Types','','type(3)  # int\ntype(3.5)  # float\ntype("3")  # str\nTrue  # bool','Numbers (int, float), text (str) and True/False (bool). "3" + 3 is an error – convert with int() or str().','Avoiding the most common beginner bug.','int(input("Age: ")) turns typed text into a number.');
+les('input and f-strings','','age = int(input("Age? "))\nprint(f"Next year you will be {age+1}")','input() asks the user; f-strings put values inside text with {}.','Interactive programs and neat output.','print(f"Total: £{total:.2f}") shows 2 decimals.');
+les('if / elif / else','','if score >= 80:\n    print("Pass")\nelse:\n    print("Try again")','Runs code only when a condition is true. Indentation (4 spaces) shows what belongs inside.','Decisions in any program.','elif adds more choices between if and else.');
+qq('What does type("3") return?',['str','int','float','bool'],'Quotes make it text.');
+qq('Which line asks the user to type something?',['input("Name? ")','print("Name?")','ask("Name?")','read()'],'input() always returns text.');
+qq('In Python, code inside an if is marked by…',['Indentation','Curly braces','Semicolons','END IF'],'4 spaces is standard.');
+qq('f"{2+3}" gives…',['"5"','"2+3"','An error','5.0'],'Expressions inside {} are evaluated.');
+lvl('Loops, lists and functions');
+les('Lists','','jobs = ["EIC", "EICR", "MWC"]\njobs.append("PAT")\nprint(jobs[0])','An ordered collection. Index starts at 0. append() adds to the end.','Storing many items: prices, names, rows.','len(jobs) gives how many items.');
+les('for and while loops','','for j in jobs:\n    print(j)\n\nn = 3\nwhile n > 0:\n    n -= 1','for goes through each item; while repeats while a condition is true.','Processing every row, retrying until done.','for i in range(5): runs with i = 0..4.');
+les('Dictionaries','','price = {"socket": 4.5, "switch": 3.2}\nprint(price["socket"])','Key → value pairs, like a lookup table.','Configs, JSON data, counting things.','price.get("fuse", 0) returns 0 if missing.');
+les('Functions','','def vat(x, rate=0.2):\n    return round(x * (1 + rate), 2)\n\nprint(vat(100))','def makes reusable code. Parameters go in; return sends the answer back.','No copy-paste; easy to test.','vat(100) → 120.0');
+qq('jobs[0] gives…',['The first item','The last item','The length','An error'],'Indexes start at 0.');
+qq('range(5) produces…',['0,1,2,3,4','1..5','0..5','5 only'],'Stops before 5.');
+qq('A dictionary stores…',['Key-value pairs','Only numbers','Ordered text only','Functions only'],'Like a lookup.');
+qq('return in a function…',['Sends a value back to the caller','Prints','Restarts the program','Ends Python'],'Use the result elsewhere.');
+lvl('Files, errors and libraries');
+les('Reading and writing files','','with open("notes.txt", "w") as f:\n    f.write("hello")\nwith open("notes.txt") as f:\n    print(f.read())','with open closes the file for you. "w" write, "a" append, default read.','Saving results, reading data.','"a" adds to the end instead of replacing.');
+les('CSV files','','import csv\nwith open("sales.csv") as f:\n    for row in csv.DictReader(f):\n        print(row["City"])','DictReader gives each row as a dictionary using the header names.','Most business data arrives as CSV.','Total a column: total += float(row["Amount"])');
+les('try / except','','try:\n    n = int(text)\nexcept ValueError:\n    print("Not a number")','Catches errors so the program does not crash.','Bad input, missing files, network failures.','except FileNotFoundError: for a missing file.');
+les('pip and modules','','pip install requests pandas\nimport requests','Modules add features. pip installs them from PyPI. Use a virtual environment per project.','Not reinventing the wheel.','python -m venv .venv then activate it before pip install.');
+qq('with open(...) as f: is good because…',['It closes the file automatically','It is faster','It encrypts','It is required for print'],'Context manager.');
+qq('csv.DictReader gives each row as…',['A dictionary','A list of bytes','A number','A tuple only'],'Keys from the header.');
+qq('Which catches a ValueError?',['try/except ValueError','if error','catch(e)','on error'],'Python uses try/except.');
+qq('pip is used to…',['Install packages','Run tests','Compile code','Edit files'],'From PyPI.');
+lvl('Professional Python');
+les('pandas for data','','import pandas as pd\ndf = pd.read_csv("sales.csv")\ndf.groupby("City")["Amount"].sum()','DataFrames are tables in code: read, clean, group, merge, export.','Analyst automation – the repetitive Excel work in seconds.','df.to_excel("report.xlsx") writes the result.');
+les('Classes','','class Job:\n    def __init__(self, kind, price):\n        self.kind = kind\n        self.price = price\n    def vat(self):\n        return self.price * 1.2','A class bundles data and functions (methods) into one object type.','Bigger programs stay organised.','j = Job("EICR", 180); j.vat()');
+les('APIs with requests','','import requests\nr = requests.get("https://api.github.com/users/octocat")\nprint(r.json()["name"])','Talk to web services: GET data, POST data, read JSON.','Pulling live data into scripts and apps.','Check r.status_code == 200 before using the data.');
+les('Testing and clean code','','def test_vat():\n    assert vat(100) == 120.0','pytest runs functions starting with test_. Clear names, small functions, comments only where needed.','Code you can change without fear – employers expect it.','pip install pytest, then run pytest.');
+qq('df.groupby("City")["Amount"].sum() …',['Totals Amount per city','Sorts cities','Deletes rows','Counts columns'],'Group then aggregate.');
+qq('__init__ in a class…',['Sets up a new object','Deletes it','Prints it','Imports it'],'The constructor.');
+qq('HTTP status 200 means…',['OK','Not found','Server error','Forbidden'],'Success.');
+qq('pytest finds tests that…',['Start with test_','Are in main()','Use print','Are classes only'],'Naming convention.');
+
+/* ===== COURSES part 2 ===== */
+course('cmd','💻','Command line','Windows Command Prompt, PowerShell and the Linux terminal – where developers and security pros live.');
+lvl('Moving around');
+les('Where am I, what is here?','','Windows:  cd   dir\nLinux:    pwd  ls -la','cd (Windows) or pwd (Linux) shows the current folder; dir / ls lists what is in it.','Half of all "file not found" errors are being in the wrong folder.','You run python app.py and get "not found" – check where you are first.');
+les('Changing folder','','cd Documents\ncd ..\ncd ~      (Linux home)\ncd \\     (Windows root)','cd moves into a folder; .. means the folder above.','Getting to your project before running anything.','Tab completes folder names – type cd Doc then press Tab.');
+les('Paths','','Windows: C:\\Users\\Steven\\Documents\\sales.csv\nLinux:   /home/steven/documents/sales.csv','A path is the full address of a file. Windows uses \\, Linux uses /. Paths with spaces need quotes.','Pointing scripts at the right file.','cd "C:\\My Projects" – quotes because of the space.');
+les('Make, copy, move, delete','','mkdir reports\ncopy a.txt b.txt   |  cp a.txt b.txt\nmove a.txt old\\    |  mv a.txt old/\ndel a.txt          |  rm a.txt','Create folders and manage files. rm/del do NOT use the Recycle Bin – gone is gone.','Tidying projects and automating file work.','Never run rm -rf on a path you have not double-checked.');
+qq('Which Linux command shows the current folder?',['pwd','ls','cd','whoami'],'Print Working Directory.');
+qq('cd .. moves…',['Up one folder','To the root','Into a folder called ..','Nowhere'],'.. = parent.');
+qq('Why put a path in quotes?',['Because it contains spaces','To make it faster','To hide it','To encrypt it'],'Otherwise it splits into two arguments.');
+qq('Files deleted with rm…',['Do not go to the Recycle Bin','Can be restored from Trash','Are moved to /tmp','Are zipped'],'Be careful.');
+lvl('Reading and finding');
+les('Read files','','type notes.txt        (Windows)\ncat notes.txt         (Linux)\nhead -n 5 / tail -n 20 log.txt','Show a file’s contents; head/tail show the start/end.','Checking configs and logs quickly.','tail -f app.log follows a log live.');
+les('Search inside files','','findstr /i "error" app.log   (Windows)\ngrep -i "error" app.log      (Linux)','Finds lines containing text; -i ignores case.','Hunting errors in big logs.','grep -rn "password" . searches every file below here, with line numbers.');
+les('Pipes and redirection','','dir > list.txt\nls | grep csv\nps aux | grep python','> saves output to a file, >> appends, | feeds one command into the next.','Building powerful one-liners.','cat access.log | grep 404 | wc -l counts 404 errors.');
+les('Help and history','','command /?     (Windows)\nman ls  ·  ls --help   (Linux)\n↑ arrow · Ctrl+R (search history)','Every command has built-in help. ↑ recalls previous commands.','Learning without leaving the terminal.','Ctrl+R then type "ssh" finds the last ssh command.');
+qq('Which command searches inside files on Linux?',['grep','find','cat','ls'],'grep matches text.');
+qq('The | symbol…',['Sends output of one command into the next','Saves to a file','Comments a line','Runs as admin'],'A pipe.');
+qq('> in a command…',['Writes output to a file (replacing it)','Appends','Deletes','Reads input'],'>> appends.');
+qq('tail -f log.txt…',['Follows the log as it grows','Deletes the end','Shows the first lines','Fixes the file'],'Live view.');
+lvl('Power tools');
+les('Permissions (Linux)','','ls -l\nchmod +x script.sh\nchmod 640 secrets.txt\nsudo chown steven file','rwx = read/write/execute for owner, group, others. chmod changes them; sudo runs as admin.','Running scripts and protecting files.','640 = owner rw, group r, others nothing.');
+les('Processes','','tasklist / taskkill /PID 1234 /F   (Windows)\nps aux · top · kill 1234          (Linux)','See what is running and stop it.','Killing frozen programs; spotting suspicious ones.','htop is a friendlier top.');
+les('Network commands','','ipconfig /all   |  ip a\nping 8.8.8.8\ntracert / traceroute google.com\nnslookup google.com','Your IP, can I reach it, which route, what IP is this name.','Every network fault starts here.','Ping by IP works but by name fails → DNS problem.');
+les('PowerShell basics','','Get-ChildItem\nGet-Process | Sort-Object CPU -Desc | Select -First 5\nGet-Help Get-Service','PowerShell passes objects, not text. Verb-Noun commands.','Windows admin and automation – used by every IT department.','Get-Service | Where Status -eq Running');
+qq('chmod +x does what?',['Makes a file executable','Deletes it','Makes it hidden','Encrypts it'],'x = execute.');
+qq('Ping by IP works but by name fails. Likely…',['DNS problem','Cable unplugged','Monitor fault','Full disk'],'Names need DNS.');
+qq('PowerShell commands follow the pattern…',['Verb-Noun','noun.verb','VERB_NOUN','/verb'],'Get-Process, Set-Item…');
+qq('sudo means…',['Run the command as administrator','Undo','Show help','Switch user to guest'],'Superuser do.');
+lvl('Professional');
+les('SSH','','ssh steven@192.168.10.20\nssh-keygen -t ed25519\nssh-copy-id steven@server','Secure remote terminal. Keys are safer than passwords.','Managing servers and lab VMs.','Disable password login once keys work.');
+les('Environment variables and PATH','','echo %PATH%   |  echo $PATH\nexport API_KEY=...   (Linux, this session)','Settings programs read; PATH lists folders searched for commands.','"command not found" usually means it is not in PATH.','Never hard-code secrets in scripts – use environment variables.');
+les('Scheduling','','crontab -e    0 2 * * * /home/steven/backup.sh\nschtasks /create ... (Windows Task Scheduler)','Run scripts automatically at set times.','Nightly backups, reports, health checks.','The cron line above runs backup.sh at 02:00 daily.');
+les('Package managers','','sudo apt update && sudo apt upgrade -y\nwinget install Git.Git','Install and update software from trusted repositories.','Repeatable, scripted setups.','&& runs the second command only if the first worked.');
+qq('ssh-keygen creates…',['A key pair for SSH login','A password','A firewall rule','A VPN'],'Public + private key.');
+qq('"command not found" often means…',['It is not in PATH or not installed','The disk is full','No internet','Wrong keyboard'],'Check PATH.');
+qq('0 2 * * * in cron means…',['Every day at 02:00','Every 2 minutes','2nd of each month','Twice a day'],'minute hour day month weekday.');
+qq('In a && b, b runs…',['Only if a succeeded','Always','Only if a failed','Before a'],'Logical AND.');
+
+course('scripts','📜','Writing scripts','Bash, PowerShell and Python scripts that save hours – each explained line by line.');
+lvl('What a script is');
+les('Saved instructions','','','A script is a list of commands saved in a file so the computer runs the whole list when asked.','If you have done a job by hand three times, it deserves a script.','Backing up a folder every evening.');
+les('Your first Bash script','','#!/bin/bash\n# backup.sh – copy my documents\necho "Starting backup..."\ncp -r ~/documents ~/backup/documents-$(date +%F)\necho "Backup done."','#! (shebang) says "run with Bash"; # lines are comments; $(date +%F) inserts today’s date.','Glue jobs: backups, moving files.','chmod +x backup.sh then ./backup.sh');
+les('Your first PowerShell script','','# tidy.ps1\n$src = "$HOME\\Downloads"\nGet-ChildItem $src -Filter *.pdf | Move-Item -Destination "$HOME\\Documents\\PDFs"','Variables start with $. This moves every PDF from Downloads.','Windows automation.','If scripts are blocked: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned');
+les('Your first Python script','','# rename.py\nfrom pathlib import Path\nfor i, p in enumerate(sorted(Path("photos").glob("*.jpg")), 1):\n    p.rename(p.with_name(f"job_{i:03}.jpg"))','pathlib handles files; this renames photos job_001.jpg, job_002.jpg…','Cross-platform scripts.','Always test on a copy of the folder first.');
+qq('The first line #!/bin/bash is called…',['The shebang','A comment','A pipe','A header'],'Tells Linux which interpreter.');
+qq('$(date +%F) inserts…',['Today’s date like 2026-12-09','The file name','The user','Random text'],'Command substitution.');
+qq('Before running a rename script you should…',['Test it on a copy','Run it as admin','Delete backups','Turn off antivirus'],'Safety first.');
+qq('PowerShell variables start with…',['$','%','@','#'],'$src, $HOME…');
+lvl('Making scripts smart');
+les('Arguments','','#!/bin/bash\nfolder="$1"\necho "Checking $folder"\n\n# Python\nimport sys\nfolder = sys.argv[1]','$1 / sys.argv[1] is the first word typed after the script name.','One script, many folders.','./check.sh /var/log');
+les('Conditions and tests','','if [ -f "$file" ]; then\n  echo "exists"\nelse\n  echo "missing"\nfi','[ -f ] file exists, [ -d ] folder exists, -z empty text.','Scripts that check before acting.','Stop if the backup drive is not plugged in.');
+les('Loops over files','','for f in *.csv; do\n  echo "Processing $f"\ndone','Do the same thing to every file.','Batch jobs.','Convert, rename or check hundreds of files.');
+les('Exit codes and logging','','command || echo "Failed" >> errors.log\nexit 1','0 = success, anything else = failure. Log what happened with timestamps.','Knowing when scheduled jobs fail.','echo "$(date) backup ok" >> backup.log');
+qq('$1 in a Bash script is…',['The first argument','The process ID','Line 1','The user'],'Positional parameter.');
+qq('[ -d "$x" ] tests whether…',['$x is a folder','$x is a file','$x is empty','$x is a number'],'-d = directory.');
+qq('An exit code of 0 means…',['Success','Failure','Unknown','Warning'],'Non-zero = error.');
+qq('cmd || echo Failed runs echo when…',['cmd fails','cmd succeeds','Always','Never'],'|| = OR.');
+lvl('Useful scripts');
+les('Disk-space guard','','#!/bin/bash\nuse=$(df / --output=pcent | tail -1 | tr -dc 0-9)\nif [ "$use" -gt 90 ]; then echo "Disk at $use%"; fi','Reads the root disk percentage and warns over 90%.','Stopping servers falling over from a full disk.','Run it every hour from cron.');
+les('Website checker (Python)','','import requests\nfor url in ["https://example.com"]:\n    try:\n        r = requests.get(url, timeout=10)\n        print(url, r.status_code)\n    except requests.RequestException as e:\n        print(url, "DOWN", e)','Checks sites respond; reports status or the error.','Simple uptime monitoring.','Add an email or log when DOWN.');
+les('CSV cleaner (pandas)','','import pandas as pd\ndf = pd.read_csv("raw.csv")\ndf["City"] = df["City"].str.strip().str.title()\ndf = df.drop_duplicates().dropna(subset=["Amount"])\ndf.to_csv("clean.csv", index=False)','Fixes spaces/case, removes duplicates and rows with no amount.','The classic analyst task, automated.','Keep raw.csv untouched – always write a new file.');
+les('Log watcher','','tail -n 0 -f /var/log/auth.log | grep --line-buffered "Failed password"','Prints each failed SSH login as it happens.','Spotting brute-force attempts on your lab server.','Pair with fail2ban to block repeat offenders.');
+qq('The disk guard warns when use is…',['Over 90%','Under 10%','Exactly 50%','Never'],'-gt 90.');
+qq('Why use timeout= in requests.get?',['So a dead site does not hang the script','To speed up the internet','To retry forever','For security keys'],'Fail fast.');
+qq('In the cleaner, drop_duplicates()…',['Removes repeated rows','Removes columns','Sorts','Saves'],'Duplicates go.');
+qq('"Failed password" in auth.log suggests…',['Failed SSH logins','Disk errors','Printer jams','Wi-Fi drops'],'Possible brute force.');
+lvl('Professional scripting');
+les('Functions and structure','','backup() {\n  local src="$1"\n  tar -czf "backup-$(date +%F).tgz" "$src"\n}\nbackup ~/documents','Functions keep scripts readable; local variables avoid surprises.','Scripts others can maintain.','Group: settings at top, functions, then main.');
+les('Safe Bash','','set -euo pipefail','Stop on errors (-e), on unset variables (-u) and failures inside pipes.','Prevents half-finished damage.','Put it on line 2 of every Bash script.');
+les('Secrets and config','','# .env (never commit)\nAPI_KEY=...\n\nimport os\nkey = os.environ["API_KEY"]','Keep passwords and keys out of the code; add .env to .gitignore.','Avoiding leaked credentials on GitHub.','Rotate any key that was ever committed.');
+les('Version control your scripts','','git init\ngit add backup.sh\ngit commit -m "Add backup script"','Track every change; roll back mistakes.','A portfolio of tools employers can see.','Write a short README for each script.');
+qq('set -e makes a Bash script…',['Stop at the first error','Run faster','Echo commands','Ignore errors'],'Fail fast.');
+qq('Where should API keys live?',['Environment variables / .env not committed','In the script','In the README','In the file name'],'Never in Git.');
+qq('local in a Bash function…',['Keeps the variable inside the function','Makes it global','Exports it','Deletes it'],'Scope.');
+qq('If a secret was committed to GitHub you should…',['Rotate (replace) it','Just delete the file','Rename the repo','Ignore it'],'History keeps it.');
+
+course('sql','🗄️','SQL & databases','Ask questions of data stored in databases – the core skill for analysts and back-end developers.');
+lvl('Querying');
+les('What a database is','','','Tables of rows and columns, linked by keys. Many people can read and write safely at once.','Every real product: users, orders, bookings.','PostgreSQL, MySQL, SQL Server and SQLite are common.');
+les('SELECT and WHERE','','SELECT name, city\nFROM customers\nWHERE city = \'Ipswich\';','Choose columns, from a table, filter rows.','The question you will write most.','Text values go in single quotes.');
+les('ORDER BY and LIMIT','','SELECT * FROM jobs\nORDER BY price DESC\nLIMIT 10;','Sort results; take the top N.','"Top 10 biggest jobs".','ASC = smallest first (default).');
+les('Filtering tricks','','WHERE price BETWEEN 100 AND 500\nWHERE name LIKE \'J%\'\nWHERE city IN (\'Ipswich\',\'London\')\nWHERE phone IS NULL','Ranges, patterns (% = anything), lists, missing values.','Precise questions.','= NULL never works – use IS NULL.');
+qq('Which keyword filters rows?',['WHERE','ORDER BY','SELECT','FROM'],'WHERE comes after FROM.');
+qq('LIKE \'J%\' matches…',['Text starting with J','Text ending with J','Only "J"','Numbers'],'% = any characters.');
+qq('To find missing values use…',['IS NULL','= NULL','== ""','MISSING'],'NULL needs IS.');
+qq('ORDER BY price DESC sorts…',['Highest first','Lowest first','Alphabetically','Randomly'],'DESC = descending.');
+lvl('Summarising and joining');
+les('Aggregates and GROUP BY','','SELECT city, COUNT(*) AS jobs, SUM(price) AS total\nFROM jobs\nGROUP BY city;','COUNT, SUM, AVG, MIN, MAX per group.','Totals by month, region, product.','Every non-aggregated column must be in GROUP BY.');
+les('HAVING','','... GROUP BY city\nHAVING SUM(price) > 1000;','Filters groups after summarising (WHERE filters rows before).','"Cities with over £1,000 of work".','WHERE then GROUP BY then HAVING.');
+les('INNER JOIN','','SELECT j.id, c.name\nFROM jobs j\nJOIN customers c ON c.id = j.customer_id;','Combines rows from two tables where the key matches.','Most questions need more than one table.','Short aliases (j, c) keep it readable.');
+les('LEFT JOIN','','SELECT c.name, j.id\nFROM customers c\nLEFT JOIN jobs j ON j.customer_id = c.id\nWHERE j.id IS NULL;','Keeps every row from the left table even without a match.','"Customers with no jobs".','The IS NULL trick finds the missing ones.');
+qq('HAVING filters…',['Groups after GROUP BY','Rows before grouping','Columns','Tables'],'WHERE is for rows.');
+qq('An INNER JOIN returns…',['Only rows that match in both tables','All rows from both','Only the left table','Nothing'],'Matches only.');
+qq('Customers with no jobs: which join?',['LEFT JOIN … WHERE j.id IS NULL','INNER JOIN','CROSS JOIN','UNION'],'Classic pattern.');
+qq('COUNT(*) counts…',['Rows','Columns','Tables','Nulls only'],'Every row in the group.');
+lvl('Changing data and design');
+les('INSERT, UPDATE, DELETE','','INSERT INTO jobs (kind, price) VALUES (\'EICR\', 180);\nUPDATE jobs SET price = 200 WHERE id = 7;\nDELETE FROM jobs WHERE id = 7;','Add, change and remove rows.','Apps do this all day.','UPDATE/DELETE without WHERE changes EVERY row.');
+les('Keys and relationships','','CREATE TABLE jobs (\n  id SERIAL PRIMARY KEY,\n  customer_id INT REFERENCES customers(id),\n  price NUMERIC(8,2) NOT NULL\n);','Primary key = unique id; foreign key links to another table.','Data that stays consistent.','A job cannot point to a customer that does not exist.');
+les('Normalisation','','','Store each fact once: customers in one table, jobs in another, linked by id.','Avoids typos and contradictions.','Not "Mrs Patel" typed differently in 40 rows.');
+les('Transactions','','BEGIN;\nUPDATE accounts SET bal = bal - 50 WHERE id = 1;\nUPDATE accounts SET bal = bal + 50 WHERE id = 2;\nCOMMIT;','All steps happen or none do (ROLLBACK undoes).','Money, stock, bookings.','If step two fails, ROLLBACK.');
+qq('UPDATE without WHERE…',['Changes every row','Changes nothing','Errors','Changes one row'],'Dangerous!');
+qq('A foreign key…',['Links a row to a row in another table','Encrypts data','Is a password','Sorts the table'],'Relationship.');
+qq('A transaction guarantees…',['All steps or none','Speed','Backups','Formatting'],'Atomicity.');
+qq('Normalisation means…',['Storing each fact once','Making text lowercase','Deleting old rows','Using one big table'],'Less duplication.');
+lvl('Professional SQL');
+les('CTEs','','WITH monthly AS (\n  SELECT date_trunc(\'month\', d) m, SUM(price) t\n  FROM jobs GROUP BY 1\n)\nSELECT * FROM monthly WHERE t > 5000;','Named sub-queries that make long queries readable.','Multi-step analysis.','Chain several CTEs one after another.');
+les('Window functions','','SELECT name, price,\n  RANK() OVER (ORDER BY price DESC) AS rnk,\n  SUM(price) OVER (ORDER BY d) AS running_total\nFROM jobs;','Calculations across rows without collapsing them: rank, running totals, previous row (LAG).','Analyst interview favourites.','PARTITION BY city restarts per city.');
+les('Indexes and performance','','CREATE INDEX idx_jobs_customer ON jobs(customer_id);\nEXPLAIN SELECT ...','Indexes make lookups fast; EXPLAIN shows how the query runs.','Fast apps with millions of rows.','Index columns you JOIN and filter on.');
+les('SQL injection – and how to stop it','','# Wrong: f"... WHERE name = \'{name}\'"\ncur.execute("SELECT * FROM users WHERE name = %s", (name,))','Never build SQL by pasting user input into text; use parameters.','The #1 classic security bug – developers must know it.','Parameterised queries treat input as data, never code.');
+qq('A CTE starts with…',['WITH','CTE','TEMP','DEFINE'],'WITH name AS (...).');
+qq('RANK() OVER (ORDER BY price DESC)…',['Ranks rows by price','Deletes rows','Groups rows','Creates a table'],'Window function.');
+qq('An index mainly makes…',['Lookups faster','Tables smaller','Data safer','Queries shorter'],'Speed.');
+qq('The fix for SQL injection is…',['Parameterised queries','Longer passwords','Bigger servers','HTTPS'],'Never concatenate input.');
+
+course('web','🌐','Web: HTML, CSS, JavaScript','How web pages and apps are built – the three layers of every site.');
+lvl('HTML structure');
+les('The skeleton','','<!DOCTYPE html>\n<html lang="en">\n<head><title>My site</title></head>\n<body>\n  <h1>Hello</h1>\n</body>\n</html>','HTML is the structure: headings, paragraphs, links, images, forms.','Every web page starts here.','Save as index.html and double-click it.');
+les('Common tags','','<h1>–<h6>  <p>  <a href="...">  <img src="..." alt="...">  <ul><li>','Headings, paragraphs, links, images, lists.','Content people read.','alt text describes images for screen readers.');
+les('Forms','','<form>\n  <label>Email <input type="email" required></label>\n  <button>Send</button>\n</form>','Inputs collect data; labels make them accessible.','Logins, contact forms, quotes.','type="email" gives a mobile email keyboard.');
+les('Semantic HTML','','<header> <nav> <main> <section> <footer>','Tags that say what the content is.','Better accessibility and SEO.','Use <button> for buttons, not clickable <div>s.');
+qq('HTML is responsible for…',['Structure and content','Colours and layout','Behaviour','Databases'],'CSS styles, JS behaves.');
+qq('The alt attribute on an image…',['Describes it for screen readers','Sets its size','Links it','Hides it'],'Accessibility.');
+qq('Which tag makes a link?',['<a>','<link>','<href>','<url>'],'<a href="...">');
+qq('<main> is an example of…',['Semantic HTML','CSS','JavaScript','A meta tag'],'It says what it is.');
+lvl('CSS styling');
+les('Selectors and properties','','h1 { color: #0c1410; font-size: 2rem; }\n.btn { padding: 12px; }\n#logo { width: 40px; }','Select elements (tag, .class, #id) and set properties.','The look of the site.','Classes are reusable; ids are unique.');
+les('The box model','','.card { padding: 16px; border: 1px solid #ddd; margin: 12px; }','Content → padding → border → margin.','Spacing that looks professional.','box-sizing: border-box makes widths predictable.');
+les('Flexbox and Grid','','.row { display: flex; gap: 8px; }\n.grid { display: grid; grid-template-columns: repeat(3, 1fr); }','Flex lays items in a row/column; Grid in rows and columns.','Every modern layout.','Grid for page layout, flex for small groups.');
+les('Responsive design','','@media (max-width: 600px) {\n  .grid { grid-template-columns: 1fr; }\n}','Different styles for small screens.','Most visitors are on phones.','Start mobile-first, add rules for wider screens.');
+qq('.btn selects…',['Elements with class="btn"','The element with id btn','All buttons','Nothing'],'. = class.');
+qq('Padding is…',['Space inside the border','Space outside the border','The border itself','The font'],'Margin is outside.');
+qq('display:grid is best for…',['Rows and columns layouts','Animations','Fonts','Forms only'],'Two-dimensional layout.');
+qq('@media (max-width:600px) applies styles…',['On screens 600px wide or less','Only when printing','On big screens','Always'],'Responsive.');
+lvl('JavaScript');
+les('Variables and functions','','const price = 100;\nlet qty = 2;\nfunction total(p, q) { return p * q; }\nconsole.log(total(price, qty));','const can’t be reassigned, let can. console.log prints in DevTools.','Behaviour: calculations, logic.','Open F12 → Console to see output.');
+les('The DOM and events','','document.querySelector("#go").addEventListener("click", () => {\n  document.querySelector("#out").textContent = "Clicked!";\n});','Find elements and react to clicks and typing.','Interactive pages.','querySelector uses CSS selectors.');
+les('Arrays and objects','','const jobs = [{kind:"EICR", price:180}, {kind:"MWC", price:90}];\nconst sum = jobs.reduce((t, j) => t + j.price, 0);','map, filter, reduce transform lists.','Handling data from APIs.','jobs.filter(j => j.price > 100)');
+les('fetch and JSON','','const r = await fetch("data.json");\nconst data = await r.json();','Load data from a server without reloading.','Live apps.','Use try/catch around fetch for errors.');
+qq('const means…',['The variable cannot be reassigned','It is constant text only','It is global','It is a function'],'let can change.');
+qq('addEventListener("click", ...) …',['Runs code when clicked','Adds a CSS class','Loads a page','Prints'],'Events.');
+qq('jobs.filter(j => j.price > 100) returns…',['Jobs over 100','The total','The first job','Nothing'],'A new array.');
+qq('fetch is used to…',['Request data from a server','Style elements','Sort arrays','Save files locally'],'HTTP from JS.');
+lvl('Professional web');
+les('Accessibility (a11y)','','','Labels for inputs, enough colour contrast, keyboard use, alt text, 44px tap targets.','The law (Equality Act) and good business – everyone can use it.','Tab through your page: can you reach everything?');
+les('Security basics','','','Escape user input (stop XSS), HTTPS everywhere, never trust the browser, store passwords hashed on the server.','Developers are the first line of defence.','textContent instead of innerHTML for user text.');
+les('Frameworks','','','React, Vue and Svelte build big apps from components. Learn plain JavaScript first, then one framework.','Most job adverts ask for one.','A React component is a function that returns HTML-like JSX.');
+les('Deploying','','git push → GitHub Pages / Netlify / Vercel','Put your site online for free; custom domain optional.','Portfolios employers can click.','Your YIL apps are already deployed this way.');
+qq('To avoid XSS when showing user text use…',['textContent','innerHTML','eval','document.write'],'Escape user input.');
+qq('Accessible tap targets are about…',['44px','10px','4px','100px'],'Fingers need room.');
+qq('React builds apps from…',['Components','Tables','Macros','Pivot tables'],'Reusable pieces.');
+qq('A free way to host a static site is…',['GitHub Pages','A USB stick','Email','FTP to your phone'],'Netlify/Vercel too.');
+
+/* ===== COURSES part 3 ===== */
+course('git','🌳','Git & GitHub','Save every version of your work and show it off – every developer job uses it.');
+lvl('Basics');
+les('What Git does','','','Git records snapshots (commits) of your project so you can see history and undo mistakes. GitHub stores the repo online.','Never losing work; a public portfolio.','Your YIL apps all live on GitHub.');
+les('First repo','','git init\ngit add .\ngit commit -m "First version"','init starts tracking, add stages changes, commit saves a snapshot with a message.','The daily rhythm.','Write messages that say what changed: "Add VAT function".');
+les('Status and log','','git status\ngit log --oneline\ngit diff','What changed, history, line-by-line changes.','Knowing where you are.','Run git status before every commit.');
+les('.gitignore','','# .gitignore\n.env\n__pycache__/\nnode_modules/','Lists files Git must never track.','Keeping secrets and junk out.','Add it before your first commit.');
+qq('git commit…',['Saves a snapshot','Uploads to GitHub','Deletes files','Creates a branch'],'push uploads.');
+qq('git add . …',['Stages all changes','Commits','Pushes','Clones'],'Stage then commit.');
+qq('What belongs in .gitignore?',['.env with secrets','index.html','README.md','Your code'],'Secrets and junk.');
+qq('git status shows…',['What has changed and what is staged','Your password','Server load','Disk space'],'Check it often.');
+lvl('Working with GitHub');
+les('Clone, pull, push','','git clone https://github.com/user/repo\ngit pull\ngit push','Copy a repo, get others’ changes, send yours.','Working from any computer.','Pull before you start each day.');
+les('Branches','','git switch -c new-feature\ngit switch main\ngit merge new-feature','A branch is a safe copy to try changes.','Experiment without breaking main.','Delete merged branches to keep tidy.');
+les('Pull requests','','','A request to merge a branch, with review and comments on GitHub.','How teams review code.','Even solo, PRs make a nice history.');
+les('README','','# Expense tracker\nWhat it does · How to run · Screenshot','The front page of a repo.','Recruiters read the README first.','Add a GIF or screenshot.');
+qq('git pull…',['Downloads and merges changes','Uploads changes','Deletes the repo','Creates a branch'],'Get the latest.');
+qq('A branch is…',['A separate line of work','A backup drive','A server','A commit message'],'Safe experiments.');
+qq('A pull request is for…',['Reviewing and merging changes','Downloading','Deleting history','Paying for GitHub'],'Team workflow.');
+qq('Recruiters usually look first at…',['The README','.gitignore','The licence','Commit hashes'],'Make it clear.');
+lvl('Fixing mistakes');
+les('Undo safely','','git restore file.py\ngit restore --staged file.py\ngit revert <commit>','Throw away local edits, unstage, or make a new commit that undoes an old one.','Fixing without rewriting shared history.','revert is safe on shared branches.');
+les('Merge conflicts','','<<<<<<< HEAD\nmine\n=======\ntheirs\n>>>>>>> branch','Both sides changed the same lines; you choose what stays, delete the markers, commit.','Normal in teams.','VS Code shows buttons: Accept Current / Incoming / Both.');
+les('Stash','','git stash\ngit stash pop','Park unfinished changes, switch task, bring them back.','Quick context switches.','git stash list shows what is parked.');
+les('Tags and releases','','git tag v1.0\ngit push --tags','Mark versions.','Users know what changed.','Write release notes on GitHub.');
+qq('git revert…',['Creates a new commit undoing an old one','Deletes the repo','Rewrites all history','Pushes'],'Safe undo.');
+qq('Conflict markers <<<<<<< must be…',['Removed after choosing','Kept','Committed as-is','Renamed'],'Clean them up.');
+qq('git stash…',['Parks changes temporarily','Deletes changes','Pushes','Merges'],'Then pop.');
+qq('A tag like v1.0 marks…',['A version','A bug','A user','A branch'],'Releases.');
+lvl('Professional');
+les('GitHub Actions','','# .github/workflows/test.yml\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: pip install pytest && pytest','Runs tests automatically on every push (CI).','Catching bugs before users do.','A green tick on each commit impresses employers.');
+les('Commit hygiene','','','Small commits, one idea each, clear messages, no secrets, no huge binaries.','Readable history.','"Fix VAT rounding" beats "stuff".');
+les('Code review','','','Read others’ code kindly: ask questions, suggest, explain why.','Team skill employers test.','Review your own PR before asking others.');
+les('Open source','','','Contribute fixes, docs or tests to public projects.','Real experience and references.','Look for "good first issue" labels.');
+qq('GitHub Actions is used for…',['Automating tests and deploys','Chat','Storing passwords','Drawing'],'CI/CD.');
+qq('A good commit…',['Does one thing with a clear message','Contains a week of work','Has no message','Includes .env'],'Small and clear.');
+qq('"good first issue" is…',['A label for beginner-friendly tasks','A bug severity','A licence','A branch'],'Start there.');
+qq('In code review you should…',['Explain why and be kind','Rewrite everything','Approve without reading','Only criticise'],'Teamwork.');
+
+course('net','📡','Networking','How devices talk – IP addresses, DNS, Wi-Fi, VLANs and firewalls.');
+lvl('Basics');
+les('IP addresses','','192.168.1.25   (private)\n81.2.69.142    (public)','Every device on a network has an IP. Private ranges (192.168.x.x, 10.x.x.x, 172.16–31.x.x) are inside your home; your router has one public IP.','Finding and reaching devices.','ipconfig / ip a shows yours.');
+les('Router, switch, access point','','','Router joins networks (home ↔ internet); switch connects wired devices; access point gives Wi-Fi.','Building any network.','Most home "routers" are all three in one box.');
+les('DHCP and DNS','','','DHCP hands out IP addresses automatically; DNS turns names (google.com) into IPs.','Two services behind most "no internet" faults.','nslookup google.com tests DNS.');
+les('Ports','','22 SSH · 53 DNS · 80 HTTP · 443 HTTPS · 3389 RDP','A port number picks which service on a machine you talk to.','Firewalls allow or block by port.','A web server listens on 443.');
+qq('Which is a private IP?',['192.168.1.10','8.8.8.8','81.2.69.142','1.1.1.1'],'192.168.x.x is private.');
+qq('DNS does what?',['Turns names into IP addresses','Gives out IPs','Encrypts traffic','Blocks ads only'],'Like a phone book.');
+qq('HTTPS normally uses port…',['443','80','22','25'],'80 is plain HTTP.');
+qq('A switch…',['Connects wired devices on one network','Connects you to the internet','Gives Wi-Fi only','Stores files'],'Router joins networks.');
+lvl('How it works');
+les('OSI and TCP/IP models','','7 Application · 6 Presentation · 5 Session · 4 Transport · 3 Network · 2 Data link · 1 Physical','Layers that split networking into jobs. Troubleshoot bottom-up: cable → link → IP → port → app.','Talking like a pro and finding faults.','"Please Do Not Throw Sausage Pizza Away" (1→7).');
+les('TCP vs UDP','','','TCP is reliable with a 3-way handshake (SYN, SYN-ACK, ACK); UDP is fast with no guarantee.','Web/email use TCP; video calls, DNS, games use UDP.','Lost UDP packets are just skipped.');
+les('Subnetting','','192.168.10.0/24 = 254 hosts\n/25 = 126 · /26 = 62 · /27 = 30','The /number says how many bits are network. Smaller subnets = more separate networks.','Planning lab networks and passing exams.','/24 mask = 255.255.255.0');
+les('NAT and the gateway','','','Your router translates many private IPs to one public IP (NAT). The default gateway is the router address devices send outside traffic to.','Why home devices are not directly reachable from the internet.','No gateway set = local works, internet does not.');
+qq('The TCP handshake is…',['SYN, SYN-ACK, ACK','ACK, SYN, FIN','GET, POST, PUT','HELLO, BYE'],'Three steps.');
+qq('A /24 network has how many usable hosts?',['254','256','126','62'],'Minus network and broadcast.');
+qq('Video calls usually use…',['UDP','TCP only','FTP','SMTP'],'Speed over perfection.');
+qq('NAT lets…',['Many private devices share one public IP','Wi-Fi go faster','DNS work','Cables be longer'],'Address translation.');
+lvl('Building secure networks');
+les('VLANs','','','Split one physical switch into separate virtual networks (e.g. 10 = home, 20 = lab, 30 = IoT).','Keeping the hacking lab away from family devices.','A managed switch and a router/firewall that supports VLANs.');
+les('Firewalls','','','Rules that allow or deny traffic by IP, port and direction. Default-deny, then allow what is needed.','The core security control.','Lab VLAN may reach the internet but never the home VLAN.');
+les('Wi-Fi security','','','Use WPA3 (or WPA2-AES), a long passphrase, turn off WPS, separate guest network.','Stopping neighbours and attackers.','Change the router admin password on day one.');
+les('VPN','','','An encrypted tunnel – for reaching your home lab remotely (WireGuard) or protecting traffic on public Wi-Fi.','Safe remote access without opening ports.','Never expose RDP (3389) to the internet.');
+qq('A VLAN…',['Splits one switch into separate networks','Speeds up Wi-Fi','Is a type of cable','Is antivirus'],'Virtual LAN.');
+qq('A good firewall starts with…',['Default deny, allow what is needed','Allow everything','No rules','Only blocking port 80'],'Least privilege.');
+qq('Best home Wi-Fi security is…',['WPA3','WEP','Open','WPS only'],'WEP is broken.');
+qq('Remote access to your lab should use…',['A VPN like WireGuard','RDP open to the internet','Telnet','FTP'],'Never expose RDP.');
+lvl('Professional');
+les('Wireshark','','Filters: ip.addr == 192.168.20.5 · dns · tcp.port == 443','Captures and shows every packet.','Diagnosing faults and analysing attacks.','Only capture on networks you own or have permission for.');
+les('Routing','','','Routers forward packets between networks using routing tables (static or dynamic like OSPF/BGP).','How the internet hangs together.','traceroute shows each router hop.');
+les('Network monitoring','','','SNMP, NetFlow and tools like Zabbix, LibreNMS or Grafana show device health and traffic.','Spotting problems before users do.','Alert when a link goes down.');
+les('Certifications','','','CompTIA Network+ → Cisco CCNA are the classic networking certs.','UK job adverts often ask for them.','Network+ pairs well with Security+.');
+qq('Wireshark is used to…',['Capture and analyse packets','Write code','Edit photos','Make spreadsheets'],'Packet analyser.');
+qq('traceroute shows…',['Each router hop to a destination','Your password','Disk usage','Open files'],'Path through the network.');
+qq('OSPF is a…',['Dynamic routing protocol','Firewall','Web server','Cable type'],'Routers share routes.');
+qq('A classic networking cert path is…',['Network+ then CCNA','A+ then MOS','PMP then ITIL','None'],'Common in the UK.');
+
+course('kali','🐉','Kali Linux & ethical hacking','Legal, permission-based security testing – the way professionals do it.');
+lvl('Safe start');
+les('The law and the golden rule','','','Only scan, test or probe systems you own, lab machines built for practice, or systems covered by WRITTEN permission. "They won’t mind" is not permission.','Staying a professional, not a criminal (Computer Misuse Act 1990).','A pentester signs a scope document before touching anything.');
+les('What Kali is','','','A Linux distribution packed with security tools, made by OffSec. Run it in a virtual machine, not as your daily system.','Learning the same tools professionals use.','VirtualBox or VMware → import the Kali VM image.');
+les('Updating Kali','','sudo apt update && sudo apt full-upgrade -y','Refreshes the software list and installs updates.','Tools change constantly.','Snapshot the VM first so you can roll back.');
+les('Where to practise','','TryHackMe · Hack The Box · OverTheWire · VulnHub','Legal platforms and deliberately vulnerable machines.','Real skills without breaking the law.','Start: TryHackMe "Pre Security".');
+qq('You may scan a system when…',['You own it or have written permission','It looks unprotected','A friend says "go on" verbally','It is public on the internet'],'Written permission.');
+qq('Kali is best run…',['In a virtual machine','As your only OS for banking','On a work laptop without permission','In the browser'],'Isolated and snapshot-able.');
+qq('The UK law on hacking is…',['Computer Misuse Act 1990','Data Act 1999','Internet Law 2005','Cyber Act 2020'],'CMA 1990.');
+qq('A good first legal platform is…',['TryHackMe','Your neighbour’s Wi-Fi','Your employer’s server','A random website'],'Built for practice.');
+lvl('Recon and scanning');
+les('The pentest phases','','Plan/scope → Recon → Scanning → Exploitation → Post-exploitation → Report','A repeatable process.','Exams and real jobs follow it.','The report is the product the client pays for.');
+les('Nmap basics','','nmap -sn 10.10.10.0/24\nnmap -sV -p- 10.10.10.5','-sn finds live hosts; -sV detects service versions; -p- scans all ports.','Mapping what is running.','Only against your lab or permitted targets.');
+les('Passive recon (OSINT)','','whois · dig · crt.sh · Google','Collecting public information without touching the target.','Understanding the attack surface.','crt.sh lists certificates → reveals subdomains.');
+les('Enumeration','','enum4linux · smbclient -L //10.10.10.5\ngobuster dir -u http://10.10.10.5 -w wordlist.txt','Digging into services for users, shares and hidden pages.','Finding the way in.','Note everything – it becomes the report.');
+qq('nmap -sV …',['Detects service versions','Deletes files','Encrypts','Sends email'],'Version detection.');
+qq('OSINT means…',['Open-source intelligence – public info','Operating system internals','Online shopping','Offensive scanning'],'Passive.');
+qq('The product a client pays for is…',['The report','The exploit','The scan','The VM'],'Clear findings and fixes.');
+qq('gobuster dir is used to…',['Find hidden web folders','Crack Wi-Fi','Write reports','Update Kali'],'Content discovery.');
+lvl('Web and passwords');
+les('Burp Suite','','','A proxy that sits between browser and site so you can see and change requests.','Testing web apps (OWASP Top 10).','PortSwigger Academy labs are free.');
+les('OWASP Top 10','','A01 Broken access control · A03 Injection · A07 Auth failures …','The most common web weaknesses.','Developers and testers both need it.','Juice Shop practises them safely.');
+les('Password attacks (concepts)','','hashcat · john (on your own hashes only)','Weak passwords fall to dictionary attacks; salted slow hashes (bcrypt, Argon2) and MFA defend.','Explaining risk and fixes.','Practise on hashes you created yourself.');
+les('Privilege escalation (concepts)','','sudo -l · linpeas (in labs)','Going from a normal user to admin via misconfigurations.','Common in CTFs and real tests.','Fix: least privilege, patching, no passwords in files.');
+qq('Burp Suite is…',['A web proxy for testing apps','A password manager','A firewall','An antivirus'],'Intercepts requests.');
+qq('The best defence against password guessing is…',['MFA plus strong slow hashing','Short passwords','Hiding the login page','Changing the font'],'Layers.');
+qq('OWASP A03 is…',['Injection','Logging','Crypto','SSRF'],'Includes XSS since 2021.');
+qq('sudo -l shows…',['What the user may run as root','Disk use','Logs','Network'],'Common priv-esc check.');
+lvl('Professional security');
+les('Writing a pentest report','','Executive summary · Scope · Findings (risk, evidence, fix) · Appendix','Clear for managers and technicians.','What you are judged on.','Each finding: what, why it matters, how to fix.');
+les('Blue team: logs and SIEM','','','Defenders collect logs (Windows events, firewall, auth) into a SIEM like Splunk, Elastic or Wazuh and hunt for attacks.','Most UK cyber jobs are defensive (SOC analyst).','Wazuh is free for your home lab.');
+les('Active Directory','','','Microsoft’s directory for users, computers and policies in companies. Attacks and defence of AD are core skills.','Every corporate network uses it.','Build a Windows Server eval VM as a domain controller in your lab.');
+les('Certifications and jobs','','','Security+ → SOC analyst; eJPT/PenTest+ → junior pentester; OSCP is the respected hands-on cert.','UK cyber roles: SOC analyst £28–40k start, pentester £35–55k (varies).','Blog your lab work – evidence beats claims.');
+qq('Each report finding should include…',['Risk, evidence and fix','Only the exploit','A joke','Nothing technical'],'Actionable.');
+qq('A SIEM is used to…',['Collect and analyse logs','Crack passwords','Host websites','Build VMs'],'Blue team.');
+qq('Active Directory manages…',['Users, computers and policies','Only email','Printers only','Websites'],'Windows domains.');
+qq('A respected hands-on pentest cert is…',['OSCP','MOS','ITIL','PRINCE2'],'OffSec.');
+
+course('theory','🧠','IT theory','The ideas behind the tools – data types, algorithms, operating systems and cloud.');
+lvl('Computers and data');
+les('Binary, bits and bytes','','8 bits = 1 byte · 1 KB ≈ 1,000 bytes · 1 GB ≈ 1 billion','Computers store everything as 0s and 1s.','Understanding storage, speeds and file sizes.','Broadband in megabits (Mb), files in megabytes (MB) – 8× difference.');
+les('Data types','','int · float · text/string · boolean · date','The type decides what you can do: text won’t add, "00123" as a number loses its zeros.','Cleaning data – Excel, pandas and SQL all depend on types.','A total of 0 often means numbers stored as text.');
+les('Hardware parts','','CPU · RAM · storage (SSD/HDD) · GPU · motherboard · PSU','CPU thinks, RAM is short-term memory, storage keeps files.','Buying and fixing computers.','More RAM = more VMs at once in your lab.');
+les('Operating systems','','Windows · Linux · macOS · Android · iOS','The OS manages hardware, files, users and programs.','Supporting users and servers.','Most servers run Linux.');
+qq('8 bits make…',['1 byte','1 kilobyte','1 megabit','1 word'],'Byte = 8 bits.');
+qq('A column of numbers stored as text…',['Won’t add up properly','Adds faster','Is encrypted','Is fine'],'Convert types.');
+qq('RAM is…',['Short-term working memory','Permanent storage','The processor','The power supply'],'Cleared on power off.');
+qq('Most servers run…',['Linux','Windows XP','DOS','iOS'],'Linux dominates.');
+lvl('Algorithms and logic');
+les('Algorithms','','','A precise recipe for solving a problem – steps, in order, that always work.','Every program is algorithms.','A CSV cleaning loop is an algorithm.');
+les('Searching and sorting','','Linear search · binary search · bubble/merge sort','Binary search halves a sorted list each step – much faster than checking one by one.','Why sorted data and indexes are fast.','1 million items: binary search needs about 20 checks.');
+les('Big-O (speed)','','O(1) · O(log n) · O(n) · O(n²)','How work grows as data grows.','Writing code that still works with big data.','A loop inside a loop over 100k rows = 10 billion steps.');
+les('Boolean logic','','AND · OR · NOT','Combining true/false conditions.','IF formulas, SQL WHERE, code conditions.','WHERE city = \'Ipswich\' AND price > 100');
+qq('Binary search needs the list to be…',['Sorted','Short','Text','Random'],'It halves each step.');
+qq('O(n²) means work grows…',['With the square of the data size','Not at all','Linearly','Logarithmically'],'Nested loops.');
+qq('An algorithm is…',['A precise step-by-step recipe','A programming language','A computer part','A virus'],'Steps that always work.');
+qq('TRUE AND FALSE is…',['FALSE','TRUE','Error','Null'],'AND needs both true.');
+lvl('Systems and cloud');
+les('Virtualisation','','','One physical computer runs many virtual machines (VMs) via a hypervisor (VirtualBox, VMware, Proxmox, Hyper-V).','Your whole home lab runs on this.','Snapshots let you undo a broken VM.');
+les('Containers','','docker run -p 8080:80 nginx','Lightweight packaged apps sharing the host kernel.','Developers ship apps the same everywhere.','Docker Desktop on Windows, Docker on Linux.');
+les('Cloud: IaaS, PaaS, SaaS','','','Rent servers (IaaS), platforms (PaaS) or finished software (SaaS) – AWS, Azure, Google Cloud.','Most companies use cloud.','Microsoft 365 is SaaS; an Azure VM is IaaS.');
+les('Backups – the 3-2-1 rule','','','3 copies, on 2 types of storage, 1 off-site.','Ransomware and dead drives stop being disasters.','Test a restore monthly – an untested backup is a hope.');
+qq('A hypervisor runs…',['Virtual machines','Websites only','Spreadsheets','Printers'],'VirtualBox, Proxmox…');
+qq('Microsoft 365 is an example of…',['SaaS','IaaS','PaaS','Hardware'],'Finished software.');
+qq('3-2-1 backups means…',['3 copies, 2 media, 1 off-site','3 drives in one PC','Backup every 3 days','2 passwords'],'Classic rule.');
+qq('Docker runs…',['Containers','Only VMs','Only Windows','Excel'],'Packaged apps.');
+lvl('Professional');
+les('ITIL and service desks','','Incident · Problem · Change · Service request','The standard way IT departments handle tickets.','IT support jobs use this language.','Incident = something broke; problem = the root cause.');
+les('Security principles','','CIA triad · least privilege · defence in depth · zero trust','Confidentiality, integrity, availability; give the minimum access; many layers.','Every IT role.','Admins use a separate admin account.');
+les('GDPR basics','','','Personal data must be collected for a reason, kept secure, not kept forever; breaches reported to the ICO within 72 hours.','UK law (UK GDPR + Data Protection Act 2018).','Don’t put customer data in personal Dropbox.');
+les('Agile and Scrum','','Sprint · stand-up · backlog · retrospective','How most software teams plan work in short cycles.','Developer interviews ask about it.','A sprint is usually 1–2 weeks.');
+qq('In ITIL an incident is…',['Something broken now','The root cause','A planned change','A purchase'],'Problem = root cause.');
+qq('Least privilege means…',['Give the minimum access needed','Give everyone admin','No passwords','Share accounts'],'Limit damage.');
+qq('A UK GDPR breach must be reported to the ICO within…',['72 hours','7 days','30 days','1 year'],'When it is reportable.');
+qq('A Scrum sprint is usually…',['1–2 weeks','6 months','1 day','A year'],'Short cycles.');
+
+/* ===== COURSES part 4 ===== */
+course('lab','🏠','Home lab build','Build a cybersecurity home lab step by step – isolated from the family network.');
+lvl('Plan it');
+les('Why a home lab','','','Your own safe network to practise networking, servers, attacks and defence – the evidence employers want.','Experience you can talk about in interviews.','Blog each build step with screenshots.');
+les('The golden rule of the build','','','The lab touches the house through exactly one cable, and a firewall decides what may pass. Practice machines never reach the family Wi-Fi.','Safety for your family and your accounts.','Lab → firewall → home router → internet; never the other way.');
+les('Start small','','','One laptop or mini PC with 16–32 GB RAM running VirtualBox or Proxmox is enough to begin.','Spend on skills, not shiny kit.','Kali VM + Metasploitable/vulnerable VM on an internal network.');
+les('Document everything','','','Keep a network diagram, IP plan and notes (Obsidian, OneNote or Git).','Real IT departments live on documentation.','Draw it at draw.io.');
+qq('The lab connects to the house through…',['One cable through a firewall','Every Wi-Fi network','Bluetooth','No firewall'],'Golden rule.');
+qq('A good starting lab is…',['One PC with 16–32 GB RAM and a hypervisor','A full server rack','Ten old laptops','A games console'],'Start small.');
+qq('Why document the lab?',['It is what real IT does and shows your skill','It is required by law','It speeds up Wi-Fi','It isn’t needed'],'Evidence.');
+qq('Practice machines should…',['Never reach the family network','Share the family Wi-Fi','Be on your work laptop','Be online without a firewall'],'Isolation.');
+lvl('Virtual machines');
+les('Install a hypervisor','','VirtualBox (free) · VMware Workstation Pro (free for personal use) · Proxmox (bare metal)','Software that runs VMs.','Your lab’s foundation.','Enable virtualisation (VT-x/AMD-V) in the BIOS first.');
+les('VM networking modes','','NAT · Host-only · Internal · Bridged','NAT reaches the internet through the host; Internal/Host-only keep VMs private; Bridged puts the VM on your real network.','Vulnerable VMs must NEVER be bridged.','Kali + targets on an Internal network called "lab".');
+les('Snapshots','','','A saved state you can roll back to in seconds.','Break things freely.','Snapshot "clean install" before every exercise.');
+les('Your first targets','','Metasploitable 2 · DVWA · OWASP Juice Shop','Deliberately vulnerable systems for practice.','Legal targets at home.','Keep them on the internal lab network only.');
+qq('Which VM network mode is dangerous for vulnerable VMs?',['Bridged','Internal','Host-only','None'],'It exposes them to your real network.');
+qq('A snapshot lets you…',['Roll back a VM instantly','Copy a website','Take a photo','Speed up the CPU'],'Undo button.');
+qq('Before installing VMs, enable…',['Virtualisation in the BIOS','Bluetooth','Game mode','Printer sharing'],'VT-x / AMD-V.');
+qq('DVWA is…',['A deliberately vulnerable web app','A firewall','A cloud provider','A cable'],'Practice target.');
+lvl('Isolated lab network');
+les('Firewall/router: pfSense or OPNsense','','','Free firewall software on a small PC with two network ports (WAN to home router, LAN to lab switch).','Controls everything the lab may do.','Rule: lab may reach internet, never 192.168.1.0/24 (home).');
+les('Managed switch and VLANs','','VLAN 10 servers · VLAN 20 attack · VLAN 30 targets','A managed switch splits the lab into separate networks.','Practise real segmentation.','TP-Link TL-SG108E style switches support VLANs.');
+les('Separate lab Wi-Fi (optional)','','','A travel router on its own VLAN for Wi-Fi experiments.','Wireless practice never touches the family Wi-Fi.','Only attack your own lab access point.');
+les('Monitoring','','Wazuh · Security Onion · Pi-hole','Collect logs and watch traffic.','Blue-team skills.','Watch your Kali scans appear in Wazuh alerts.');
+qq('pfSense/OPNsense is…',['Free firewall/router software','A laptop brand','An antivirus','A cable'],'Runs on a small PC.');
+qq('A firewall for a lab PC needs…',['Two network ports (WAN and LAN)','A GPU','A printer','Bluetooth'],'In and out.');
+qq('A VLAN-capable switch is called…',['Managed','Unmanaged','Hub','Splitter'],'Configurable.');
+qq('Wazuh is used for…',['Collecting security logs and alerts','Gaming','Spreadsheets','Video calls'],'Open-source SIEM/XDR.');
+lvl('Professional lab');
+les('Active Directory lab','','Windows Server (evaluation) → domain controller · Windows 10/11 clients','A mini company network: users, groups, group policy.','The skill most UK IT and security jobs want.','Then practise attacks and detection on it.');
+les('Detection engineering','','','Write alerts for attacks you performed: failed logins, new admin users, suspicious PowerShell.','SOC analyst work.','Map them to MITRE ATT&CK techniques.');
+les('Automation','','Ansible · Terraform · scripts','Build and rebuild the lab from code.','DevOps skills, repeatable labs.','A script that recreates your VMs after a disaster.');
+les('Portfolio write-ups','','','Write each project as a blog or GitHub README: goal, diagram, steps, what you learned.','Turns lab time into job offers.','Three good write-ups beat thirty certificates on a CV.');
+qq('An AD lab needs…',['A Windows Server domain controller','Only Linux','A smart TV','A printer'],'Evaluation editions are free.');
+qq('MITRE ATT&CK is…',['A catalogue of attacker techniques','A firewall','A Linux distro','A cert'],'Used for detections.');
+qq('Ansible is used to…',['Automate configuration','Edit photos','Crack passwords','Browse'],'Infrastructure as code.');
+qq('Lab write-ups help because…',['They prove your skills to employers','They are required','They speed up VMs','They hide mistakes'],'Evidence.');
+
+course('repair','🔧','Repair school','Fix laptops, phones and PCs safely – diagnosis first, then the repair.');
+lvl('Safety and tools');
+les('Unplug, then wait','','','Shut down, unplug, remove the battery if it comes out, then hold power 10 s to drain leftover charge.','Protects you and the device.','Capacitors in power supplies can hold a dangerous charge – never open a PSU or charger.');
+les('Swollen batteries','','','A puffed, hot or hissing battery: STOP. Don’t charge, press or puncture it; take it to a recycling point.','Lithium fires are violent.','Pry only with plastic tools – never metal.');
+les('Static electricity','','','Wear an anti-static wrist strap clipped to ground, work on an anti-static mat.','A spark you can’t feel can kill a chip.','Touch bare metal on the case before handling RAM.');
+les('The toolkit','','','Precision bits (Phillips, Torx, Pentalobe), spudgers, opening picks, tweezers, suction cup, magnetic screw mat.','The right bit prevents stripped screws.','Map screws on paper as you remove them.');
+qq('A swollen battery should be…',['Taken to recycling, not charged','Pressed flat','Charged to test it','Pierced to release gas'],'Fire risk.');
+qq('Before opening a device…',['Unplug and drain power','Turn it up to full','Charge it','Update Windows'],'Safety first.');
+qq('Anti-static straps protect…',['Components from static discharge','You from mains','The screen from scratches','Data'],'ESD.');
+qq('Which should you never open at home?',['A power supply or charger','A laptop base','A phone back','A PC case'],'Mains capacitors.');
+lvl('Diagnosis');
+les('Symptom → likely cause → check','','','Write down exactly what happens, think of the likely causes, test the cheapest/easiest first.','Saves money and time.','No power: charger? socket? battery? then board.');
+les('POST and beep codes','','','When a PC starts it self-tests; beeps or LED codes point to RAM, GPU or CPU.','Fast fault finding.','Look up the motherboard’s code list.');
+les('Software or hardware?','','','Boot a Linux live USB: if the fault disappears, it’s probably Windows/software.','Avoid replacing good parts.','Ventoy USB with several tools on one stick.');
+les('Health checks','','powercfg /batteryreport · CrystalDiskInfo · MemTest86','Battery wear, disk health (SMART), RAM errors.','Evidence before buying parts.','Battery capacity under ~70% of design = replace.');
+qq('First step in diagnosis is…',['Write down the exact symptom','Buy a new motherboard','Reinstall everything','Hit it'],'Then likely causes.');
+qq('A Linux live USB helps tell…',['Software vs hardware faults','Your password','Wi-Fi speed only','Battery colour'],'Fresh OS test.');
+qq('powercfg /batteryreport shows…',['Battery wear and history','Wi-Fi passwords','RAM speed','Disk files'],'Windows battery health.');
+qq('MemTest86 tests…',['RAM','Screen','Keyboard','Speakers'],'Memory errors.');
+lvl('Common repairs');
+les('RAM and SSD upgrades','','','The easiest, best-value laptop/PC upgrades. Check the exact type (DDR4/DDR5, SO-DIMM, NVMe M.2 2280) first.','Old machines feel new.','Clone the old drive with Macrium/Clonezilla.');
+les('Battery swaps','','','Disconnect the battery connector first; use exact-model parts from good sellers.','Most common laptop and phone repair.','Phone batteries are glued – use isopropyl and patience.');
+les('Screens','','','Laptop screens: match the part number on the back of the panel. Phone screens: heat the glue, suction cup, opening picks, wear glasses.','High-value repair.','Practise on cheap broken phones first.');
+les('Cleaning and thermal paste','','','Dust and old paste cause overheating and throttling. Clean fans with compressed air; replace paste with a pea-sized amount.','Quieter, faster, longer-lived machines.','Hold the fan still while blowing air.');
+qq('Before buying RAM check…',['The exact type and size supported','Only the colour','The brand of the laptop bag','Nothing'],'DDR4/DDR5 etc.');
+qq('When replacing a laptop battery first…',['Disconnect the battery connector','Charge it','Run Windows update','Remove the screen'],'No live power.');
+qq('Overheating laptops often need…',['Cleaning and new thermal paste','More RAM','A new keyboard','A bigger screen'],'Dust and old paste.');
+qq('Phone screen glue is loosened with…',['Gentle heat','Water','Fridge cold','Hammer'],'Heat gun/iOpener.');
+lvl('Professional repair');
+les('Data first','','','Always back up the customer’s data before working; check it opens.','Data is worth more than the device.','Write a form: what was backed up, where.');
+les('Board-level basics','','','Multimeter checks (continuity, voltage), recognising burnt components. Microsoldering is a specialist skill.','Knowing when to refer it on.','Practise soldering on kits, not customer boards.');
+les('Customer paperwork','','','Job sheet: fault, condition, passcode policy, quote, warranty. Return with a short report.','Professional and protects you.','Photos before and after.');
+les('Turning it into income','','','Buy broken devices, repair, resell with honest descriptions; or offer local repairs. Know consumer law (Consumer Rights Act 2015).','A side income using your skills.','Track cost, time and profit per device.');
+qq('Before any repair always…',['Back up the data','Reset the device','Change the password','Remove the SIM'],'Data first.');
+qq('A multimeter measures…',['Voltage, resistance, continuity','Wi-Fi','Speed','Temperature only'],'Board diagnosis.');
+qq('A job sheet records…',['Fault, condition, quote and warranty','Only the price','Your lunch','Nothing'],'Protects both sides.');
+qq('Selling repaired goods as a business, buyers are protected by…',['Consumer Rights Act 2015','GDPR only','No law','Highway Code'],'Business sellers.');
+
+course('data','📈','Data analysis','Think like an analyst – questions, clean data, analysis, charts and the story.');
+lvl('Analyst thinking');
+les('Start with the question','','','Who needs the answer, what decision will it change, by when?','Analysis without a question is just counting.','"Which job type makes most profit per hour?"');
+les('The analysis process','','Ask → Get data → Clean → Analyse → Share → Act','Every project follows these steps.','Structure for interviews and work.','Most time is spent cleaning (often 60–80%).');
+les('Types of data','','Categorical · numerical · dates · text','Different types need different summaries and charts.','Choosing the right method.','Average a category? No – count it.');
+les('Averages and spread','','mean · median · mode · range','Median ignores extreme values; mean doesn’t.','House prices use the median for a reason.','One £1m house drags the mean up.');
+qq('Most analysis time is spent…',['Cleaning data','Making charts','Presenting','Coffee'],'Typically 60–80%.');
+qq('Which average is best with extreme outliers?',['Median','Mean','Sum','Max'],'It ignores extremes.');
+qq('Analysis should start with…',['A clear question','A chart','The biggest dataset','A dashboard'],'Purpose first.');
+qq('For a category column you usually…',['Count it','Average it','Square it','Sum it'],'Counts and percentages.');
+lvl('Clean and explore');
+les('Cleaning checklist','','','Duplicates, blanks, wrong types, inconsistent text ("ipswich", "Ipswich "), impossible values, date formats.','Trustworthy results.','Keep the raw file untouched.');
+les('Exploratory analysis','','df.describe() · df.value_counts() · histograms','Look before you conclude: shape, gaps, outliers.','Avoiding wrong conclusions.','A sudden spike may be a data error.');
+les('Correlation is not causation','','','Two things moving together doesn’t mean one causes the other.','Honest analysis.','Ice cream sales and sunburn both rise in summer.');
+les('Percentages and growth','','growth % = (new − old) / old × 100','Compare fairly with rates and percentages.','Reports and KPIs.','From 40 to 50 jobs = +25%.');
+qq('A sudden spike in data may be…',['A data error worth checking','Always real','Ignored','A chart bug only'],'Investigate.');
+qq('Correlation means…',['Two things move together','One causes the other','No relationship','A duplicate'],'Not causation.');
+qq('Growth from 40 to 50 is…',['25%','10%','20%','50%'],'10/40.');
+qq('The raw data file should be…',['Kept untouched','Edited directly','Deleted after cleaning','Emailed around'],'Reproducibility.');
+lvl('Visualise and tell the story');
+les('Choosing charts','','Line = time · bar = compare · scatter = relationship · map = place','Pick the chart that answers the question.','Clarity.','Avoid pie charts with more than 4–5 slices.');
+les('Chart titles that say the finding','','','"EICRs make the most profit per hour" beats "Profit by job type".','Busy managers read titles only.','Highlight the key bar in a strong colour.');
+les('Dashboards (Power BI / Tableau)','','','Interactive reports with filters; Power BI is very common in UK jobs.','Most analyst adverts mention it.','Power BI Desktop is free.');
+les('Presenting','','Situation → finding → so what → recommendation','Short, clear, action at the end.','Turning analysis into decisions.','One slide, one message.');
+qq('To show a trend over time use…',['A line chart','A pie chart','A table only','A map'],'Lines for time.');
+qq('A good chart title…',['States the finding','Is just the column names','Is empty','Is very long'],'Say the point.');
+qq('A BI tool very common in UK job adverts is…',['Power BI','Paint','Notepad','Audacity'],'Microsoft.');
+qq('End a presentation with…',['A recommendation','An apology','Raw data','Nothing'],'So what → action.');
+lvl('Professional analyst');
+les('Python + SQL pipeline','','SQL extract → pandas clean → chart/export','Automate the whole report.','Senior analyst skill.','Schedule it nightly.');
+les('Statistics for decisions','','','Samples, confidence intervals, A/B tests – is the difference real or chance?','Avoiding expensive mistakes.','Small samples swing wildly.');
+les('Data ethics and GDPR','','','Use personal data only for its purpose, minimise it, anonymise when you can.','Legal and trust.','Remove names before sharing a dataset.');
+les('Analyst portfolio','','','3–4 projects: cleaning, SQL analysis, dashboard, Python automation – each with a write-up.','Gets interviews.','Use public UK data (ONS, data.gov.uk).');
+qq('An A/B test checks…',['Whether a difference is real or chance','Spelling','Speed','Passwords'],'Experiments.');
+qq('Before sharing a dataset you should…',['Remove or anonymise personal data','Add more names','Publish it','Encrypt only the headers'],'GDPR.');
+qq('Good free UK data sources include…',['ONS and data.gov.uk','Private emails','Bank statements of others','None'],'Public data.');
+qq('An analyst portfolio needs…',['A few projects with write-ups','100 certificates','Only a CV','Nothing'],'Show work.');
+
+/* ===== EXTRA SECTIONS ===== */
+const PATHS=[
+ ['💻','Software developer','Builds programs and apps people use. No degree required – skills and projects prove it.',[
+  ['Be fast on the machine','Keyboard shortcuts + command line','keys'],['One language, properly: Python','Variables to classes and testing','python'],['How the web works','HTML, CSS, JavaScript','web'],['Git & GitHub','Save versions, show your portfolio','git'],['Databases and SQL','Store and query real data','sql'],['Build 3–4 real projects, then apply','See Projects','']]],
+ ['📈','Data analyst','Turns data into decisions for a business.',[
+  ['Excel, properly','Formulas, lookups, pivots, Power Query','excel'],['Thinking like an analyst','Questions, cleaning, honest conclusions','data'],['SQL for data','Joins, grouping, window functions','sql'],['Python with pandas','Automate the repetitive work','python'],['Charts and dashboards','Power BI and clear stories','data'],['Portfolio, then apply','3–4 analyses with write-ups','']]],
+ ['🛡️','Cybersecurity','Protects (blue team) or tests (red team) systems – always legally.',[
+  ['Networking and Linux','How systems talk; the terminal','net'],['Command line and scripting','Automate checks','cmd'],['Build the home lab','Isolated, documented','lab'],['Kali and the pentest process','Legal practice platforms','kali'],['Certifications','Security+ then eJPT / PenTest+ / OSCP',''],['Apply: SOC analyst or junior pentester','With lab write-ups','']]],
+ ['🖥️','IT support','First-line and second-line support – a common way into IT.',[
+  ['Hardware and repair','Diagnose and fix devices','repair'],['Windows and shortcuts','Be quick for users','keys'],['Networking basics','Fix "no internet"','net'],['IT theory and ITIL','Tickets, incidents, backups','theory'],['CompTIA A+ (optional)','Classic entry cert',''],['Apply: service desk / IT technician','Home lab on the CV','']]]
+];
+const PROJECTS=[
+ ['💷','Expense tracker (Python)','Starter · Developer','A command-line program that saves spending to CSV and totals by category.',['Create the project folder and expense_tracker.py','Write the menu: 1 Add, 2 Totals, 3 Quit','Save each expense to expenses.csv','Read the CSV and total by category','Handle bad input with try/except','Push to GitHub with a README and screenshot']],
+ ['🧹','Messy sales file → clean report (Excel)','Starter · Analyst','Turn a deliberately messy file into a clean Table and a summary that adds up.',['Copy raw data to a Raw sheet – never edit it','Clean: TRIM/PROPER, VALUE, fix dates','Remove duplicates, format as Table','Summary with SUMIFS and a PivotTable','Chart with a title that states the finding','Write 3 bullet findings']],
+ ['🌐','Personal portfolio site','Starter · Developer','Your own site listing your projects.',['HTML skeleton with semantic tags','CSS layout with Grid, mobile-first','A projects section with links','A contact form (mailto or Formspree)','Accessibility check: labels, alt text, contrast','Deploy on GitHub Pages']],
+ ['🗄️','SQL analysis of a public dataset','Intermediate · Analyst','Load a UK open dataset into SQLite/PostgreSQL and answer 8 questions.',['Pick a dataset from data.gov.uk or ONS','Create tables and import the CSV','Write 8 questions first','Answer them with GROUP BY, JOINs, window functions','Export results and chart them','Write it up on GitHub']],
+ ['🖥️','Uptime and disk monitor (scripts)','Intermediate · Cyber/IT','Scripts that check websites and disk space and log problems.',['Website checker in Python with timeout','Disk-space guard in Bash','Log results with timestamps','Schedule with cron / Task Scheduler','Alert by email or a message','README with how to install']],
+ ['🛡️','Isolated home lab with firewall','Intermediate · Cyber','pfSense/OPNsense, VLANs, Kali and vulnerable targets.',['Draw the network diagram and IP plan','Install the firewall with WAN and LAN','Create lab VLANs on the managed switch','Firewall rules: lab cannot reach home','Kali + targets on the lab VLAN','Write-up with screenshots']],
+ ['📊','Power BI dashboard','Advanced · Analyst','An interactive dashboard from cleaned data.',['Clean the data in Power Query','Build a simple data model','3–5 key measures (DAX)','Charts + slicers on one page','Titles that state the findings','Publish screenshots and a short video']],
+ ['🔐','Detect your own attacks (SOC)','Advanced · Cyber','Attack your AD lab, then build detections in Wazuh.',['Build a Windows Server DC + client','Install Wazuh agents','Perform a password-spray in the lab','Find the events (4625, 4740)','Write an alert rule mapped to MITRE ATT&CK','Write the incident report']]
+];
+const SHOP=[
+ ['Starter','💻','Refurbished mini PC (16 GB RAM, SSD)','£100–£180 used','Runs your first VMs quietly. Upgrade to 32 GB later.','Must have'],
+ ['Starter','🧠','RAM upgrade to 32 GB','£40–£80','More VMs at once – the best lab upgrade.','Good to have'],
+ ['Starter','💾','1 TB NVMe SSD','£45–£70','Fast storage for VMs and snapshots.','Good to have'],
+ ['Starter','🔌','Cat6 Ethernet cables (pack)','£10–£20','Wired connections for the lab.','Must have'],
+ ['Starter','🔑','32–64 GB USB stick','£6–£12','Bootable installers and Linux live USB (Ventoy).','Must have'],
+ ['Starter','🧰','Precision toolkit (iFixit-style)','£55–£75','Opens laptops and phones without stripping screws.','Must have'],
+ ['Starter','⚡','Anti-static wrist strap and mat','£15–£25','Protects components while you work.','Must have'],
+ ['Intermediate','🔀','Managed 8-port switch (VLAN support)','£25–£40','Splits the lab into VLANs.','Must have'],
+ ['Intermediate','🧱','Small PC with 2 network ports for pfSense/OPNsense','£120–£250','Your lab firewall/router.','Must have'],
+ ['Intermediate','📶','Travel router for a separate lab Wi-Fi','£30–£50','Wireless experiments away from the family Wi-Fi.','Later'],
+ ['Intermediate','📡','USB Wi-Fi adapter with monitor mode','£35–£55','Wireless testing in Kali – on your own network only.','Later'],
+ ['Intermediate','💽','Portable SSD (1 TB) for backups','£70–£100','VM exports and 3-2-1 backups.','Good to have'],
+ ['Advanced','🥧','Raspberry Pi 5 (with power supply)','£70–£90','Pi-hole, monitoring or a small Linux server.','Later'],
+ ['Advanced','🖥️','Second mini PC','£100–£180 used','Cluster, separate firewall/servers, failover practice.','Later'],
+ ['Advanced','🔋','Small UPS','£60–£100','Keeps the lab up through power blips.','Later'],
+ ['Advanced','📱','Broken phones/laptops for repair practice','£30–£60 each used','Learn screen and battery swaps on devices that don’t matter.','Good to have']
+];
+const RULES=[
+ ['⚖️','The golden rule','Only ever test your own devices, your own lab network, and systems built for practice (like TryHackMe). If it isn’t yours, you must have clear written permission from the owner. "I was only looking" is still an offence.'],
+ ['🏛️','Computer Misuse Act 1990 – plain English','Section 1: accessing a computer without authorisation is a crime, even if you change nothing. Section 2: doing it to commit another crime (like fraud) is more serious. Section 3: unauthorised acts that damage or risk damaging a computer or its data – including spreading malware – carry up to 10 years in prison, more where serious damage is caused. Section 3A: making or supplying tools for these offences is also a crime.'],
+ ['🔐','Data protection','Never copy, keep or share other people’s personal data from systems you test. UK GDPR and the Data Protection Act 2018 apply.'],
+ ['📝','Written permission (scope)','Professionals get a signed scope: which systems, which dates, which methods, who to call. Outside the scope = no permission.'],
+ ['🔋','Hardware safety','Unplug and drain power before opening anything. Swollen batteries: stop, don’t charge, recycle. Never open power supplies, chargers or monitor power boards – mains capacitors can kill.'],
+ ['⚡','Mains is not a practice subject','IT repair works on the low-voltage side only (5–20 V from chargers). Anything that plugs into 230 V and needs opening on the mains side is not a home-lab job.'],
+ ['💾','Backups before experiments','Snapshot VMs and back up your own data before changing anything important. 3 copies, 2 kinds of storage, 1 off-site.']
+];
+const FAULTS=[
+ ['🔌','No power at all',['Charger or socket faulty','Battery fully dead','Power button / DC jack','Motherboard fault'],['Try another socket and charger','Hold power 30 s with charger in','Check charger LED and output with a multimeter','Battery out, run on charger only']],
+ ['💡','Powers on, black screen',['Display or backlight','RAM not seated','GPU fault','BIOS/POST failure'],['Connect an external monitor','Reseat or swap RAM','Listen for beep codes / LED codes','Torch on the screen – faint image = backlight']],
+ ['🐢','Very slow',['Full or failing disk','Too little RAM','Startup programs / malware','Overheating (throttling)'],['Task Manager: CPU, RAM, disk at 100%?','CrystalDiskInfo for SMART health','Disable startup apps, scan for malware','Clean fans, check temperatures']],
+ ['🔥','Overheating / loud fan',['Dust in fans/vents','Old thermal paste','Blocked vents (bed/sofa)','Heavy background process'],['Compressed air (hold the fan still)','Replace thermal paste','Use on a hard surface','Check Task Manager']],
+ ['📶','No internet',['Wi-Fi/cable disconnected','No IP (DHCP)','DNS failing','Router/ISP down'],['Other devices OK?','ipconfig: 169.254.x.x = no DHCP','ping 8.8.8.8 works but names fail = DNS','Restart router, check ISP status page']],
+ ['🔋','Battery drains fast',['Worn battery','Bright screen / background apps','Old drivers','Faulty charger port'],['powercfg /batteryreport (capacity vs design)','Battery settings: top apps','Update drivers/BIOS','Replace battery under ~70% health']],
+ ['💥','Blue screen (BSOD)',['Driver problem','Bad RAM','Failing disk','Overheating'],['Note the stop code','Undo recent driver/updates','MemTest86 for RAM','Check disk SMART and temperatures']],
+ ['⌨️','Keys or touchpad not working',['Driver issue','Spill damage','Loose ribbon cable','Touchpad disabled (Fn key)'],['Try an external keyboard/mouse','Check Device Manager','Fn + touchpad key','Reseat ribbon (power off!)']]
+];
+
+/* ===== IT COURSES ENGINE ===== */
+const IK='yil-itc-v1';let IS;
+const iblank=()=>({learned:{},passed:{},best:{},bought:{},proj:{},last:null,xp:0,shopLv:'all'});
+try{IS=Object.assign(iblank(),JSON.parse(localStorage.getItem(IK))||{})}catch(e){IS=iblank()}
+const isave=()=>{try{localStorage.setItem(IK,JSON.stringify(IS))}catch(e){}};
+const CBY=Object.fromEntries(CO.map(c=>[c.id,c]));
+const LVN=['Beginner','Intermediate','Advanced','Professional','Expert','Master','Specialist','Elite'];
+const lid=(c,l,i)=>c+'.'+l+'.'+i;
+const passedL=(c,l)=>!!(IS.passed[c]&&IS.passed[c][l]);
+const unlocked=(c,l)=>l===0||passedL(c,l-1);
+const learnedN=(c,l)=>CBY[c].lv[l].ls.filter((_,i)=>IS.learned[lid(c,l,i)]).length;
+const curLevel=c=>{const L=CBY[c].lv;for(let l=0;l<L.length;l++)if(!passedL(c,l))return l;return L.length};
+const cTotal=c=>CBY[c].lv.reduce((a,l)=>a+l.ls.length,0);
+const cDone=c=>CBY[c].lv.reduce((a,L,l)=>a+learnedN(c,l),0);
+const cPct=c=>{const L=CBY[c].lv.length;const lv=CBY[c].lv.reduce((a,_,l)=>a+(passedL(c,l)?1:0),0);return Math.round((cDone(c)/cTotal(c)*0.5+lv/L*0.5)*100)};
+const allLessons=()=>CO.reduce((a,c)=>a+cTotal(c.id),0),allLearned=()=>Object.keys(IS.learned).length;
+const levelsPassed=()=>Object.values(IS.passed).reduce((a,o)=>a+Object.keys(o).length,0),allLevels=()=>CO.reduce((a,c)=>a+c.lv.length,0);
+let curC=null,curL=0,T=null,fq='',openPath=null,openProj=null,openFault=null;
+function lvLabel(l){return`Level ${l+1} · ${LVN[l]||'Expert '+(l-3)}`}
+function ring(p,sz=46){const r=sz/2-5,c=2*Math.PI*r;return`<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" class="ring"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="#22c55e" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}" transform="rotate(-90 ${sz/2} ${sz/2})"/><text x="50%" y="54%" text-anchor="middle" font-size="${sz/4}" font-weight="800" fill="currentColor">${p}</text></svg>`}
+function nextStep(){const order=[IS.last,...CO.map(c=>c.id)].filter(Boolean);for(const c of order){const l=curLevel(c);if(l>=CBY[c].lv.length)continue;const L=CBY[c].lv[l];const i=L.ls.findIndex((_,k)=>!IS.learned[lid(c,l,k)]);return{c,l,i}}return null}
+function kbd(k){return k.split(' · ').map(g=>`<span class="kg">${g.split(/\+(?!$)/).map(x=>`<kbd>${esc(x.trim())}</kbd>`).join('<i>+</i>')}</span>`).join('')}
+
+function homeV2(){const n=nextStep(),tl=allLessons(),ln=allLearned();
+ let x=`<section class="card hero2"><h2>👋 Welcome to IT Courses</h2><p class="help">Software developer, data analyst, cybersecurity and IT support – ${CO.length} courses, ${allLevels()} levels, ${tl} lessons. Finish a level’s lessons and pass its test to unlock the next.</p>
+  <div class="stats3"><div><div class="big">${ln}</div><span class="sub">lessons learned</span></div><div><div class="big">${levelsPassed()}</div><span class="sub">levels passed</span></div><div><div class="big">${IS.xp}</div><span class="sub">XP</span></div></div></section>`;
+ if(n){const c=CBY[n.c],L=c.lv[n.l];x+=`<section class="card"><h2>▶ Continue</h2><button class="lrow2" data-jump="${n.c}|${n.l}|${n.i}"><span class="ci">${c.i}</span><span><b>${n.i>=0?esc(L.ls[n.i].t):'Level test ready'}</b><span class="sub">${esc(c.n)} · ${lvLabel(n.l)}</span></span><span class="go">›</span></button></section>`}
+ x+=`<section class="card qk"><h3>Go to</h3>${hubI(HUBI.filter(h=>['paths','projects','shop','rules','fault','plan'].includes(h[0])),'sm3')}</section>`;
+ x+=`<section class="card"><h2>📚 Courses</h2><div class="cgrid">${CO.map(cTile).join('')}</div></section>`;
+ return x}
+function cTile(c){const p=cPct(c.id),l=curLevel(c.id),done=l>=c.lv.length;return`<button class="ctile" data-course="${c.id}">${ring(p,44)}<span class="ct"><span class="cic">${c.i}</span><b>${esc(c.n)}</b><span class="sub">${done?'✅ All levels passed':lvLabel(l)}</span></span></button>`}
+function coursesV(){return`<p class="help">Tap a course. Each has ${LVN.slice(0,4).join(' → ')} levels – finish one to unlock the next.</p>`+CO.map(c=>{const p=cPct(c.id),l=curLevel(c.id);return`<button class="card crow" data-course="${c.id}"><span class="cic big2">${c.i}</span><span class="cr"><b>${esc(c.n)}</b><span class="sub">${esc(c.d)}</span><span class="track"><i style="width:${p}%"></i></span><span class="sub">${l>=c.lv.length?'✅ Complete':lvLabel(l)} · ${cDone(c.id)}/${cTotal(c.id)} lessons</span></span></button>`}).join('')}
+function courseV(){const c=CBY[curC];if(!c)return coursesV();const L=c.lv[curL],ul=unlocked(curC,curL),ln=learnedN(curC,curL),all=ln===L.ls.length,ps=passedL(curC,curL);
+ let x=`<section class="card hero2"><h2>${c.i} ${esc(c.n)}</h2><p class="help">${esc(c.d)}</p><div class="ladder">${c.lv.map((lv,l)=>{const st2=passedL(curC,l)?'done':unlocked(curC,l)?'open':'lock';return`<button class="rung ${st2} ${l===curL?'cur':''}" data-lvl="${l}"><span>${st2==='done'?'✅':st2==='open'?'🔓':'🔒'}</span><b>Level ${l+1}</b><small>${esc(LVN[l]||'')}</small></button>`}).join('')}</div></section>`;
+ x+=`<section class="card"><div class="lhd"><div><h2 style="margin:0">${lvLabel(curL)}</h2><span class="sub">${esc(L.n)}</span></div><span class="chip2">${ln}/${L.ls.length}</span></div><div class="track"><i style="width:${ln/L.ls.length*100}%"></i></div>
+  ${ul?'':`<p class="lockmsg">🔒 Pass the Level ${curL} test to unlock this level.</p>`}</section>`;
+ x+=L.ls.map((s,i)=>{const id=lid(curC,curL,i),on=IS.learned[id];return`<section class="card les ${ul?'':'locked'} ${on?'learned':''}" id="les-${i}"><h3>${on?'✅ ':''}${esc(s.t)}</h3>${ul?`${s.k?`<div class="keys">${kbd(s.k)}</div>`:''}${s.c?`<pre class="code">${esc(s.c)}</pre>`:''}
+  <p><b class="lb">What it means:</b> ${esc(s.m)}</p><p><b class="lb">What it’s for:</b> ${esc(s.f)}</p>${s.x?`<div class="ex"><b>Example:</b> ${esc(s.x)}</div>`:''}
+  <button class="btn ${on?'':'pri2'}" data-learn="${i}">${on?'↩ Mark as not learned':'✔ Mark as learned'}</button>`:'<p class="sub">Locked</p>'}</section>`}).join('');
+ if(ul)x+=`<section class="card test"><h2>📝 Level ${curL+1} test</h2>${ps?`<p class="g"><b>Passed ✅</b> best score ${IS.best[curC+'.'+curL]||''}/${L.qs.length}</p>`:`<p class="help">${all?'Ready! Pass with '+Math.ceil(L.qs.length*0.75)+' out of '+L.qs.length+' to unlock the next level.':'Mark all '+L.ls.length+' lessons as learned to unlock the test ('+ln+'/'+L.ls.length+').'}</p>`}
+  <button class="btn ${ps?'':'pri'} wide" data-test="1" ${all?'':'disabled'}>${ps?'🔁 Retake test':'Start the test'}</button>
+  ${ps&&curL<c.lv.length-1?`<button class="btn pri wide" data-lvl="${curL+1}">Go to Level ${curL+2} →</button>`:''}${ps&&curL===c.lv.length-1?'<p class="help">🏆 You finished every level of this course. New levels are added over time.</p>':''}</section>`;
+ return x}
+function startTest(){const L=CBY[curC].lv[curL];T={c:curC,l:curL,qs:shuffle(L.qs).map(q=>{const o=shuffle(q.o);return{q:q.q,o,a:o.indexOf(q.o[0]),e:q.e}}),i:0,ans:[]};tab='test';render();scrollTo(0,0)}
+function testV(){if(!T)return courseV();const c=CBY[T.c],n=T.qs.length;
+ if(T.i>=n){const r=T.ans.filter((a,i)=>a===T.qs[i].a).length,need=Math.ceil(n*0.75),ok=r>=need;
+  return`<section class="card center"><div class="score">${r}/${n}</div><h2>${ok?'🎉 Level passed!':'Not yet – you need '+need}</h2><p class="help">${ok?(T.l<c.lv.length-1?'Level '+(T.l+2)+' is now unlocked.':'You finished the whole course!'):'Review the lessons and try again – your ticks are kept.'}</p>
+  <button class="btn pri wide" data-back2="1">${ok?'Continue':'Back to the lessons'}</button></section>`}
+ const q=T.qs[T.i],a=T.ans[T.i];
+ return`<div class="qbar"><span>${c.i} ${esc(c.n)} · Level ${T.l+1} test</span><span>${T.i+1} / ${n}</span></div>
+ <section class="card"><p class="qn">${esc(q.q)}</p><div class="opts">${q.o.map((o,k)=>`<button class="opt ${a!=null?(k===q.a?'right':k===a?'wrong':''):''}" data-ta="${k}" ${a!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+ ${a!=null?`<div class="fb ${a===q.a?'ok':'no'}"><b>${a===q.a?'Correct!':'Not quite.'}</b> ${esc(q.e)}</div><button class="btn pri wide" data-tnext="1">${T.i===n-1?'See result':'Next →'}</button>`:''}</section><button class="btn ghost wide" data-back2="1">Quit test</button>`}
+function finishTest(){const n=T.qs.length,r=T.ans.filter((a,i)=>a===T.qs[i].a).length,k=T.c+'.'+T.l;IS.best[k]=Math.max(IS.best[k]||0,r);
+ if(r>=Math.ceil(n*0.75)&&!passedL(T.c,T.l)){IS.passed[T.c]=IS.passed[T.c]||{};IS.passed[T.c][T.l]=1;IS.xp+=50;curL=Math.min(T.l+1,CBY[T.c].lv.length-1)}isave()}
+
+function findV(){return`<section class="card"><h2>🔎 Find it fast</h2><input type="text" id="fsrch" placeholder="Type a name – VLOOKUP, Ctrl+Z, nmap, JOIN…" value="${esc(fq)}" autocomplete="off"><div id="fres">${findRes()}</div></section>`}
+function findRes(){const s=fq.trim().toLowerCase();if(s.length<2)return'<p class="help">Searches every lesson, project, fault and rule. Type at least 2 letters.</p>';const out=[];
+ CO.forEach(c=>c.lv.forEach((L,l)=>L.ls.forEach((x,i)=>{if((x.t+' '+x.k+' '+x.c+' '+x.m).toLowerCase().includes(s))out.push(`<button class="fr" data-jump="${c.id}|${l}|${i}"><b>${esc(x.t)}</b><span class="sub">${c.i} ${esc(c.n)} · Level ${l+1}${unlocked(c.id,l)?'':' 🔒'}</span></button>`)})));
+ PROJECTS.forEach((p,i)=>{if((p[1]+' '+p[3]).toLowerCase().includes(s))out.push(`<button class="fr" data-gotab="projects" data-pj="${i}"><b>${p[0]} ${esc(p[1])}</b><span class="sub">Project</span></button>`)});
+ FAULTS.forEach((f,i)=>{if((f[1]+' '+f[2].join(' ')).toLowerCase().includes(s))out.push(`<button class="fr" data-gotab="fault" data-ff="${i}"><b>${f[0]} ${esc(f[1])}</b><span class="sub">Fault finder</span></button>`)});
+ return out.length?`<p class="help">${out.length} match${out.length>1?'es':''} for “${esc(fq)}”</p>`+out.slice(0,60).join(''):'<p class="help">Nothing found – try another word.</p>'}
+function progV(){return`<section class="card stats3"><div><div class="big">${allLearned()}/${allLessons()}</div><span class="sub">lessons</span></div><div><div class="big">${levelsPassed()}/${allLevels()}</div><span class="sub">levels</span></div><div><div class="big">${IS.xp}</div><span class="sub">XP</span></div></section>`+
+ `<section class="card"><h2>Your progress</h2>${CO.map(c=>`<button class="prow" data-course="${c.id}"><span>${c.i} ${esc(c.n)}</span><span class="lvdots">${c.lv.map((_,l)=>passedL(c.id,l)?'✅':unlocked(c.id,l)?'🔓':'🔒').join('')}</span><span class="track"><i style="width:${cPct(c.id)}%"></i></span></button>`).join('')}</section>`+
+ `<section class="card"><h2>Exam prep</h2><p class="help">Ethical hacking exam topics: ${progress()}% · quiz scores ${st.qhist.slice(0,3).map(h=>h.r+'/'+h.n).join(', ')||'none yet'}</p><button class="btn wide" data-tab="plan">Open exam prep</button></section>`+
+ `<section class="card"><h2>Backup</h2><p class="help">Saves your courses and exam progress together.</p><button class="btn wide" data-ibk="1">💾 Save backup</button><label class="btn wide" style="text-align:center;display:block">Restore backup<input type="file" id="iimp" accept=".json" hidden></label></section>`}
+const HUBI=[['courses','📚','All courses'],['paths','🧭','Career paths'],['projects','🛠️','Projects'],['shop','🛒','Home-lab shopping'],['rules','⚖️','Rules & safety'],['fault','🩺','Fault finder'],['plan','🎯','Exam prep'],['topics','🧩','Exam topics'],['quiz','❓','Exam quiz'],['cheat','📄','Cheat sheets'],['labs','🧪','Practice labs'],['prog','🏅','Progress & backup']];
+function hubI(list,cls){return`<div class="hubo ${cls||''}">${list.map(([t,i,l])=>`<button class="hubt" data-tab="${t}"><span>${i}</span>${l}</button>`).join('')}</div>`}
+function moreV2(){return`<section class="card"><h2>Where to?</h2>${hubI(HUBI)}</section>`}
+function pathsV(){return`<p class="help">Four careers, one training ground. Each step links to the course that teaches it.</p>`+PATHS.map(([ic,n,d,steps],pi)=>`<section class="card"><button class="thead" data-path="${pi}"><span>${ic} ${esc(n)}</span><span class="pc">${openPath===pi?'▴':'▾'}</span></button><p class="help">${esc(d)}</p>
+ ${openPath===pi?steps.map(([t,s,c],i)=>`<div class="pstep"><span class="pn">${i+1}</span><span class="pt"><b>${esc(t)}</b><span class="sub">${esc(s)}</span></span>${c?`<button class="btn sm2" data-course="${c}">${CBY[c].i} ${cPct(c)}%</button>`:''}</div>`).join(''):''}</section>`).join('')}
+function projectsV(){return`<p class="help">Real projects for your portfolio. Tick each step; finished projects go on GitHub with a write-up.</p>`+PROJECTS.map(([ic,n,lv,d,steps],pi)=>{const done=steps.filter((_,i)=>IS.proj[pi+'.'+i]).length;return`<section class="card"><button class="thead" data-pj="${pi}"><span>${ic} ${esc(n)}</span><span class="pc">${done}/${steps.length}</span></button><span class="sub">${esc(lv)}</span><div class="track"><i style="width:${done/steps.length*100}%"></i></div>
+ ${openProj===pi?`<p class="help">${esc(d)}</p>${steps.map((s,i)=>`<label class="chk"><input type="checkbox" data-ps="${pi}.${i}" ${IS.proj[pi+'.'+i]?'checked':''}><span>${i+1}. ${esc(s)}</span></label>`).join('')}`:''}</section>`}).join('')}
+const lowP=s=>{const m=String(s).match(/£([\d,]+)/);return m?+m[1].replace(/,/g,''):0};
+function shopV(){const lv=IS.shopLv||'all',items=SHOP.map((x,i)=>[x,i]).filter(([x])=>lv==='all'||x[0]===lv),left=items.filter(([x,i])=>!IS.bought[i]).reduce((a,[x])=>a+lowP(x[3]),0);
+ return`<section class="card"><h2>🛒 Everything to buy</h2><p class="help">Rough UK guide prices (December 2026) – prices change, always check before you buy. Buy in order: Starter first. Tick an item when you have it.</p>
+ <div class="seg4">${['all','Starter','Intermediate','Advanced'].map(k=>`<button class="btn ${lv===k?'pri':''}" data-shop="${k}">${k==='all'?'All':k}</button>`).join('')}</div><p><b>Still to buy here: from about £${left.toLocaleString('en-GB')}</b></p></section>`+
+ items.map(([[l,ic,n,p,d,pr],i])=>`<section class="card shopi ${IS.bought[i]?'learned':''}"><div class="lhd"><b>${ic} ${esc(n)}</b><span class="chip2">${esc(l)}</span></div><p class="price">${esc(p)}</p><p class="help">${esc(d)}</p><span class="tag">${esc(pr)}</span><label class="chk"><input type="checkbox" data-buy="${i}" ${IS.bought[i]?'checked':''}><span>I have this</span></label></section>`).join('')+
+ `<section class="card"><h2>💡 Buying used safely</h2><p class="help">Business sellers: the Consumer Rights Act 2015 gives 30 days to reject faulty goods. Private sellers (Marketplace, Gumtree) are "buyer beware". Test in person: power on, check the screen, every key, charging and Wi-Fi, and that it isn’t locked to someone else’s account. Pay through protected methods – never bank transfer to a stranger.</p></section>`}
+function rulesV(){return`<section class="card warn"><b>Read this before the lab exists.</b> Cybersecurity skill is power, and the law draws a bright line: your own systems, yes – anyone else’s, never.</section>`+RULES.map(([ic,t,d])=>`<section class="card"><h2>${ic} ${esc(t)}</h2><p>${esc(d)}</p></section>`).join('')}
+function faultV(){return`<p class="help">When something breaks: tap the symptom, then check the likely causes in order – cheapest and easiest first.</p>`+FAULTS.map(([ic,t,causes,checks],i)=>`<section class="card"><button class="thead" data-ff="${i}"><span>${ic} ${esc(t)}</span><span class="pc">${openFault===i?'▴':'▾'}</span></button>${openFault===i?`<h3 class="mini">Likely causes</h3><ol>${causes.map(c=>`<li>${esc(c)}</li>`).join('')}</ol><h3 class="mini">Checks, in order</h3><ol>${checks.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`:''}</section>`).join('')+`<button class="btn wide" data-course="repair">🔧 Open Repair school</button>`}
+
+const NAVB=[['home','🏠','Home'],['courses','📚','Courses'],['find','🔎','Find'],['prog','🏅','Progress'],['more','☰','More']],NAVT=NAVB.map(x=>x[0]);let prevTab='home';
+const TT={home:'IT Courses',courses:'Courses',course:'',find:'Find it fast',prog:'Progress',more:'More',paths:'Career paths',projects:'Projects',shop:'Home-lab shopping',rules:'Rules & safety',fault:'Fault finder',plan:'Exam prep',topics:'Exam topics',quiz:'Exam quiz',cheat:'Cheat sheets',labs:'Practice labs',test:'Level test'};
+function navR(){const cur=NAVT.includes(tab)?tab:(tab==='course'||tab==='test')?'courses':'more';const m=$('mnav');if(m)m.innerHTML=NAVB.map(([t,i,l])=>`<button data-tab="${t}" class="${cur===t?'on':''}"><span>${i}</span>${l}</button>`).join('');const bk=$('backb');if(bk)bk.hidden=NAVT.includes(tab);const h=document.querySelector('header h1');if(h)h.textContent=tab==='course'&&CBY[curC]?CBY[curC].n:(TT[tab]||'IT Courses')}
+function render(){navR();$('view').innerHTML=({home:homeV2,courses:coursesV,course:courseV,test:testV,find:findV,prog:progV,more:moreV2,paths:pathsV,projects:projectsV,shop:shopV,rules:rulesV,fault:faultV,plan:planV,topics:topicsV,quiz:quizV,cheat:cheatV,labs:labsV}[tab]||homeV2)()}
+function openCourse(c,l,i){curC=c;curL=l==null?Math.min(curLevel(c),CBY[c].lv.length-1):l;IS.last=c;isave();if(NAVT.includes(tab))prevTab=tab;tab='course';render();if(i!=null&&i>=0){const el=$('les-'+i);if(el){el.scrollIntoView({block:'start'});scrollBy(0,-70)}}else scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.course){e.stopImmediatePropagation();openCourse(d.course);return}
+ if(d.jump){e.stopImmediatePropagation();const[c,l,i]=d.jump.split('|');if(!unlocked(c,+l)){toast('🔒 Pass Level '+l+' first');openCourse(c,curLevel(c));return}openCourse(c,+l,+i);return}
+ if(d.lvl!=null&&tab==='course'){e.stopImmediatePropagation();curL=+d.lvl;render();scrollTo(0,0);return}
+ if(d.learn!=null){e.stopImmediatePropagation();if(!unlocked(curC,curL))return;const id=lid(curC,curL,+d.learn);if(IS.learned[id])delete IS.learned[id];else{IS.learned[id]=1;IS.xp+=5;toast('+5 XP ✔')}isave();const y=scrollY;render();scrollTo(0,y);return}
+ if(d.test){e.stopImmediatePropagation();startTest();return}
+ if(d.ta!=null){e.stopImmediatePropagation();T.ans[T.i]=+d.ta;render();return}
+ if(d.tnext){e.stopImmediatePropagation();T.i++;if(T.i>=T.qs.length)finishTest();render();scrollTo(0,0);return}
+ if(d.back2){e.stopImmediatePropagation();T=null;tab='course';render();scrollTo(0,0);return}
+ if(d.path!=null){e.stopImmediatePropagation();openPath=openPath===+d.path?null:+d.path;render();return}
+ if(d.pj!=null){e.stopImmediatePropagation();if(d.gotab){prevTab=tab;tab=d.gotab;openProj=+d.pj}else openProj=openProj===+d.pj?null:+d.pj;render();return}
+ if(d.ff!=null){e.stopImmediatePropagation();if(d.gotab){prevTab=tab;tab=d.gotab;openFault=+d.ff}else openFault=openFault===+d.ff?null:+d.ff;render();return}
+ if(d.shop){e.stopImmediatePropagation();IS.shopLv=d.shop;isave();render();return}
+ if(d.ibk){e.stopImmediatePropagation();saveFile('IT-Courses-backup-'+today()+'.json',JSON.stringify({kind:'yil-itc',itc:IS,data:st}));return}
+ if(b.id==='backb'){e.stopImmediatePropagation();if(tab==='test'){T=null;tab='course'}else tab=prevTab&&prevTab!==tab?prevTab:'home';render();scrollTo(0,0);return}
+ if(d.tab){e.stopImmediatePropagation();if(!NAVT.includes(d.tab)&&NAVT.includes(tab))prevTab=tab;tab=d.tab;if(tab==='quiz')Qz=null;render();scrollTo(0,0);return}
+},true);
+document.addEventListener('change',e=>{const el=e.target;
+ if(el.dataset.ps){if(el.checked)IS.proj[el.dataset.ps]=1;else delete IS.proj[el.dataset.ps];isave();const y=scrollY;render();scrollTo(0,y)}
+ else if(el.dataset.buy){if(el.checked)IS.bought[el.dataset.buy]=1;else delete IS.bought[el.dataset.buy];isave();const y=scrollY;render();scrollTo(0,y)}
+ else if(el.id==='iimp'&&el.files[0])el.files[0].text().then(t=>{try{const j=JSON.parse(t);if(j.kind==='yil-itc'){IS=Object.assign(iblank(),j.itc);st=Object.assign(blank(),j.data)}else if(j.kind==='yil-hacker'){st=Object.assign(blank(),j.data)}else throw 0;isave();save();render();toast('Backup restored')}catch(x){toast('Not an IT Courses backup')}})});
+document.addEventListener('input',e=>{if(e.target.id==='fsrch'){fq=e.target.value;$('fres').innerHTML=findRes()}});
+
 document.addEventListener('input',e=>{if(e.target.id==='srch'){search=e.target.value;const p=e.target.selectionStart;render();const s=$('srch');s.focus();s.setSelectionRange(p,p)}
  else if(e.target.dataset.note){st.notes[e.target.dataset.note]=e.target.value;save()}});
 document.addEventListener('change',e=>{const el=e.target;if(el.id==='ex'){st.exam=el.value;save()}else if(el.id==='ed'){st.date=el.value;save();render()}else if(el.id==='gh'){st.goalH=Math.max(1,+el.value||6);save();render()}
@@ -250,7 +977,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(g==='qhome'){Qz=null;render()}
  else if(g==='addlab'){const n=$('lbn').value.trim();if(!n)return;st.labs.push({n,d:today()});save();render();toast('Nice one! 🏁')}
  else if(g==='exp')saveFile('YIL-Hacker-Lab-backup-'+today()+'.json',JSON.stringify({kind:'yil-hacker',data:st}));
- else if(g==='share')navigator.share({title:'YIL Hacker Lab',url:'https://stevenmitogo-nana.github.io/yil-hacker-lab/'}).catch(()=>{})});
+ else if(g==='share')navigator.share({title:'YIL IT Courses',url:'https://stevenmitogo-nana.github.io/yil-hacker-lab/'}).catch(()=>{})});
 render();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 </script>

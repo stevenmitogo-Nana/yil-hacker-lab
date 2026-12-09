@@ -1,7 +1,7 @@
 {
-  "name": "YIL Hacker Lab",
-  "short_name": "Hacker Lab",
-  "description": "Ethical hacking exam study: topics, practice questions, cheat sheets and legal labs \u2013 works offline",
+  "name": "YIL IT Courses",
+  "short_name": "IT Courses",
+  "description": "IT courses with levels: shortcuts, Excel, Python, command line, scripts, SQL, web, Git, networking, Kali, home lab, repair, theory, data analysis – works offline",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
