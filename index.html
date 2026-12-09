@@ -46,9 +46,16 @@ header{background:#0c1410;border-bottom:2px solid #22c55e}
 #srch{margin-bottom:12px}
 .cs{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:baseline;font-size:14.5px}.cs code{font:600 13.5px ui-monospace,Menlo,Consolas,monospace;background:color-mix(in srgb,#22c55e 14%,var(--card));padding:2px 6px;border-radius:6px;white-space:nowrap}
 .lab a{text-decoration:none;display:inline-block}.x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:14px}
+
+nav button{font-size:13px!important;min-height:56px;justify-content:center;position:relative}nav button.on{font-weight:800}nav button.on::before{content:'';position:absolute;top:-6px;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:currentColor}
+.backb{border:0;background:none;color:inherit;font:700 34px/1 system-ui;min-width:36px;min-height:44px;padding:0 2px 4px 0;cursor:pointer}.backb[hidden]{display:none}
+.hubo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hubo.sm{grid-template-columns:repeat(var(--hn,3),minmax(0,1fr));gap:8px}
+.hubt{border:1px solid var(--line);background:var(--card);color:var(--ink,inherit);border-radius:14px;min-height:84px;padding:10px 6px;font:700 15.5px/1.2 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;text-align:center}
+.hubt span{font-size:28px;line-height:1}.hubo.sm .hubt{min-height:66px;font-size:13.5px;gap:4px;padding:8px 2px}.hubo.sm .hubt span{font-size:22px}.hubt:active{transform:scale(.97)}
+.qk{padding:10px!important}.qk h3{margin:2px 4px 8px;font-size:15px}
 </style></head>
-<body><header><img src="icon-192.png" alt=""><h1>Hacker Lab</h1></header>
-<main id="view"></main><nav><button data-tab="plan"><span>🎯</span>Plan</button><button data-tab="topics"><span>📚</span>Topics</button><button data-tab="quiz"><span>❓</span>Quiz</button><button data-tab="cheat"><span>📄</span>Cheat sheet</button><button data-tab="labs"><span>🧪</span>Labs</button></nav><div id="toast" role="status"></div>
+<body><header><button id="backb" class="backb" hidden aria-label="Back">‹</button><img src="icon-192.png" alt=""><h1>Hacker Lab</h1></header>
+<main id="view"></main><nav id="mnav"></nav><div id="toast" role="status"></div>
 <script>// ---------- study topics (common to CEH, PenTest+, eJPT, Security+) ----------
 const DOMAINS=[
  ['fund','🧱 Security fundamentals',['CIA triad (confidentiality, integrity, availability)','Threats, vulnerabilities, risk','Authentication, authorisation, accounting (AAA)','Least privilege and defence in depth','Security controls: preventive, detective, corrective','Laws: Computer Misuse Act 1990, GDPR / Data Protection Act 2018']],
@@ -214,14 +221,23 @@ function labsV(){return`<section class="card warn">Practise <b>only</b> on these
  ${LABS.map(([n,u,d])=>`<section class="card lab"><h2>${esc(n)}</h2><p class="help">${esc(d)}</p><a class="btn" href="${u}" target="_blank" rel="noopener">Open ${esc(n)} ↗</a></section>`).join('')}
  <section class="card"><h2>🏁 Rooms / boxes I've finished</h2><div class="two"><input type="text" id="lbn" placeholder="e.g. THM – Nmap room"><button class="btn pri" data-go="addlab">Add</button></div>
  ${st.labs.slice().reverse().map((l,i)=>`<div class="hrow"><span>✅ ${esc(l.n)}</span><span class="sub">${new Date(l.d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})} <button class="x" data-dl="${st.labs.length-1-i}">✕</button></span></div>`).join('')||'<p class="help">None yet – start with TryHackMe "Pre Security".</p>'}</section>`}
-function render(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
- $('view').innerHTML=tab==='plan'?planV():tab==='topics'?topicsV():tab==='quiz'?quizV():tab==='cheat'?cheatV():labsV()}
+
+const NAVB=[['plan', '🎯', 'Plan'], ['topics', '📚', 'Topics'], ['quiz', '❓', 'Quiz'], ['cheat', '📄', 'Cheat sheet'], ['labs', '🧪', 'Labs']],NAVT=NAVB.map(x=>x[0]),HUBO=[['topics', '📚', 'Topics'], ['quiz', '❓', 'Quiz'], ['cheat', '📄', 'Cheat sheet'], ['labs', '🧪', 'Labs']];let prevTab='plan';
+function hubO(list,cls){return`<div class="hubo ${cls||''}" style="--hn:${Math.min(4,list.length)}">${list.map(([t,i,l])=>`<button class="hubt" data-tab="${t}"><span>${i}</span>${l}</button>`).join('')}</div>`}
+function moreV(){return`<section class="card"><h2>Where to?</h2>${hubO(HUBO)}</section>`}
+function quickV(){return`<section class="card qk"><h3>Go to</h3>${hubO(HUBO.filter(h=>['topics', 'quiz', 'cheat', 'labs'].includes(h[0])),'sm')}</section>`}
+function navR(){const cur=NAVT.includes(tab)?tab:'more';const m=document.getElementById('mnav');if(m)m.innerHTML=NAVB.map(([t,i,l])=>`<button data-tab="${t}" class="${cur===t?'on':''}"><span>${i}</span>${l}</button>`).join('');const bk=document.getElementById('backb');if(bk)bk.hidden=NAVT.includes(tab)}
+function render(){navR();_render0();if(tab==='plan')document.getElementById('view').insertAdjacentHTML('afterbegin',quickV())}
+function _render0(){
+ $('view').innerHTML=tab==='more'?moreV():tab==='plan'?planV():tab==='topics'?topicsV():tab==='quiz'?quizV():tab==='cheat'?cheatV():labsV()}
 function saveFile(name,text){const f=new File([text],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})&&/Android|iPhone|iPad/i.test(navigator.userAgent)){navigator.share({files:[f]}).catch(()=>{});return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500)}
 document.addEventListener('input',e=>{if(e.target.id==='srch'){search=e.target.value;const p=e.target.selectionStart;render();const s=$('srch');s.focus();s.setSelectionRange(p,p)}
  else if(e.target.dataset.note){st.notes[e.target.dataset.note]=e.target.value;save()}});
 document.addEventListener('change',e=>{const el=e.target;if(el.id==='ex'){st.exam=el.value;save()}else if(el.id==='ed'){st.date=el.value;save();render()}else if(el.id==='gh'){st.goalH=Math.max(1,+el.value||6);save();render()}
  else if(el.id==='imp'&&el.files[0])el.files[0].text().then(t=>{try{const j=JSON.parse(t);if(j.kind!=='yil-hacker')throw 0;st=Object.assign(blank(),j.data);save();render();toast('Backup restored')}catch(x){toast('Not a Hacker Lab backup')}})});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='backb'){tab=prevTab&&prevTab!==tab?prevTab:'plan';render();scrollTo(0,0);return}
+ if(b.dataset.tab&&!NAVT.includes(b.dataset.tab)&&NAVT.includes(tab))prevTab=tab;
  if(b.dataset.tab){tab=b.dataset.tab;if(tab==='quiz')Qz=null;render();scrollTo(0,0);return}
  if(b.dataset.open){open=open===b.dataset.open?null:b.dataset.open;render();return}
  if(b.dataset.lv){const k=b.dataset.lv;st.topics[k]=((st.topics[k]||0)+1)%3;save();render();return}
