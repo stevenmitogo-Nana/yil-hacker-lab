@@ -81,6 +81,9 @@ pre.code{background:#0c1410;color:#d1fae5;border-radius:10px;padding:10px 12px;o
 
 svg.pic{display:block;width:100%;height:120px;background:linear-gradient(135deg,color-mix(in srgb,#22c55e 7%,var(--bg)),var(--bg));border:1px solid var(--line);border-radius:12px;margin:4px 0 10px;padding:6px}
 .rung small{font-size:9.5px}.rung b{font-size:12px}
+
+.fixc.open{border-color:#16a34a}.stopbox{background:color-mix(in srgb,#ef4444 10%,var(--card));border:1px solid color-mix(in srgb,#ef4444 35%,transparent);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14.5px}
+#fixq{display:block;width:100%;font:16px system-ui;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
 </style></head>
 <body><header><button id="backb" class="backb" hidden aria-label="Back">‹</button><img src="icon-192.png" alt=""><h1>IT Courses</h1></header>
 <main id="view"></main><nav id="mnav"></nav><div id="toast" role="status"></div>
@@ -1075,7 +1078,7 @@ function homeV2(){const n=nextStep(),tl=allLessons(),ln=allLearned();
  let x=`<section class="card hero2"><h2>👋 Welcome to IT Courses</h2><p class="help">Software developer, data analyst, cybersecurity and IT support – ${CO.length} courses, ${allLevels()} levels, ${tl} lessons. Finish a level’s lessons and pass its test to unlock the next.</p>
   <div class="stats3"><div><div class="big">${ln}</div><span class="sub">lessons learned</span></div><div><div class="big">${levelsPassed()}</div><span class="sub">levels passed</span></div><div><div class="big">${IS.xp}</div><span class="sub">XP</span></div></div></section>`;
  if(n){const c=CBY[n.c],L=c.lv[n.l];x+=`<section class="card"><h2>▶ Continue</h2><button class="lrow2" data-jump="${n.c}|${n.l}|${n.i}"><span class="ci">${c.i}</span><span><b>${n.i>=0?esc(L.ls[n.i].t):'Level test ready'}</b><span class="sub">${esc(c.n)} · ${lvLabel(n.l)}</span></span><span class="go">›</span></button></section>`}
- x+=`<section class="card qk"><h3>Go to</h3>${hubI(HUBI.filter(h=>['paths','projects','shop','rules','fault','plan'].includes(h[0])),'sm3')}</section>`;
+ x+=`<section class="card qk"><h3>Go to</h3>${hubI(HUBI.filter(h=>['fix','paths','projects','shop','rules','fault'].includes(h[0])),'sm3')}</section>`;
  x+=`<section class="card"><h2>📚 Courses</h2><div class="cgrid">${CO.map(cTile).join('')}</div></section>`;
  return x}
 function cTile(c){const p=cPct(c.id),l=curLevel(c.id),done=l>=c.lv.length;return`<button class="ctile" data-course="${c.id}">${ring(p,44)}<span class="ct"><span class="cic">${c.i}</span><b>${esc(c.n)}</b><span class="sub">${done?'✅ All levels passed':lvLabel(l)}</span></span></button>`}
@@ -1104,16 +1107,17 @@ function finishTest(){const n=T.qs.length,r=T.ans.filter((a,i)=>a===T.qs[i].a).l
  if(r>=Math.ceil(n*0.75)&&!passedL(T.c,T.l)){IS.passed[T.c]=IS.passed[T.c]||{};IS.passed[T.c][T.l]=1;IS.xp+=50;curL=Math.min(T.l+1,CBY[T.c].lv.length-1)}isave()}
 
 function findV(){return`<section class="card"><h2>🔎 Find it fast</h2><input type="text" id="fsrch" placeholder="Type a name – VLOOKUP, Ctrl+Z, nmap, JOIN…" value="${esc(fq)}" autocomplete="off"><div id="fres">${findRes()}</div></section>`}
-function findRes(){const s=fq.trim().toLowerCase();if(s.length<2)return'<p class="help">Searches every lesson, project, fault and rule. Type at least 2 letters.</p>';const out=[];
+function findRes(){const s=fq.trim().toLowerCase();if(s.length<2)return'<p class="help">Searches every lesson, repair guide, project and fault. Type at least 2 letters.</p>';const out=[];
  CO.forEach(c=>c.lv.forEach((L,l)=>L.ls.forEach((x,i)=>{if((x.t+' '+x.k+' '+x.c+' '+x.m).toLowerCase().includes(s))out.push(`<button class="fr" data-jump="${c.id}|${l}|${i}"><b>${esc(x.t)}</b><span class="sub">${c.i} ${esc(c.n)} · Level ${l+1}${unlocked(c.id,l)?'':' 🔒'}</span></button>`)})));
  PROJECTS.forEach((p,i)=>{if((p[1]+' '+p[3]).toLowerCase().includes(s))out.push(`<button class="fr" data-gotab="projects" data-pj="${i}"><b>${p[0]} ${esc(p[1])}</b><span class="sub">Project</span></button>`)});
+ FIX.forEach(g=>{if((g[3]+' '+g[7].join(' ')).toLowerCase().includes(s))out.push(`<button class="fr" data-fjump="${g[0]}"><b>${g[2]} ${esc(g[3])}</b><span class="sub">Fix it guide · ${g[1].join(', ')}</span></button>`)});
  FAULTS.forEach((f,i)=>{if((f[1]+' '+f[2].join(' ')).toLowerCase().includes(s))out.push(`<button class="fr" data-gotab="fault" data-ff="${i}"><b>${f[0]} ${esc(f[1])}</b><span class="sub">Fault finder</span></button>`)});
  return out.length?`<p class="help">${out.length} match${out.length>1?'es':''} for “${esc(fq)}”</p>`+out.slice(0,60).join(''):'<p class="help">Nothing found – try another word.</p>'}
 function progV(){return`<section class="card stats3"><div><div class="big">${allLearned()}/${allLessons()}</div><span class="sub">lessons</span></div><div><div class="big">${levelsPassed()}/${allLevels()}</div><span class="sub">levels</span></div><div><div class="big">${IS.xp}</div><span class="sub">XP</span></div></section>`+
  `<section class="card"><h2>Your progress</h2>${CO.map(c=>`<button class="prow" data-course="${c.id}"><span>${c.i} ${esc(c.n)}</span><span class="lvdots">${c.lv.map((_,l)=>passedL(c.id,l)?'✅':unlocked(c.id,l)?'🔓':'🔒').join('')}</span><span class="track"><i style="width:${cPct(c.id)}%"></i></span></button>`).join('')}</section>`+
  `<section class="card"><h2>Exam prep</h2><p class="help">Ethical hacking exam topics: ${progress()}% · quiz scores ${st.qhist.slice(0,3).map(h=>h.r+'/'+h.n).join(', ')||'none yet'}</p><button class="btn wide" data-tab="plan">Open exam prep</button></section>`+
  `<section class="card"><h2>Backup</h2><p class="help">Saves your courses and exam progress together.</p><button class="btn wide" data-ibk="1">💾 Save backup</button><label class="btn wide" style="text-align:center;display:block">Restore backup<input type="file" id="iimp" accept=".json" hidden></label></section>`}
-const HUBI=[['courses','📚','All courses'],['paths','🧭','Career paths'],['projects','🛠️','Projects'],['shop','🛒','Home-lab shopping'],['rules','⚖️','Rules & safety'],['fault','🩺','Fault finder'],['plan','🎯','Exam prep'],['topics','🧩','Exam topics'],['quiz','❓','Exam quiz'],['cheat','📄','Cheat sheets'],['labs','🧪','Practice labs'],['prog','🏅','Progress & backup']];
+const HUBI=[['fix','🛠️','Fix it: laptops, phones, tablets'],['courses','📚','All courses'],['paths','🧭','Career paths'],['projects','🛠️','Projects'],['shop','🛒','Home-lab shopping'],['rules','⚖️','Rules & safety'],['fault','🩺','Fault finder'],['plan','🎯','Exam prep'],['topics','🧩','Exam topics'],['quiz','❓','Exam quiz'],['cheat','📄','Cheat sheets'],['labs','🧪','Practice labs'],['prog','🏅','Progress & backup']];
 function hubI(list,cls){return`<div class="hubo ${cls||''}">${list.map(([t,i,l])=>`<button class="hubt" data-tab="${t}"><span>${i}</span>${l}</button>`).join('')}</div>`}
 function moreV2(){return`<section class="card"><h2>Where to?</h2>${hubI(HUBI)}</section>`}
 function pathsV(){return`<p class="help">Four careers, one training ground. Each step links to the course that teaches it.</p>`+PATHS.map(([ic,n,d,steps],pi)=>`<section class="card"><button class="thead" data-path="${pi}"><span>${ic} ${esc(n)}</span><span class="pc">${openPath===pi?'▴':'▾'}</span></button><p class="help">${esc(d)}</p>
@@ -1130,9 +1134,9 @@ function rulesV(){return`<section class="card warn"><b>Read this before the lab 
 function faultV(){return`<p class="help">When something breaks: tap the symptom, then check the likely causes in order – cheapest and easiest first.</p>`+FAULTS.map(([ic,t,causes,checks],i)=>`<section class="card"><button class="thead" data-ff="${i}"><span>${ic} ${esc(t)}</span><span class="pc">${openFault===i?'▴':'▾'}</span></button>${openFault===i?`${pic(FAULTPIC[i]||'laptop')}<h3 class="mini">Likely causes</h3><ol>${causes.map(c=>`<li>${esc(c)}</li>`).join('')}</ol><h3 class="mini">Checks, in order</h3><ol>${checks.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`:''}</section>`).join('')+`<button class="btn wide" data-course="repair">🔧 Open Repair school</button>`}
 
 const NAVB=[['home','🏠','Home'],['courses','📚','Courses'],['find','🔎','Find'],['prog','🏅','Progress'],['more','☰','More']],NAVT=NAVB.map(x=>x[0]);let prevTab='home';
-const TT={home:'IT Courses',courses:'Courses',course:'',find:'Find it fast',prog:'Progress',more:'More',paths:'Career paths',projects:'Projects',shop:'Home-lab shopping',rules:'Rules & safety',fault:'Fault finder',plan:'Exam prep',topics:'Exam topics',quiz:'Exam quiz',cheat:'Cheat sheets',labs:'Practice labs',test:'Level test'};
+const TT={fix:'Fix it',home:'IT Courses',courses:'Courses',course:'',find:'Find it fast',prog:'Progress',more:'More',paths:'Career paths',projects:'Projects',shop:'Home-lab shopping',rules:'Rules & safety',fault:'Fault finder',plan:'Exam prep',topics:'Exam topics',quiz:'Exam quiz',cheat:'Cheat sheets',labs:'Practice labs',test:'Level test'};
 function navR(){const cur=NAVT.includes(tab)?tab:(tab==='course'||tab==='test')?'courses':'more';const m=$('mnav');if(m)m.innerHTML=NAVB.map(([t,i,l])=>`<button data-tab="${t}" class="${cur===t?'on':''}"><span>${i}</span>${l}</button>`).join('');const bk=$('backb');if(bk)bk.hidden=NAVT.includes(tab);const h=document.querySelector('header h1');if(h)h.textContent=tab==='course'&&CBY[curC]?CBY[curC].n:(TT[tab]||'IT Courses')}
-function render(){navR();$('view').innerHTML=({home:homeV2,courses:coursesV,course:courseV,test:testV,find:findV,prog:progV,more:moreV2,paths:pathsV,projects:projectsV,shop:shopV,rules:rulesV,fault:faultV,plan:planV,topics:topicsV,quiz:quizV,cheat:cheatV,labs:labsV}[tab]||homeV2)()}
+function render(){navR();$('view').innerHTML=({home:homeV2,courses:coursesV,course:courseV,test:testV,find:findV,prog:progV,more:moreV2,paths:pathsV,projects:projectsV,shop:shopV,rules:rulesV,fault:faultV,fix:fixV,plan:planV,topics:topicsV,quiz:quizV,cheat:cheatV,labs:labsV}[tab]||homeV2)()}
 function openCourse(c,l,i){curC=c;curL=l==null?Math.min(curLevel(c),CBY[c].lv.length-1):l;IS.last=c;isave();if(NAVT.includes(tab))prevTab=tab;tab='course';render();if(i!=null&&i>=0){const el=$('les-'+i);if(el){el.scrollIntoView({block:'start'});scrollBy(0,-70)}}else scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.course){e.stopImmediatePropagation();openCourse(d.course);return}
@@ -1156,6 +1160,169 @@ document.addEventListener('change',e=>{const el=e.target;
  else if(el.dataset.buy){if(el.checked)IS.bought[el.dataset.buy]=1;else delete IS.bought[el.dataset.buy];isave();const y=scrollY;render();scrollTo(0,y)}
  else if(el.id==='iimp'&&el.files[0])el.files[0].text().then(t=>{try{const j=JSON.parse(t);if(j.kind==='yil-itc'){IS=Object.assign(iblank(),j.itc);st=Object.assign(blank(),j.data)}else if(j.kind==='yil-hacker'){st=Object.assign(blank(),j.data)}else throw 0;isave();save();render();toast('Backup restored')}catch(x){toast('Not an IT Courses backup')}})});
 document.addEventListener('input',e=>{if(e.target.id==='fsrch'){fq=e.target.value;$('fres').innerHTML=findRes()}});
+/* ===== FIX IT: laptops, phones, tablets ===== */
+// [id, devices, icon, title, difficulty, time, tools, quick fixes (software/first checks), repair steps (hardware), stop/go pro, picture]
+const FIX=[
+['l-power',['laptop'],'🔌','Laptop won’t turn on','Easy → Hard','10–60 min','Known-good charger, multimeter, screwdriver set',
+ ['Try a different socket and, if possible, a known-good charger with the right wattage.','Check the charger light; wiggle the plug at the laptop end – a loose DC jack shows as on/off charging.','Hard reset: unplug, remove the battery if it comes out, hold power 30 seconds, plug in charger only, press power.','Watch for any sign of life: keyboard light, fan spin, caps-lock blink codes (look up the maker’s code list).','Connect an external monitor – it may be on with a dead screen (see "black screen").'],
+ ['Test the charger output with a multimeter (should match the label, e.g. 19–20 V).','Open the base, disconnect the internal battery, try on charger only.','Disconnect and reseat the CMOS battery for a few minutes (resets BIOS).','Inspect the DC jack/USB-C port for damage or burn marks; replace the jack or port board if separate.','Remove RAM sticks and try one at a time in each slot.'],
+ 'No life at all after a known-good charger and no battery = likely motherboard fault. Board repair is specialist work – get a quote vs value of the laptop.','plug'],
+['l-black',['laptop'],'💡','Laptop on but black screen','Easy → Medium','10–45 min','External monitor, torch, screwdriver set',
+ ['Press Win+Ctrl+Shift+B – it restarts the graphics driver (you hear a beep).','Turn brightness up (Fn + brightness key) and toggle display mode with Win+P.','Shine a torch at the screen: a faint image means the backlight has failed.','Plug in an external monitor (HDMI/USB-C). Picture there = screen, cable or backlight problem.','Hold power 10 s to force off, then start; if it boots to a black screen with a cursor, try Ctrl+Alt+Del → Task Manager → File → Run "explorer".'],
+ ['Reseat RAM – a loose stick causes power-on with no picture.','Check the display (eDP) cable at both ends; a pinched cable in the hinge causes flicker then black.','Replace the screen panel – match the part number on the back of the panel.'],
+ 'No picture on the external monitor either and RAM is fine = GPU/board fault.','monitor'],
+['l-charge',['laptop'],'🔋','Laptop won’t charge / battery not charging','Easy → Medium','10–40 min','Known-good charger, screwdriver set',
+ ['Check the charger wattage matches (USB-C laptops often need 45–100 W).','Look for "plugged in, not charging" – some makers have a battery-care limit (e.g. stops at 80%) in their app/BIOS.','Windows: Device Manager → Batteries → uninstall "Microsoft ACPI-Compliant Control Method Battery" → restart.','Run powercfg /batteryreport and check full charge capacity against design capacity.','Update BIOS and chipset drivers from the maker’s website.'],
+ ['Inspect the charging port; clean gently with a dry brush.','Replace a worn battery (exact model number), disconnecting the old battery connector first.','Replace a loose DC jack or USB-C port board.'],
+ 'Swollen battery (case bulging, touchpad lifting) – stop using it and replace the battery; recycle the old one.','battery'],
+['l-drain',['laptop'],'🪫','Battery drains fast','Easy','15–30 min','None, then replacement battery',
+ ['Settings → System → Power & battery: see which apps use most; set "best power efficiency".','Lower brightness, turn off keyboard backlight, close browser tabs.','Task Manager → Startup apps: disable what you don’t need.','powercfg /batteryreport – under ~70% of design capacity means the battery is worn.','Update drivers and BIOS (fixes sleep battery drain).'],
+ ['Replace the battery with the exact model.'],
+ 'If it drains while asleep and updates don’t help, try hibernate instead of sleep.','laptop'],
+['l-hot',['laptop'],'🔥','Overheating or loud fan','Easy → Medium','20–60 min','Compressed air/duster, screwdriver set, thermal paste, isopropyl',
+ ['Use it on a hard flat surface – not a bed or sofa.','Task Manager: find anything using lots of CPU (browser tabs, updates, malware).','Set power mode to balanced; update BIOS (fan curves get fixed).'],
+ ['Blow dust out of vents in short bursts while holding the fan still with a cocktail stick.','Open the base and clean the fan and heatsink fins properly.','Replace dried thermal paste: clean old paste with isopropyl, apply a pea-size drop, refit evenly.','Replace a noisy (grinding) fan with the exact part.'],
+ 'If it shuts down from heat even after cleaning and new paste, the heatsink may be faulty.','cooling'],
+['l-slow',['laptop'],'🐢','Laptop very slow','Easy → Medium','20–90 min','USB stick, SSD/RAM upgrade',
+ ['Restart properly (Start → Restart) – not just closing the lid.','Task Manager: is CPU, memory or disk at 100%?','Uninstall unused programs; disable startup apps.','Run Windows Security full scan and Malwarebytes free scan.','Free disk space: Settings → Storage → Storage Sense / temporary files.','Check disk health with CrystalDiskInfo.'],
+ ['Upgrade an old hard drive to an SSD – the biggest speed boost. Clone with Macrium/Clonezilla or reinstall fresh.','Add RAM: 8 GB minimum for Windows 11, 16 GB comfortable.','As a last resort: back up, then Settings → System → Recovery → Reset this PC.'],
+ 'Disk health "Caution/Bad" = back up immediately and replace the drive.','upgrade'],
+['l-bsod',['laptop'],'💥','Blue screen / keeps crashing','Medium','20–90 min','USB stick (MemTest86), CrystalDiskInfo',
+ ['Write down the stop code (e.g. MEMORY_MANAGEMENT, CRITICAL_PROCESS_DIED) and search it.','Think: what changed? Undo a new driver, update or program.','Boot to Safe Mode: hold Shift and click Restart → Troubleshoot → Advanced → Startup Settings.','Run sfc /scannow then DISM /Online /Cleanup-Image /RestoreHealth in an admin terminal.','Use System Restore to go back to before it started.'],
+ ['Test RAM with MemTest86 from a USB stick; replace failing sticks.','Check the drive with CrystalDiskInfo; replace if failing.','Clean out dust – overheating causes crashes.'],
+ 'Crashes even on a fresh Windows install with good RAM and disk = board/CPU problem.','board'],
+['l-boot',['laptop'],'🔁','Won’t boot / stuck on logo / “No bootable device”','Medium','30–90 min','Windows install USB (Media Creation Tool), screwdriver set',
+ ['Unplug all USB devices and SD cards, then restart.','Enter BIOS (F2/Del/F10/Esc – varies) and check the drive is detected and is first in boot order.','Force off 3 times during the logo to get the Windows recovery menu → Startup Repair.','From recovery try System Restore or "Uninstall latest update".'],
+ ['Reseat the SSD/hard drive.','Drive not detected in BIOS = failed drive or connector – replace it.','Make a Windows install USB on another PC and reinstall (back up first from a Linux live USB if needed).'],
+ 'If the BIOS itself won’t load, it may need a specialist BIOS reflash.','hdd'],
+['l-wifi',['laptop'],'📶','Wi-Fi not working','Easy','5–30 min','None',
+ ['Check aeroplane mode is off and the Wi-Fi switch/Fn key is on.','Does Wi-Fi work on your phone? If not, it’s the router – restart it.','Forget the network and reconnect.','Settings → Network → Advanced → Network reset (then restart).','Admin terminal: netsh winsock reset, ipconfig /flushdns, then restart.','Update the Wi-Fi driver from the laptop maker’s website.'],
+ ['Reseat the Wi-Fi card and its two antenna wires.','Replace the Wi-Fi card (M.2) or use a USB Wi-Fi adapter.'],
+ 'If Device Manager shows no Wi-Fi adapter at all after reseating, the card or slot has failed.','router'],
+['l-keys',['laptop'],'⌨️','Keyboard or keys not working','Easy → Hard','10–120 min','External keyboard, compressed air, screwdriver set',
+ ['Test with an external USB keyboard to tell hardware from software.','Check Filter Keys/Sticky Keys are off (Settings → Accessibility → Keyboard).','Device Manager → Keyboards → uninstall the device → restart.','Blow out crumbs at an angle; for one key, gently lift the keycap and clean.'],
+ ['Reseat the keyboard ribbon cable (power off, battery disconnected).','Replace the keyboard – on many laptops it is riveted into the top case, which makes it a long job.'],
+ 'After a liquid spill follow the spill guide first – power off immediately.','kbm'],
+['l-pad',['laptop'],'🖱️','Touchpad not working','Easy','5–20 min','Mouse',
+ ['Press the touchpad toggle (Fn + touchpad icon key).','Settings → Bluetooth & devices → Touchpad: make sure it is on.','Update or reinstall the touchpad driver (Synaptics/ELAN/Precision).'],
+ ['Reseat the touchpad ribbon cable.','A raised, clicking-badly touchpad can mean a swollen battery underneath – stop and check.'],
+ 'Touchpad lifting = swollen battery. Stop using it.','laptop'],
+['l-sound',['laptop'],'🔊','No sound or microphone','Easy','5–20 min','Headphones',
+ ['Check the volume mixer and the selected output device (click the speaker icon).','Try headphones – sound there means speakers or their cable.','Settings → Sound → Troubleshoot; reinstall the audio driver from the maker.','Microphone: Settings → Privacy & security → Microphone → allow apps.'],
+ ['Reseat or replace the speaker connector.'],
+ '','laptop'],
+['l-screen',['laptop'],'🖥️','Cracked screen, lines or flickering','Medium','30–60 min','Screwdriver set, plastic picks, replacement panel',
+ ['Lines that change when you move the lid = cable/hinge; lines on an external monitor too = graphics.','Update the graphics driver.'],
+ ['Find the panel part number (on the back of the screen) and buy that exact panel.','Remove the bezel (clips or adhesive), unscrew the panel, disconnect the eDP cable carefully.','Fit the new panel, test before refitting the bezel.','Replace the display cable if flicker follows hinge movement.'],
+ 'Touchscreen laptops often have glued glass – a harder, riskier repair.','monitor'],
+['l-virus',['laptop'],'🦠','Pop-ups, viruses or browser hijacked','Easy','30–60 min','Malwarebytes (free)',
+ ['Disconnect from the internet if you suspect something serious.','Uninstall unknown programs (Settings → Apps), sorted by install date.','Run Windows Security full scan, then Malwarebytes.','Reset the browser and remove unknown extensions.','Change important passwords from a clean device and turn on two-step verification.'],
+ ['If infections keep coming back: back up documents only, then Reset this PC (remove everything).'],
+ 'Ransomware: don’t pay; disconnect, report to Action Fraud (0300 123 2040), restore from backup.','laptop'],
+['l-spill',['laptop'],'💧','Liquid spilled on the laptop','Act fast','Immediately','Towel, screwdriver set, isopropyl',
+ ['Unplug the charger and hold power to switch off NOW – do not wait to save work.','Turn it upside down in a tent shape to drain.','Do not switch it on to "check" – power on a wet board causes corrosion and shorts.'],
+ ['Open the base, disconnect the battery first.','Dry for 48 hours; clean sugary/coffee residue with isopropyl alcohol and a soft brush.','Inspect for corrosion (green/white deposits) near chips and connectors.'],
+ 'Sugary drinks and long power-on time often kill the board – get a specialist ultrasonic clean.','laptop'],
+['l-usb',['laptop'],'🔌','USB ports or webcam not working','Easy','5–20 min','None',
+ ['Try another port and another device to find which is faulty.','Device Manager → Universal Serial Bus controllers → uninstall → restart.','Webcam: check the privacy shutter/F-key and Settings → Privacy → Camera.','Power settings: turn off USB selective suspend.'],
+ ['Replace the USB/IO daughterboard if ports are physically damaged.'],
+ '','laptop'],
+['l-pass',['laptop'],'🔑','Forgot the password (your own laptop)','Easy → Medium','10–60 min','Another device, Windows install USB',
+ ['Microsoft account: reset it at account.live.com/password/reset from any device.','Local account: answer the security questions shown after a wrong password.','Try your PIN or fingerprint instead of the password.'],
+ ['If no reset option works: back up from a Linux live USB, then reinstall Windows.'],
+ 'Only ever do this on your own device or with the owner’s permission.','laptop'],
+['m-power',['phone','tablet'],'📱','Won’t turn on / black screen','Easy','5–30 min','Known-good charger',
+ ['Charge for 30 minutes with a known-good cable and plug.','Force restart – iPhone 8 and later: press and release volume up, then volume down, then hold the side button until the Apple logo.','iPad without a home button: volume up, volume down, then hold the top button. With a home button: hold home + top button.','Android/Samsung: hold power + volume down for 10–20 seconds.','Phone vibrates or rings but no picture = screen problem.'],
+ ['Replace the battery if it won’t charge past a few % or dies instantly.','Replace the screen if the phone is clearly on (sounds, vibration) but the display is dead.'],
+ 'No sign of life after charging and force restart = possible board fault – specialist repair.','phone'],
+['m-charge',['phone','tablet'],'🔌','Won’t charge or charges slowly','Easy','5–20 min','Torch, wooden toothpick, known-good cable',
+ ['Try another cable and plug – cables fail most often.','Look in the port with a torch; gently scrape out lint with a wooden or plastic toothpick (power off).','Restart the device; check for "charging on hold"/optimised charging messages.','Tablets need a stronger plug (20 W+) – a phone plug charges them very slowly.','Try wireless charging if it has it – works = port problem.'],
+ ['Replace the charging port (often a flex cable or small board).'],
+ '"Liquid detected" warning – unplug and let it dry fully before charging.','phone'],
+['m-drain',['phone','tablet'],'🪫','Battery drains fast','Easy → Medium','10–60 min','Battery replacement kit',
+ ['Check Settings → Battery for apps using the most.','iPhone/iPad: Settings → Battery → Battery Health – below 80% maximum capacity is worn.','Samsung: Samsung Members app → Diagnostics → Battery.','Turn down brightness, turn off background refresh for apps that don’t need it, update the system.'],
+ ['Replace the battery: heat the edges, open with picks, disconnect the battery first, use pull-tabs or isopropyl for the adhesive – never puncture it.'],
+ 'Swollen battery (screen lifting) – stop using it immediately.','battery'],
+['m-crack',['phone','tablet'],'💔','Cracked screen','Medium → Hard','45–120 min','Screen part, heat mat/hairdryer, suction cup, picks, tweezers, glasses',
+ ['Put clear tape over cracks to stop glass cuts while you back up.','If touch still works, back up now (iCloud/Google).'],
+ ['Buy the screen for your exact model number (Settings → About).','Warm the edges to soften adhesive; lift with a suction cup and slide picks around (not deep at ribbon cables).','Disconnect the battery FIRST, then the screen connectors.','Test the new screen before sealing; transfer the earpiece/sensors if needed; fit new adhesive.'],
+ 'Newer iPhones may show "Unknown part" messages for non-genuine screens; Face ID/True Tone can be affected. Tablets with glued glass are harder – practise on a cheap one first.','phone'],
+['m-touch',['phone','tablet'],'👆','Touch not responding or ghost touches','Easy → Medium','5–60 min','Microfibre cloth',
+ ['Remove the case and screen protector – they cause many touch problems.','Clean the screen and dry your hands; unplug the charger (cheap chargers cause ghost touches).','Force restart; update the system.','Android: boot to Safe Mode – if fine there, an app is the cause.'],
+ ['Replace the screen/digitiser if problems remain after a reset.'],
+ '','phone'],
+['m-water',['phone','tablet'],'💧','Dropped in water','Act fast','Immediately','Towel, fan, isopropyl',
+ ['Switch it off. Don’t charge it or press buttons repeatedly.','Dry the outside, remove the case and SIM tray.','Stand it port-down in front of a fan for 24–48 hours. Don’t use rice – it doesn’t help and the dust gets into the port.','Don’t use a hairdryer on hot – heat can damage the screen and battery.'],
+ ['If it misbehaves after drying: open it, disconnect the battery, clean corrosion with isopropyl, dry again.'],
+ 'Salt water or a long soak usually needs professional cleaning fast.','phone'],
+['m-loop',['phone','tablet'],'🔁','Stuck on the logo / boot loop','Medium','20–60 min','Computer and cable',
+ ['Force restart (see "won’t turn on").','iPhone/iPad: connect to a computer (Finder/Apple Devices app), force restart into Recovery Mode and choose Update – keeps your data.','Android: boot to Safe Mode; or Recovery (power + volume up on many models) → Wipe cache partition.','If that fails: Restore/factory reset, then restore your backup.'],
+ ['A failing battery can cause loops – replace if it’s old.'],
+ 'A factory reset erases everything – only after trying Update/Safe Mode.','phone'],
+['m-storage',['phone','tablet'],'📦','Storage full','Easy','10–30 min','None',
+ ['Settings → Storage (iPhone/iPad Storage) to see the biggest apps and files.','Offload or delete unused apps; clear WhatsApp media (WhatsApp → Settings → Storage and data → Manage storage).','Back up photos to Google Photos/iCloud, then remove them from the device.','Delete downloaded videos and podcasts.'],
+ [],'','phone'],
+['m-slow',['phone','tablet'],'🐢','Slow or apps crashing','Easy','10–30 min','None',
+ ['Restart the device and update the system and apps.','Free up storage – a nearly full device slows down.','Clear the cache of the problem app (Android: Settings → Apps → app → Storage → Clear cache); reinstall it.','Turn off animations / reduce motion.'],
+ ['Replace a worn battery – iPhones slow down with a weak battery.','Last resort: back up and factory reset.'],
+ '','phone'],
+['m-signal',['phone'],'📶','No signal or SIM not detected','Easy','5–30 min','SIM tool',
+ ['Toggle aeroplane mode on and off; restart.','Check your network’s status page for outages.','Remove and reseat the SIM; try it in another phone.','Reset network settings (you’ll need to re-enter Wi-Fi passwords).','eSIM: check it is turned on in mobile data settings.'],
+ ['Replace a damaged SIM tray/reader.'],
+ 'SIM works in another phone but never in yours = antenna/board fault.','phone'],
+['m-wifi',['phone','tablet'],'🛜','Wi-Fi or Bluetooth problems','Easy','5–20 min','None',
+ ['Turn Wi-Fi/Bluetooth off and on; restart the device and router.','Forget the network or device and pair again.','Reset network settings.','Update the system.'],
+ [],'Wi-Fi greyed out on older iPhones can be a board fault.','phone'],
+['m-sound',['phone','tablet'],'🔊','No sound, quiet speaker or muffled mic','Easy','5–20 min','Soft brush',
+ ['Check silent switch/Do Not Disturb and Bluetooth (it may be playing to earbuds).','Gently brush the speaker and mic grilles with a soft dry brush.','Remove the case – some block the mic.','Test with a voice memo and a video call.'],
+ ['Replace the loudspeaker or the charging-port flex (which often carries the mic).'],
+ '','phone'],
+['m-cam',['phone','tablet'],'📷','Camera blurry, black or crashing','Easy → Medium','5–60 min','Microfibre cloth',
+ ['Clean the lens; remove the case.','Force close the camera app and restart.','Try another camera app – works there = software.','Check for a cracked camera lens glass.'],
+ ['Replace the camera lens glass or camera module.'],
+ '','phone'],
+['m-hot',['phone','tablet'],'🌡️','Overheating','Easy','5–20 min','None',
+ ['Remove the case; stop charging and gaming; keep it out of the sun.','Check battery usage for an app running wild; update the system.','Use the original/good-quality charger.'],
+ ['Replace an old or swelling battery.'],
+ 'Very hot and swelling – stop using it and get the battery replaced.','battery'],
+['m-pass',['phone','tablet'],'🔑','Forgot the passcode (your own device)','Medium','30–90 min','Computer, your Apple/Google account details',
+ ['iPhone/iPad: use "Forgot Passcode/Erase" on the lock screen (newer iOS) or Recovery Mode on a computer → Restore.','Android: Google’s Find My Device/Find Hub → Erase device, or recovery mode factory reset.','After the reset you MUST sign in with the same Apple ID/Google account – this activation lock protects stolen devices.','Restore your backup.'],
+ [],'Without a backup the data is lost – that’s by design. Only on your own device.','phone'],
+['m-btn',['phone','tablet'],'🔘','Power or volume buttons broken','Easy → Medium','5–60 min','None, then part',
+ ['iPhone/iPad: Settings → Accessibility → Touch → AssistiveTouch gives on-screen buttons.','Android: Accessibility Menu gives on-screen power and volume.','Clean around sticky buttons with isopropyl on a cotton bud (power off).'],
+ ['Replace the button flex cable.'],
+ '','phone'],
+['t-charge',['tablet'],'🔋','Tablet charges very slowly','Easy','5 min','20 W+ USB-C plug',
+ ['Tablets have big batteries – use a 20 W or higher plug and good cable.','Charge while switched off or in aeroplane mode for speed.','Check the port for lint.'],
+ [],'','phone'],
+['t-pencil',['tablet'],'✏️','Stylus or keyboard case not working','Easy','5–15 min','None',
+ ['Check the stylus is charged (attach it or plug in, depending on model).','Bluetooth: forget the stylus/keyboard and pair again.','Make sure the stylus model matches your tablet model.','Clean the keyboard connector pins (magnetic Smart Connector/pogo pins).'],
+ ['Replace the stylus tip if it’s worn.'],
+ '','phone'],
+['t-old',['tablet'],'👴','Old tablet too slow or no updates','Easy','20–60 min','None',
+ ['Free up storage and remove unused apps.','Factory reset and install only what you need.','Use it for one job: recipe screen, smart-home panel, e-reader, kids’ videos.'],
+ [],'Very old tablets no longer get security updates – avoid banking on them.','phone']
+];
+const FDEV=[['all','🔧','All'],['laptop','💻','Laptops'],['phone','📱','Phones'],['tablet','📲','Tablets']];
+let fdev='all',fopen=null,fq2='';
+function fixV(){IS.fix=IS.fix||{};const s=fq2.trim().toLowerCase();
+ const list=FIX.filter(g=>(fdev==='all'||g[1].includes(fdev))&&(!s||(g[3]+' '+g[7].join(' ')+' '+g[8].join(' ')).toLowerCase().includes(s)));
+ let x=`<section class="card hero2"><h2>🛠️ Fix it – laptops, phones & tablets</h2><p class="help">${FIX.length} step-by-step guides. Always: <b>back up first</b>, try the <b>quick fixes</b> (free, no tools) before opening anything, and stop when the guide says so.</p>
+  <div class="seg4">${FDEV.map(([k,i,l])=>`<button class="btn ${fdev===k?'pri':''}" data-fdev="${k}">${i} ${l}</button>`).join('')}</div>
+  <input type="text" id="fixq" placeholder="🔍 Describe the problem – e.g. won't charge, cracked, slow" value="${esc(fq2)}" style="margin-top:8px"></section>`;
+ x+=list.map(g=>{const[id,dv,ic,t,df,tm,tools,quick,rep,stop,pc]=g,o=fopen===id,dn=[...quick,...rep].filter((_,i)=>IS.fix[id+'.'+i]).length,tot=quick.length+rep.length;
+  return`<section class="card fixc ${o?'open':''}"><button class="thead" data-fo="${id}"><span>${ic} ${esc(t)}</span><span class="pc">${o?'▴':'▾'}</span></button><span class="sub">${dv.map(d=>FDEV.find(f=>f[0]===d)[1]).join(' ')} · ${esc(df)} · ${esc(tm)}${dn?` · ${dn}/${tot} done`:''}</span>
+  ${o?`${pic(pc)}<p class="help"><b>Tools:</b> ${esc(tools)}</p><h3 class="mini">⚡ Quick fixes first (no tools)</h3>${quick.map((q,i)=>`<label class="chk"><input type="checkbox" data-fs="${id}.${i}" ${IS.fix[id+'.'+i]?'checked':''}><span>${i+1}. ${esc(q)}</span></label>`).join('')}
+  ${rep.length?`<h3 class="mini">🔧 Repair steps</h3>${rep.map((q,k)=>{const i=quick.length+k;return`<label class="chk"><input type="checkbox" data-fs="${id}.${i}" ${IS.fix[id+'.'+i]?'checked':''}><span>${k+1}. ${esc(q)}</span></label>`}).join('')}`:''}
+  ${stop?`<div class="stopbox">✋ <b>Stop / get help:</b> ${esc(stop)}</div>`:''}<p class="sub">Safety: unplug and power off before opening anything; disconnect the battery first; never puncture or bend a battery.</p>`:''}</section>`}).join('')||'<p class="help center">No guide matches – try simpler words like "charge", "screen", "slow".</p>';
+ return x+`<button class="btn wide" data-tab="fault">🩺 Fault finder (quick symptom checks)</button><button class="btn wide" data-course="repair">🔧 Repair school course</button>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fdev],[data-fo],[data-fjump]');if(!b)return;e.stopImmediatePropagation();
+ if(b.dataset.fjump){if(NAVT.includes(tab))prevTab=tab;tab='fix';fopen=b.dataset.fjump;fdev='all';fq2='';render();const el=document.querySelector('.fixc.open');if(el){el.scrollIntoView({block:'start'});scrollBy(0,-66)}return}
+ if(b.dataset.fdev){fdev=b.dataset.fdev;render();return}
+ if(b.dataset.fo){fopen=fopen===b.dataset.fo?null:b.dataset.fo;render();if(fopen){const el=b.closest('.fixc');if(el){el.scrollIntoView({block:'start'});scrollBy(0,-66)}}}},true);
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.fs){IS.fix=IS.fix||{};if(el.checked)IS.fix[el.dataset.fs]=1;else delete IS.fix[el.dataset.fs];isave();const y=scrollY;render();scrollTo(0,y)}});
+document.addEventListener('input',e=>{if(e.target.id==='fixq'){fq2=e.target.value;const p=e.target.selectionStart;render();const i=$('fixq');i.focus();i.setSelectionRange(p,p)}});
+
 
 document.addEventListener('input',e=>{if(e.target.id==='srch'){search=e.target.value;const p=e.target.selectionStart;render();const s=$('srch');s.focus();s.setSelectionRange(p,p)}
  else if(e.target.dataset.note){st.notes[e.target.dataset.note]=e.target.value;save()}});
