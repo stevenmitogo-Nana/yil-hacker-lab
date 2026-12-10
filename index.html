@@ -2427,4 +2427,30 @@ render();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+
+
+
+<script id="bkr-js">window.BKR={id:'itc',keys:['yil-hacker-v1','yil-itc-v1'],color:'#16a34a',es:function(){return localStorage.getItem('yil-itc-lang')==='es'},go:function(){document.querySelector('[data-tab="prog"]').click()}};
+/* Backup reminder: nudges when data hasn't been backed up for 14 days */
+(function(){var C=window.BKR;if(!C)return;var P='bkr-'+C.id+'-',now=Date.now(),D=864e5;
+function g(k){try{return localStorage.getItem(P+k)}catch(e){return null}}function s(k,v){try{localStorage.setItem(P+k,v)}catch(e){}}
+if(!g('first'))s('first',now);
+function mark(){s('last',Date.now());var b=document.getElementById('bkr');if(b)b.remove()}
+window.bkrMark=mark;
+try{var oc=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){try{if(this.download&&/backup|copia|\.json$/i.test(this.download))mark()}catch(e){}return oc.apply(this,arguments)}}catch(e){}
+try{if(navigator.clipboard&&navigator.clipboard.writeText){var ow=navigator.clipboard.writeText.bind(navigator.clipboard);navigator.clipboard.writeText=function(t){try{if(typeof t==='string'&&t.length>400&&/^\s*[\[{]/.test(t))mark()}catch(e){}return ow(t)}}}catch(e){}
+try{if(navigator.share){var os=navigator.share.bind(navigator);navigator.share=function(o){try{if(o&&o.files&&[].some.call(o.files,function(f){return/\.json$|backup|copia/i.test(f.name)}))mark()}catch(e){}return os(o)}}}catch(e){}
+function size(){var n=0;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(C.keys.some(function(p){return k.indexOf(p)===0}))n+=(localStorage.getItem(k)||'').length}}catch(e){}return n}
+function es(){try{return C.es&&C.es()}catch(e){return false}}
+function show(){var last=+g('last')||0,first=+g('first')||now,snooze=+g('snooze')||0,day=new Date().toDateString();
+ if(size()<(C.min||2500))return;if(Date.now()<snooze)return;if(g('shown')===day)return;
+ var age=last?Math.floor((Date.now()-last)/D):null;if(last&&age<14)return;if(!last&&Date.now()-first<7*D)return;
+ s('shown',day);var E=es(),b=document.createElement('div');b.id='bkr';b.setAttribute('role','status');
+ b.innerHTML='<div style="font-size:26px;line-height:1">💾</div><div style="flex:1;min-width:0"><b style="display:block;font-size:15px">'+(E?(last?'Tu última copia fue hace '+age+' días':'Aún no has hecho una copia'):(last?'Last backup was '+age+' days ago':'You haven’t made a backup yet'))+'</b><span style="font-size:13px;opacity:.8">'+(E?'Tus datos solo están en este móvil. Si lo pierdes, se pierden.':'Your data is only on this phone. If it’s lost or reset, so is your data.')+'</span><div style="display:flex;gap:8px;margin-top:8px"><button type="button" data-bkr="go" style="flex:1;min-height:40px;border:0;border-radius:10px;background:'+(C.color||'#2563eb')+';color:#fff;font:600 14px system-ui,sans-serif">'+(E?'Hacer copia':'Back up now')+'</button><button type="button" data-bkr="later" style="flex:none;min-height:40px;padding:0 14px;border:1px solid rgba(128,128,128,.4);border-radius:10px;background:transparent;color:inherit;font:14px system-ui,sans-serif">'+(E?'Luego':'Later')+'</button></div></div>';
+ b.style.cssText='position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:9998;display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:'+(C.bg||'#fff')+';color:'+(C.ink||'#111')+';box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:520px;margin:0 auto;font-family:system-ui,sans-serif';
+ b.addEventListener('click',function(e){var t=e.target.closest('[data-bkr]');if(!t)return;e.stopPropagation();if(t.dataset.bkr==='later'){s('snooze',Date.now()+7*D);b.remove();return}b.remove();try{C.go()}catch(x){}setTimeout(function(){var h=(C.target&&document.querySelector(C.target))||[].slice.call(document.querySelectorAll('h2,h3,summary')).filter(function(e){return/back ?up|copia/i.test(e.textContent)&&e.offsetParent!==null})[0];if(h){var d=h.closest('details');if(d)d.open=true;var c=h.closest('section,.card,details')||h;c.scrollIntoView({block:'center',behavior:'smooth'});c.style.transition='box-shadow .3s';c.style.boxShadow='0 0 0 3px '+(C.color||'#2563eb');setTimeout(function(){c.style.boxShadow=''},2500)}},400)});
+ document.body.appendChild(b)}
+setTimeout(show,2500);
+})();
+</script>
 </body></html>
