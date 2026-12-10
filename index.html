@@ -1080,7 +1080,7 @@ const cPct=c=>{const L=CBY[c].lv.length;const lv=CBY[c].lv.reduce((a,_,l)=>a+(pa
 const allLessons=()=>CO.reduce((a,c)=>a+cTotal(c.id),0),allLearned=()=>Object.keys(IS.learned).length;
 const levelsPassed=()=>Object.values(IS.passed).reduce((a,o)=>a+Object.keys(o).length,0),allLevels=()=>CO.reduce((a,c)=>a+c.lv.length,0);
 let curC=null,curL=0,T=null,fq='',openPath=null,openProj=null,openFault=null;
-function lvLabel(l){return`Level ${l+1} · ${LVN[l]||'Expert '+(l-3)}`}
+function lvLabel(l){return`Level ${l+1} · ${LVN[l]||(typeof LANG!=='undefined'&&LANG==='es'?'Experto ':'Expert ')+(l-3)}`}
 function ring(p,sz=46){const r=sz/2-5,c=2*Math.PI*r;return`<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" class="ring"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="#22c55e" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}" transform="rotate(-90 ${sz/2} ${sz/2})"/><text x="50%" y="54%" text-anchor="middle" font-size="${sz/4}" font-weight="800" fill="currentColor">${p}</text></svg>`}
 function nextStep(){const order=[IS.last,...CO.map(c=>c.id)].filter(Boolean);for(const c of order){const l=curLevel(c);if(l>=CBY[c].lv.length)continue;const L=CBY[c].lv[l];const i=L.ls.findIndex((_,k)=>!IS.learned[lid(c,l,k)]);return{c,l,i}}return null}
 function kbd(k){return k.split(' · ').map(g=>`<span class="kg">${g.split(/\+(?!$)/).map(x=>`<kbd>${esc(x.trim())}</kbd>`).join('<i>+</i>')}</span>`).join('')}
@@ -2366,6 +2366,8 @@ const UIPAT=[
  [/ · (\d+)\/(\d+) done$/,' · $1/$2 hechos']
 ];
 
+/* ===== DAILY NEW LEVELS (EN + ES) – the scheduled task appends here, above the marker ===== */
+/*DAILY-LEVELS-END*/
 /* ===== LANGUAGE ===== */
 const LANG=(()=>{try{return localStorage.getItem('yil-itc-lang')||'en'}catch(e){return'en'}})();
 CO.forEach(c=>c.lv.forEach(L=>L.ls.forEach(x=>{x.pk=LESPIC[x.t]})));SHOP.forEach(s=>{s.pk=shopPic(s[2])});
