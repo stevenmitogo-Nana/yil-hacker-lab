@@ -2597,6 +2597,27 @@ setTimeout(show,2500);
 
 
 
+
+
+<script id="awake-js">window.AWAKE_CFG={id:'itc',es:function(){return localStorage.getItem('yil-itc-lang')==='es'},where:function(){var h=[].slice.call(document.querySelectorAll('main h2,#view h2,h2')).filter(function(x){return /^(Where to\?|¿Adónde vamos\?|What would you like\?|¿Qué necesitas\?)$/.test(x.textContent.trim())})[0];return h?h.closest('section,.card'):null}};
+/* Keep screen on while the app is open (wake lock), off after 20 min idle */
+(function(){var C=window.AWAKE_CFG||{};if(!('wakeLock' in navigator))return;var K='awake-'+(C.id||'app'),wl=null,idle=0,t=0;
+function on(){try{return localStorage.getItem(K)!=='off'}catch(e){return true}}
+function es(){try{return!!(C.es&&C.es())}catch(e){return false}}
+async function req(){if(!on()||idle||document.visibilityState!=='visible')return;try{if(!wl||wl.released){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',function(){if(on()&&!idle&&document.visibilityState==='visible')setTimeout(req,500)})}}catch(e){}}
+async function rel(){if(wl){var w=wl;wl=null;try{await w.release()}catch(e){}}}
+function touch(){if(!on())return;idle=0;clearTimeout(t);t=setTimeout(function(){idle=1;rel()},20*60000);req()}
+['pointerdown','keydown'].forEach(function(ev){addEventListener(ev,function(){if(on()&&(idle||!wl||wl.released))touch()},{passive:true})});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')touch()});
+setTimeout(touch,400);
+function L(a,b){return es()?b:a}
+function place(){try{if(!C.where)return;var el=C.where();if(!el||el.querySelector('.awk'))return;var d=document.createElement('div');d.className='awk';d.style.cssText='display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border:1px solid rgba(128,128,128,.3);border-radius:12px;font:14px system-ui,sans-serif';
+ d.innerHTML='<span style="font-size:20px">📱</span><span style="flex:1"><b>'+L('Keep screen on','Pantalla encendida')+'</b><br><span style="opacity:.75">'+(on()?L('On – the phone won’t lock while this app is open (off after 20 min without a tap).','Activado – el móvil no se bloquea con la app abierta (se apaga tras 20 min sin tocar).'):L('Off – the phone locks as normal.','Desactivado – el móvil se bloquea como siempre.'))+'</span></span><button type="button" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;font:600 14px system-ui,sans-serif;cursor:pointer">'+(on()?L('Turn off','Desactivar'):L('Turn on','Activar'))+'</button>';
+ d.querySelector('button').addEventListener('click',function(e){e.stopPropagation();try{localStorage.setItem(K,on()?'off':'on')}catch(x){}if(on()){idle=0;touch()}else rel();d.remove();place()});el.appendChild(d)}catch(e){}}
+var pt=0;new MutationObserver(function(){clearTimeout(pt);pt=setTimeout(place,80)}).observe(document.body,{childList:true,subtree:true});setTimeout(place,500);
+})();
+</script>
+
 <script id="shop-js">window.SHOP={title:'Home lab & books',titleEs:'Laboratorio y libros',btn:'Shop: home lab & books',btnEs:'Tienda: laboratorio y libros',color:'#16a34a',es:function(){return localStorage.getItem('yil-itc-lang')==='es'},where:function(){var h=[].slice.call(document.querySelectorAll('main h2,#view h2,h2')).filter(function(x){return /^(Where to\?|¿Adónde vamos\?|What would you like\?|¿Qué necesitas\?)$/.test(x.textContent.trim())})[0];return h?h.closest('section,.card'):null},search:['amazon','pihut','wob'],
 intro:'Only test networks and devices you own or have written permission to test.',introEs:'Prueba solo redes y equipos tuyos o con permiso por escrito.',
 groups:[['Home lab','Laboratorio en casa',[
@@ -2627,30 +2648,11 @@ function open(){var o=document.getElementById('shopov');if(o)o.remove();o=docume
 }
 window.shopOpen=open;
 function shut(){var o=document.getElementById('shopov');if(o){o.remove();document.body.style.overflow=''}}
-window.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var sb=t.closest('.shopbtn');if(sb){e.stopPropagation();e.preventDefault();open();return}var o=document.getElementById('shopov');if(!o||!o.contains(t))return;if(t.closest('a.shopl'))return;e.stopPropagation();if(t===o||t.closest('[data-shop="close"]')){e.preventDefault();shut();return}var b=t.closest('[data-shopq]');if(b){e.preventDefault();var q=(document.getElementById('shopq').value||'').trim();if(!q){document.getElementById('shopq').focus();return}window.open(U[b.dataset.shopq][1]+encodeURIComponent(q),'_blank','noopener')}},true);
+window.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var sb=t.closest('.shopbtn,.shopt');if(sb){e.stopPropagation();e.preventDefault();open();return}var o=document.getElementById('shopov');if(!o||!o.contains(t))return;if(t.closest('a.shopl'))return;e.stopPropagation();if(t===o||t.closest('[data-shop="close"]')){e.preventDefault();shut();return}var b=t.closest('[data-shopq]');if(b){e.preventDefault();var q=(document.getElementById('shopq').value||'').trim();if(!q){document.getElementById('shopq').focus();return}window.open(U[b.dataset.shopq][1]+encodeURIComponent(q),'_blank','noopener')}},true);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var o=document.getElementById('shopov');if(o){o.remove();document.body.style.overflow=''}}});
 function place(){try{var el=C.where();if(!el||el.querySelector('.shopbtn')||(el.nextElementSibling&&el.nextElementSibling.classList&&el.nextElementSibling.classList.contains('shopbtn')))return;var b=document.createElement('button');b.type='button';b.className='shopbtn'+(C.btnClass?' '+C.btnClass:'');b.textContent='🛒 '+L(C.btn||'Shop',C.btnEs);if(C.after)el.insertAdjacentElement('afterend',b);else el.appendChild(b)}catch(e){}}
-var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(place,60)}).observe(document.body,{childList:true,subtree:true});setTimeout(place,300);
-})();
-</script>
-
-
-<script id="awake-js">window.AWAKE_CFG={id:'itc',es:function(){return localStorage.getItem('yil-itc-lang')==='es'},where:function(){var h=[].slice.call(document.querySelectorAll('main h2,#view h2,h2')).filter(function(x){return /^(Where to\?|¿Adónde vamos\?|What would you like\?|¿Qué necesitas\?)$/.test(x.textContent.trim())})[0];return h?h.closest('section,.card'):null}};
-/* Keep screen on while the app is open (wake lock), off after 20 min idle */
-(function(){var C=window.AWAKE_CFG||{};if(!('wakeLock' in navigator))return;var K='awake-'+(C.id||'app'),wl=null,idle=0,t=0;
-function on(){try{return localStorage.getItem(K)!=='off'}catch(e){return true}}
-function es(){try{return!!(C.es&&C.es())}catch(e){return false}}
-async function req(){if(!on()||idle||document.visibilityState!=='visible')return;try{if(!wl||wl.released){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',function(){if(on()&&!idle&&document.visibilityState==='visible')setTimeout(req,500)})}}catch(e){}}
-async function rel(){if(wl){var w=wl;wl=null;try{await w.release()}catch(e){}}}
-function touch(){if(!on())return;idle=0;clearTimeout(t);t=setTimeout(function(){idle=1;rel()},20*60000);req()}
-['pointerdown','keydown'].forEach(function(ev){addEventListener(ev,function(){if(on()&&(idle||!wl||wl.released))touch()},{passive:true})});
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')touch()});
-setTimeout(touch,400);
-function L(a,b){return es()?b:a}
-function place(){try{if(!C.where)return;var el=C.where();if(!el||el.querySelector('.awk'))return;var d=document.createElement('div');d.className='awk';d.style.cssText='display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border:1px solid rgba(128,128,128,.3);border-radius:12px;font:14px system-ui,sans-serif';
- d.innerHTML='<span style="font-size:20px">📱</span><span style="flex:1"><b>'+L('Keep screen on','Pantalla encendida')+'</b><br><span style="opacity:.75">'+(on()?L('On – the phone won’t lock while this app is open (off after 20 min without a tap).','Activado – el móvil no se bloquea con la app abierta (se apaga tras 20 min sin tocar).'):L('Off – the phone locks as normal.','Desactivado – el móvil se bloquea como siempre.'))+'</span></span><button type="button" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;font:600 14px system-ui,sans-serif;cursor:pointer">'+(on()?L('Turn off','Desactivar'):L('Turn on','Activar'))+'</button>';
- d.querySelector('button').addEventListener('click',function(e){e.stopPropagation();try{localStorage.setItem(K,on()?'off':'on')}catch(x){}if(on()){idle=0;touch()}else rel();d.remove();place()});el.appendChild(d)}catch(e){}}
-var pt=0;new MutationObserver(function(){clearTimeout(pt);pt=setTimeout(place,80)}).observe(document.body,{childList:true,subtree:true});setTimeout(place,500);
+function tiles(){try{[].forEach.call(document.querySelectorAll(C.tileSel||'.hubg,.hubo,.hubi,.tiles'),function(g){if(g.querySelector('.shopt'))return;var f=g.querySelector('button');if(!f)return;var b=document.createElement('button');b.type='button';b.className=f.className.replace(/\b(on|active|sel)\b/g,'')+' shopt';b.innerHTML='<span>🛒</span>'+esc(L('Shop','Tienda'));g.appendChild(b)})}catch(e){}}
+var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){place();tiles()},60)}).observe(document.body,{childList:true,subtree:true});setTimeout(function(){place();tiles()},300);
 })();
 </script>
 </body></html>
