@@ -2831,4 +2831,5 @@ function tiles(){try{if(!C.tile)return;var sc=C.where&&C.where();[].forEach.call
 var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){place();tiles()},60)}).observe(document.body,{childList:true,subtree:true});setTimeout(function(){place();tiles()},300);
 })();
 </script>
+<script id="autoupd">if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});const up=()=>navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});addEventListener('load',()=>setTimeout(up,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)up()})}</script>
 </body></html>
