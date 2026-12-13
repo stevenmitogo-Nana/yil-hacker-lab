@@ -3046,5 +3046,11 @@ const _renderG=render;render=function(){if(tab==='gloss'){RV=null;navR();$('view
 document.addEventListener('input',e=>{if(e.target.id==='glq'){GLQ=e.target.value;$('gll').innerHTML=glossList()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-glf]');if(!b)return;e.stopImmediatePropagation();GLF=b.dataset.glf;render()},true);
 </script>
+<script id="hdshop">window.HDSHOP_IN='header';
+/* 🛒 shop icon in the top bar, on every screen */
+(function(){if(!window.SHOP)return;var css=document.createElement('style');css.textContent='.hdshop{width:40px;height:40px;min-width:40px;border-radius:50%;border:0;background:rgba(128,128,128,.2);color:inherit;font-size:20px;line-height:40px;padding:0;margin-left:8px;cursor:pointer;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}';document.head.appendChild(css);
+function add(){var h=document.querySelector(window.HDSHOP_IN||'header');if(!h||document.querySelector('.hdshop'))return;var b=document.createElement('button');b.type='button';b.className='hdshop';b.onclick=function(e){e.preventDefault();if(window.shopOpen)window.shopOpen()};b.setAttribute('aria-label','Shop');b.title='Shop';b.textContent='🛒';h.appendChild(b)}
+add();setTimeout(add,600);setInterval(add,2500)})();
+</script>
 <script id="autoupd">if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});const up=()=>navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});addEventListener('load',()=>setTimeout(up,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)up()})}</script>
 </body></html>
