@@ -2972,5 +2972,79 @@ function tiles(){try{if(!C.tile)return;var sc=C.where&&C.where();[].forEach.call
 var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){place();tiles()},60)}).observe(document.body,{childList:true,subtree:true});setTimeout(function(){place();tiles()},300);
 })();
 </script>
+<script id="gloss">
+/* IT glossary A–Z (EN + ES) */
+const GLOS=[
+['API','A set of rules that lets one program ask another program for data or actions.','Reglas que permiten que un programa pida datos o acciones a otro programa.','dev'],
+['Algorithm','Step-by-step instructions to solve a problem.','Instrucciones paso a paso para resolver un problema.','dev'],
+['Antivirus / EDR','Software that detects and blocks malware. EDR also watches behaviour and can isolate a computer.','Software que detecta y bloquea malware. El EDR además vigila el comportamiento y puede aislar el equipo.','sec'],
+['Backup (3-2-1 rule)','3 copies of data, on 2 different media, 1 kept off-site.','3 copias de los datos, en 2 soportes distintos, 1 fuera de casa/oficina.','sup'],
+['Bandwidth','How much data a connection can carry per second (e.g. 100 Mbps).','Cuántos datos puede transportar una conexión por segundo (p. ej. 100 Mbps).','net'],
+['Bug','A mistake in code that makes a program behave wrongly.','Un error en el código que hace que el programa funcione mal.','dev'],
+['Cache','A fast store of recently used data so it loads quicker next time.','Almacén rápido de datos usados recientemente para que carguen antes.','dev'],
+['CIA triad','Confidentiality, Integrity, Availability – the three goals of security.','Confidencialidad, Integridad y Disponibilidad: los tres objetivos de la seguridad.','sec'],
+['Cloud','Using someone else’s servers over the internet (e.g. Azure, AWS, Google Cloud).','Usar servidores de otra empresa a través de internet (Azure, AWS, Google Cloud).','sup'],
+['CSV','A plain text table: one row per line, values separated by commas.','Tabla en texto plano: una fila por línea y valores separados por comas.','data'],
+['Dashboard','A screen of charts and numbers that shows key results at a glance.','Pantalla con gráficos y cifras que muestra los resultados clave de un vistazo.','data'],
+['Database','An organised store of data, usually in tables, that can be searched quickly.','Almacén organizado de datos, normalmente en tablas, que se puede consultar rápido.','data'],
+['DAX','The formula language used in Power BI and Excel Power Pivot.','El lenguaje de fórmulas de Power BI y Power Pivot de Excel.','data'],
+['DHCP','Gives devices on a network their IP address automatically.','Asigna automáticamente la dirección IP a los dispositivos de una red.','net'],
+['DNS','Turns names like google.com into IP addresses – the internet’s phone book.','Convierte nombres como google.com en direcciones IP: la guía telefónica de internet.','net'],
+['Encryption','Scrambling data so only someone with the key can read it.','Cifrar los datos para que solo quien tenga la clave pueda leerlos.','sec'],
+['Firewall','Blocks or allows network traffic based on rules.','Bloquea o permite el tráfico de red según unas reglas.','sec'],
+['Function','A named block of code that does one job and can be reused.','Bloque de código con nombre que hace una tarea y se puede reutilizar.','dev'],
+['Git','A tool that tracks every change to code so you can go back and work as a team.','Herramienta que guarda cada cambio del código para volver atrás y trabajar en equipo.','dev'],
+['GitHub','A website that stores Git projects online and can host websites (GitHub Pages).','Web que guarda proyectos Git en línea y puede alojar webs (GitHub Pages).','dev'],
+['HTML / CSS / JavaScript','HTML = structure, CSS = style, JavaScript = behaviour of a web page.','HTML = estructura, CSS = estilo, JavaScript = comportamiento de una página web.','dev'],
+['HTTP / HTTPS','The language browsers use to talk to websites. HTTPS is the encrypted version.','El lenguaje con el que el navegador habla con las webs. HTTPS es la versión cifrada.','net'],
+['Incident','Something that has broken or stopped working for a user.','Algo que se ha roto o ha dejado de funcionar para un usuario.','sup'],
+['IP address','A device’s address on a network, e.g. 192.168.1.10.','La dirección de un dispositivo en una red, p. ej. 192.168.1.10.','net'],
+['JSON','A text format for data using {keys: values}; used by most APIs.','Formato de texto para datos con {claves: valores}; lo usan casi todas las API.','dev'],
+['KPI','Key Performance Indicator – a number that shows if a goal is being met.','Indicador clave de rendimiento: una cifra que muestra si se cumple un objetivo.','data'],
+['LAN / WAN','LAN = local network (home/office). WAN = wide network linking places (the internet is the biggest).','LAN = red local (casa/oficina). WAN = red amplia que une lugares (internet es la mayor).','net'],
+['Least privilege','Give each person only the access they need – nothing more.','Dar a cada persona solo el acceso que necesita, nada más.','sec'],
+['Linux','A free operating system that runs most servers and many security tools.','Sistema operativo gratuito que usan la mayoría de servidores y muchas herramientas de seguridad.','sup'],
+['Loop','Code that repeats (for / while).','Código que se repite (for / while).','dev'],
+['MAC address','A unique hardware address burned into a network card.','Dirección física única grabada en la tarjeta de red.','net'],
+['Malware','Any harmful software: viruses, worms, trojans, ransomware, spyware.','Cualquier software dañino: virus, gusanos, troyanos, ransomware, spyware.','sec'],
+['MFA / 2FA','Logging in with two proofs, e.g. password + code on your phone.','Iniciar sesión con dos pruebas, p. ej. contraseña + código en el móvil.','sec'],
+['Nmap','A free tool that scans a network to find devices and open ports (only on networks you own or have permission for).','Herramienta gratuita que escanea una red para ver equipos y puertos abiertos (solo en redes propias o con permiso).','sec'],
+['Operating system','The main software that runs a computer: Windows, macOS, Linux, Android, iOS.','El software principal que hace funcionar el equipo: Windows, macOS, Linux, Android, iOS.','sup'],
+['Patch','An update that fixes bugs or security holes.','Actualización que corrige errores o fallos de seguridad.','sec'],
+['Phishing','Fake emails or messages that trick people into clicking links or giving passwords.','Correos o mensajes falsos que engañan para pulsar enlaces o dar contraseñas.','sec'],
+['Ping','A command that checks if another device answers and how fast.','Comando que comprueba si otro equipo responde y con qué rapidez.','net'],
+['Port','A numbered door on a device for a service: 80 HTTP, 443 HTTPS, 22 SSH, 3389 RDP.','Puerta numerada de un equipo para un servicio: 80 HTTP, 443 HTTPS, 22 SSH, 3389 RDP.','net'],
+['Power BI','Microsoft’s tool for building interactive reports and dashboards.','Herramienta de Microsoft para crear informes y paneles interactivos.','data'],
+['Python','A popular, easy-to-read programming language used for automation, data and AI.','Lenguaje de programación popular y fácil de leer, usado en automatización, datos e IA.','dev'],
+['RAM','Short-term memory a computer uses while it is working; cleared when switched off.','Memoria a corto plazo que usa el equipo mientras trabaja; se borra al apagar.','sup'],
+['Ransomware','Malware that locks your files and demands payment. Best defence: offline backups.','Malware que bloquea tus archivos y pide un rescate. Mejor defensa: copias sin conexión.','sec'],
+['Router','Connects your network to other networks (like the internet) and directs traffic.','Conecta tu red con otras redes (como internet) y dirige el tráfico.','net'],
+['SIEM','A system that collects logs from everywhere and alerts on suspicious activity (e.g. Splunk, Sentinel).','Sistema que recoge registros de todas partes y avisa de actividad sospechosa (p. ej. Splunk, Sentinel).','sec'],
+['SLA','Service Level Agreement – the promised response/fix time for a ticket.','Acuerdo de nivel de servicio: el tiempo prometido de respuesta/solución.','sup'],
+['SQL','The language for asking databases questions: SELECT … FROM … WHERE …','El lenguaje para consultar bases de datos: SELECT … FROM … WHERE …','data'],
+['SSD / HDD','Storage drives. SSD has no moving parts and is much faster than a spinning HDD.','Discos de almacenamiento. El SSD no tiene piezas móviles y es mucho más rápido que el HDD.','sup'],
+['SSH','A secure way to control another computer through the command line (port 22).','Forma segura de controlar otro equipo por línea de comandos (puerto 22).','net'],
+['Subnet mask','Shows which part of an IP address is the network, e.g. 255.255.255.0 = /24.','Indica qué parte de la IP es la red, p. ej. 255.255.255.0 = /24.','net'],
+['Switch','Connects devices inside the same network using their MAC addresses.','Conecta equipos dentro de la misma red usando sus direcciones MAC.','net'],
+['TCP / UDP','TCP checks every packet arrives (web, email). UDP is faster with no checks (video calls, games).','TCP comprueba que llegan todos los paquetes (web, correo). UDP es más rápido sin comprobar (videollamadas, juegos).','net'],
+['Ticket','A recorded request or problem in the IT help desk system.','Solicitud o problema registrado en el sistema de soporte.','sup'],
+['VLAN','Splits one physical network into separate virtual networks.','Divide una red física en varias redes virtuales separadas.','net'],
+['VM (virtual machine)','A computer running inside another computer – perfect for a safe home lab.','Un ordenador funcionando dentro de otro: perfecto para un laboratorio seguro en casa.','sup'],
+['VPN','An encrypted tunnel over the internet to another network.','Un túnel cifrado por internet hacia otra red.','net'],
+['Vulnerability','A weakness that an attacker could use.','Una debilidad que un atacante podría aprovechar.','sec'],
+['Wi-Fi (WPA3)','Wireless network. Use WPA3 or WPA2 with a long password; never WEP.','Red inalámbrica. Usa WPA3 o WPA2 con contraseña larga; nunca WEP.','net'],
+['Zero-day','A security hole the maker doesn’t know about yet, so there is no patch.','Fallo de seguridad que el fabricante aún no conoce, así que no hay parche.','sec']];
+const GLC={all:['All','Todo'],dev:['Developer','Programación'],data:['Data','Datos'],sec:['Security','Seguridad'],net:['Networks','Redes'],sup:['IT support','Soporte']};
+let GLQ='',GLF='all';
+function glossList(){const es=LANG==='es',q=GLQ.toLowerCase();const r=GLOS.filter(g=>(GLF==='all'||g[3]===GLF)&&(!q||(g[0]+' '+g[1]+' '+g[2]).toLowerCase().includes(q)));
+ return r.length?r.map(g=>`<div class="card notr" style="margin:8px 0;padding:12px"><b style="font-size:17px">${esc(g[0])}</b> <span class="sub">· ${esc(GLC[g[3]][es?1:0])}</span><p style="margin:6px 0 0">${esc(es?g[2]:g[1])}</p></div>`).join(''):`<p class="sub notr">${es?'Nada encontrado':'Nothing found'}</p>`}
+function glossV(){const es=LANG==='es';return`<section class="card notr"><h2>📖 ${es?'Glosario IT A–Z':'IT glossary A–Z'}</h2><p class="sub">${es?GLOS.length+' palabras que salen en entrevistas y exámenes.':GLOS.length+' words that come up in interviews and exams.'}</p>
+ <input id="glq" type="search" placeholder="${es?'Buscar…':'Search…'}" value="${esc(GLQ)}" style="width:100%;padding:12px;font-size:16px;border-radius:12px;border:1px solid #8885;margin:6px 0">
+ <div style="display:flex;flex-wrap:wrap;gap:6px">${Object.entries(GLC).map(([k,v])=>`<button class="btn ${GLF===k?'pri':''}" data-glf="${k}">${v[es?1:0]}</button>`).join('')}</div></section><div id="gll">${glossList()}</div>`}
+HUBI.splice(2,0,['gloss','📖',LANG==='es'?'Glosario A–Z':'Glossary A–Z']);
+const _renderG=render;render=function(){if(tab==='gloss'){RV=null;navR();$('view').innerHTML=glossV();return}_renderG()};
+document.addEventListener('input',e=>{if(e.target.id==='glq'){GLQ=e.target.value;$('gll').innerHTML=glossList()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-glf]');if(!b)return;e.stopImmediatePropagation();GLF=b.dataset.glf;render()},true);
+</script>
 <script id="autoupd">if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});const up=()=>navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});addEventListener('load',()=>setTimeout(up,1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)up()})}</script>
 </body></html>
